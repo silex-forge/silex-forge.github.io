@@ -5,12 +5,16 @@
 
 Vérifie, pour chaque page HTML :
 - que chaque lien et chaque ressource locale existe (fichier et ancre) ;
-- que chaque image a un texte alternatif et des dimensions égales à celles du fichier ;
+- que chaque image a un texte alternatif (vide pour une image décorative, mais
+  présent) et des dimensions égales à celles du fichier ;
+- que chaque logo de logos/ est, à l'octet près, le fichier de la charte de Jaspe
+  (design/logo/, sommes SHA-256 ci-dessous), et qu'il n'y en a pas d'autre ;
 - qu'aucun chemin de machine ni adresse électronique n'apparaît ;
 - que la version affichée est celle du fichier VERSION ;
 et affiche le poids de la page d'accueil (HTML, CSS, JS, polices, images chargées d'emblée).
 Bibliothèque standard seulement. Code de sortie 1 au premier défaut.
 """
+import hashlib
 import re
 import struct
 import sys
@@ -19,6 +23,18 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "en/index.html", "404.html"]
+# Sommes SHA-256 des logos v3 (design/logo/ de Jaspe, validés le 2026-12-11).
+LOGOS = {
+    "ardoise.svg": "60c43c784c91521f9858ce10e8b814e0eebc5683ea5886bf815433974d975687",
+    "basalte.svg": "a42f959fb676311f362cb18002913da7260104ff050b60d9c0a191356deda792",
+    "galet.svg": "6bd8992ce7adab73c2b65ef41a566a310a5ef4b6944380cf466351afa8945d2e",
+    "geode.svg": "c3535989879f1803e8595b2a60a67144340bfa8918fc60d0cbdbac0084b3d98e",
+    "jaspe.svg": "7166ee767026b12c5056c0db0d084f3131744b60ab39af12f47a1fc7cf169dfc",
+    "obsidienne.svg": "924a2157b29e0d77d3e654ac5ac805de058c7de241b681dc82bf30d600c05d01",
+    "onyx.svg": "bbda505415640444d31acfa9b877d8213feb729bb0d5161dd0b54d573b786b1b",
+    "pyrite.svg": "6f2c82c0e3b90c35a382b2b40a3b3f4970cae4b43cfd5a9aec142d7221e3a18d",
+    "silex.svg": "451bcef20b0efbd5d8a3f3c85acf932f299665cb249008155567469bbcb5010a",
+}
 INTERDITS = [re.compile(r"/home/"), re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), re.compile(r"file://")]
 
 
@@ -93,11 +109,20 @@ def main():
                 if ancre not in ids:
                     defauts.append(f"{nom} : ancre #{ancre} absente de {cible.relative_to(RACINE)}")
         for img in lec.images:
-            if not img.get("alt"):
+            if img.get("alt") is None:
                 defauts.append(f"{nom} : image {img.get('src')} sans alt")
             dim = dimensions(local(page, img["src"]))
             if dim and (str(dim[0]), str(dim[1])) != (img.get("width"), img.get("height")):
                 defauts.append(f"{nom} : {img['src']} mesure {dim[0]}×{dim[1]}, déclaré {img.get('width')}×{img.get('height')}")
+    presents = {f.name for f in (RACINE / "logos").iterdir()}
+    for nom in sorted(presents - LOGOS.keys()):
+        defauts.append(f"logos/{nom} : logo inconnu de la charte")
+    for nom, somme in LOGOS.items():
+        f = RACINE / "logos" / nom
+        if not f.exists():
+            defauts.append(f"logos/{nom} : absent")
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != somme:
+            defauts.append(f"logos/{nom} : diffère du fichier de la charte")
     # poids de l'accueil : ce que le navigateur charge sans défiler (images paresseuses comprises, au pire)
     accueil = RACINE / "index.html"
     total = accueil.stat().st_size
@@ -112,7 +137,7 @@ def main():
     if defauts:
         print("DÉFAUTS :", *defauts, sep="\n  ")
         sys.exit(1)
-    print("site vérifié : liens, ancres, images, textes interdits, version")
+    print("site vérifié : liens, ancres, images, logos, textes interdits, version")
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ TEXTES = {
                 "Basalte lance init et lui confie des capacités. En espace utilisateur, "
                 "chaque élément est un processus isolé : pilotes, puis fichiers (Ardoise) "
                 "et terminal, puis bureau (dessiné avec Jaspe) et applications (installées "
-                "par Géode), puis réseau, avec le coffre de mots de passe (Obsidienne). Pyrite fournit la bibliothèque standard et le compilateur.",
+                "par Géode), puis réseau, avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur.",
         "noyau": "Espace noyau",
         "user": "Espace utilisateur",
         "user2": "un processus isolé par boîte",
@@ -40,7 +40,8 @@ TEXTES = {
             "bureau": ("Bureau", "étape 6, dessiné par Jaspe"),
             "apps": ("Applications", "installées par Géode"),
             "reseau": ("Réseau", "étape 7 : pare-feu par application, DNS, SSH"),
-            "coffre": ("Obsidienne", "coffre de mots de passe (vaultd)"),
+            "coffre": ("Obsidienne", "coffre de mots de passe"),
+            "onyx": ("Onyx", "cryptographie, sans C"),
             "pyrite": ("Pyrite", "bibliothèque standard et compilateur Rust"),
         },
     },
@@ -50,7 +51,7 @@ TEXTES = {
                 "Basalte starts init and hands it capabilities. In user space every "
                 "element is an isolated process: drivers, then files (Ardoise) and the "
                 "terminal, then the desktop (drawn with Jaspe) and applications (installed "
-                "by Géode), then networking, with the password vault (Obsidienne). Pyrite provides the standard library and the compiler.",
+                "by Géode), then networking, with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and the compiler.",
         "noyau": "Kernel space",
         "user": "User space",
         "user2": "one isolated process per box",
@@ -67,7 +68,8 @@ TEXTES = {
             "bureau": ("Desktop", "stage 6, drawn by Jaspe"),
             "apps": ("Applications", "installed by Géode"),
             "reseau": ("Networking", "stage 7: per-app firewall, DNS, SSH"),
-            "coffre": ("Obsidienne", "password vault (vaultd)"),
+            "coffre": ("Obsidienne", "password vault"),
+            "onyx": ("Onyx", "cryptography, no C"),
             "pyrite": ("Pyrite", "Rust standard library and compiler"),
         },
     },
@@ -84,7 +86,8 @@ BOITES = [
     ("bureau", 28, 470, 188, 54, "jaspe", "moitie"),
     ("apps", 224, 470, 188, 54, "geode", "moitie"),
     ("reseau", 28, 544, 384, 54, "silex", "vide"),
-    ("coffre", 28, 618, 384, 54, "obsidienne", "moitie"),
+    ("coffre", 28, 618, 188, 54, "obsidienne", "moitie"),
+    ("onyx", 224, 618, 188, 54, "onyx", "moitie"),
     ("pyrite", 28, 692, 384, 54, "pyrite", "vide"),
 ]
 HAUTEUR = 774

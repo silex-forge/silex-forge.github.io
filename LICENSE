@@ -43,13 +43,17 @@ propre licence.
    (assets/fonts/), convertis avec fontTools. Aucun nom de police réservé
    n'est déclaré ; les noms sont conservés.
 
-2. Images de Jaspe — MIT ou Apache-2.0, au choix (dossier img/)
+2. Images et logos de Jaspe — MIT ou Apache-2.0, au choix (dossiers img/ et logos/)
 
    jaspe-vitrine-*.webp et jaspe-widgets-*.webp sont des rendus réels de
    Jaspe (https://github.com/silex-forge/jaspe), convertis en WebP sans
    perte depuis design/captures/. maquette-*.webp sont des captures, faites
    dans Chromium, des maquettes HTML de design/mockups/. Ils suivent la
    licence de Jaspe.
+
+   logos/*.svg sont les logos des pierres, copiés à l'octet près de
+   design/logo/ du dépôt de Jaspe ; img/partage.png est composé de ces
+   logos. Ils suivent la licence de Jaspe.
 
    Les rendus contiennent des icônes dérivées d'IconPark :
    « Icônes : IconPark, © ByteDance, licence Apache-2.0, modifiées par Silex. »

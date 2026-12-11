@@ -1,8 +1,10 @@
 # silex-forge.github.io
 
-Le site vitrine de [Silex](https://github.com/silex-forge/silex), système d'exploitation écrit en Rust, et de ses projets à noms de pierres : Basalte, Galet, Jaspe, Pyrite, Géode, Ardoise. Il est publié par GitHub Pages à l'adresse **https://silex-forge.github.io/** (français) et **https://silex-forge.github.io/en/** (anglais).
+Le site vitrine de [Silex](https://github.com/silex-forge/silex), système d'exploitation écrit en Rust, et de ses projets à noms de pierres : Basalte, Galet, Jaspe, Pyrite, Géode, Ardoise, Obsidienne et Onyx. Il est publié par GitHub Pages à l'adresse **https://silex-forge.github.io/** (français) et **https://silex-forge.github.io/en/** (anglais).
 
-Le site est fait de HTML et de CSS écrits à la main, avec quelques lignes de JavaScript facultatif (rejouer l'étincelle). Il n'utilise ni cadriciel, ni étape de construction, ni ressource externe, ni traceur.
+Le site est fait de HTML et de CSS écrits à la main, sans JavaScript. Il n'utilise ni cadriciel, ni étape de construction, ni ressource externe, ni traceur.
+
+Ses couleurs suivent la palette harmonisée de la charte de Jaspe (décidée le 2026-12-11) : thème sombre aux gris froids du basalte, thème clair sur le gris chaud du silex, accent bleu-vert du galet (`#65D0DC`, encre claire `#00717A`), et une teinte par pierre tirée de son logo. Chaque couple texte/fond tient 4,5:1 au moins, chaque bord de composant 3:1.
 
 ## Contenu
 
@@ -11,14 +13,14 @@ Le site est fait de HTML et de CSS écrits à la main, avec quelques lignes de J
 | `index.html` | La page française, qui fait foi. |
 | `en/index.html` | La page anglaise : même structure, mêmes images. |
 | `404.html` | La page d'erreur, servie par GitHub Pages. |
-| `style.css` | Toute la mise en forme : jetons de couleur des deux thèmes, teinte de chaque pierre, pans à 45°, strate. |
-| `site.js` | Rejoue l'animation de l'étincelle au clic. |
+| `style.css` | Toute la mise en forme : jetons de couleur des deux thèmes, teinte de chaque pierre, pans à 45°, strate, rangée des pierres de l'accroche (qui se posent au chargement, immobiles sous `prefers-reduced-motion`). |
+| `logos/` | Les logos des neuf pierres, copiés à l'octet près de `design/logo/` du dépôt de Jaspe (validés le 2026-12-11). Jamais redessinés, recolorés ni déclinés ; `logos/silex.svg` sert aussi d'icône de l'onglet. |
 | `fonts/` | Atkinson Hyperlegible Next et JetBrains Mono, en sous-ensembles WOFF2, avec leur licence OFL. |
-| `img/` | Rendus réels et maquettes de Jaspe (WebP), image de partage (`partage.png`). |
+| `img/` | Rendus réels et maquettes de Jaspe (WebP), captures réelles de Galet, image de partage (`partage.png`, faite des logos). |
 | `outils/schema.py` | Dessine le schéma d'architecture et le réécrit dans les deux pages. |
 | `outils/typographie.py` | Pose les espaces insécables français dans les pages françaises. |
-| `outils/verifier.py` | Contrôle avant chaque commit : liens, ancres, images, textes interdits, version, poids. |
-| `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll` | Le reste de ce que sert Pages. |
+| `outils/verifier.py` | Contrôle avant chaque commit : liens, ancres, images, logos (sommes SHA-256 de la charte), textes interdits, version, poids. |
+| `robots.txt`, `sitemap.xml`, `.nojekyll` | Le reste de ce que sert Pages. |
 
 ## Prévisualiser
 
@@ -55,12 +57,16 @@ Une fiche décrit un projet tel que son `README.md` et son `CHANGELOG.md` le dis
 
 Pour remplacer une image, régénérer le rendu dans une copie du dépôt de Jaspe. Le convertir ensuite en WebP (sans perte pour les rendus, avec perte pour les captures de maquettes), puis reporter `width` et `height` dans les pages. `verifier.py` refuse des dimensions fausses.
 
+## Changer un logo
+
+Un logo ne se retouche jamais ici. Quand la charte de Jaspe en publie un nouveau, le recopier tel quel de `design/logo/` dans `logos/`, puis reporter sa somme SHA-256 dans `LOGOS` de `outils/verifier.py` : la vérification refuse tout fichier qui diffère de la charte.
+
 ## Ce que montrent les images
 
-- **Rendus réels** : `jaspe-vitrine-*.webp` (exemple `vitrine` de Jaspe) et `jaspe-widgets-*.webp` (planche de référence des widgets). Ils sont produits par le code de Jaspe.
+- **Rendus réels** : `jaspe-vitrine-*.webp` (exemple `vitrine` de Jaspe) et `jaspe-widgets-*.webp` (planche de référence des widgets). Ils sont produits par le code de Jaspe et portent encore l'accent orange d'avant la palette harmonisée, comme les captures de Galet (`galet-menu-*.webp`) ; la page le dit.
 - **Maquettes** : `maquette-*.webp`, des pages HTML statiques de `design/mockups/` dans Jaspe, capturées dans Chromium sans tête. Elles sont légendées « Maquette » sur le site, parce que rien ne s'affiche encore sur Silex.
 - Les sorties série (Basalte et Galet) et la sortie de l'outil Ardoise sont recopiées de leurs README et légendées « Extrait ».
 
 ## Licence
 
-Le code du site est sous licence MIT (voir [`LICENSE`](LICENSE)). Les polices restent sous SIL OFL 1.1, et les images de Jaspe sous MIT ou Apache-2.0, avec les icônes IconPark sous Apache-2.0. Les notices sont dans `LICENSE`.
+Le code du site est sous licence MIT (voir [`LICENSE`](LICENSE)). Les polices restent sous SIL OFL 1.1, les images et les logos de Jaspe sous MIT ou Apache-2.0, avec les icônes IconPark sous Apache-2.0. Les notices sont dans `LICENSE`.
