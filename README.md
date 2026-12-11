@@ -63,7 +63,7 @@ Un logo ne se retouche jamais ici. Quand la charte de Jaspe en publie un nouveau
 
 ## Ce que montrent les images
 
-- **Rendus réels** : `jaspe-vitrine-*.webp` (exemple `vitrine` de Jaspe) et `jaspe-widgets-*.webp` (planche de référence des widgets). Ils sont produits par le code de Jaspe 0.40.0 (palette des pierres) : la vitrine est rendue par `cargo run --release -p jaspe-widgets --example vitrine` depuis le tag, identique au pixel près à sa référence, la planche est la référence versée au même tag ; images WebP sans perte. Les captures de Galet (`galet-menu-*.webp`) portent encore l'accent orange de Galet 0.2.0 ; la page le dit.
+- **Rendus réels** : `jaspe-vitrine-*.webp` (exemple `vitrine` de Jaspe) et `jaspe-widgets-*.webp` (planche de référence des widgets). Ils sont produits par le code de Jaspe 0.40.0 (palette des pierres) : la vitrine est rendue par `cargo run --release -p jaspe-widgets --example vitrine` depuis le tag, identique au pixel près à sa référence, la planche est la référence versée au même tag ; images WebP sans perte. Les captures de Galet (`galet-menu-*.png`) sont celles de Galet 0.3.0, copiées telles quelles depuis son dépôt.
 - **Maquettes** : `maquette-*.webp`, des pages HTML statiques de `design/mockups/` dans Jaspe, capturées dans Chromium sans tête. Elles sont légendées « Maquette » sur le site, parce que rien ne s'affiche encore sur Silex.
 - Les sorties série (Basalte et Galet) et la sortie de l'outil Ardoise sont recopiées de leurs README et légendées « Extrait ».
 

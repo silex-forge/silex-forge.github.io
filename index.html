@@ -154,12 +154,12 @@
       <li id="galet" class="fiche t-galet strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/galet.svg" width="80" height="80" alt=""></span>
-          <div><h3>Galet <span class="genre">Amorceur</span></h3><p class="role">Le chargeur de démarrage</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg><span>Fonctionne sous QEMU, version 0.2.0</span></p></div>
+          <div><h3>Galet <span class="genre">Amorceur</span></h3><p class="role">Le chargeur de démarrage</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg><span>Fonctionne sous QEMU, version 0.3.0</span></p></div>
         </div>
         <p>Une application UEFI qui remplace GRUB : elle propose les autres systèmes que le micrologiciel connaît, avec menu et compte à rebours, puis charge Basalte, construit ses tables de pages, relève la carte mémoire et lui passe la main.</p>
         <p class="nom">Le galet est le percuteur qui donne le premier coup.</p>
         <p class="etat">Le menu de démarrage est dessiné par la boîte à outils Jaspe, dans un binaire de 212 992 octets ; 28 scénarios QEMU, dont 6 comparent des captures d'écran au pixel près. Non signé : Secure Boot doit être désactivé.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.2.0, « Le menu de Galet sur Jaspe », avec le binaire <code>BOOTX64.EFI</code></dd></dl><p class="liens"><a href="https://github.com/silex-forge/galet">Dépôt</a><a href="https://github.com/silex-forge/galet/releases/tag/v0.2.0">Release v0.2.0</a></p></div>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.2.0, « Le menu de Galet sur Jaspe », avec le binaire <code>BOOTX64.EFI</code></dd></dl><p class="liens"><a href="https://github.com/silex-forge/galet">Dépôt</a><a href="https://github.com/silex-forge/galet/releases/tag/v0.3.0">Release v0.3.0</a></p></div>
       </div></div></li>
 
       <li id="jaspe" class="fiche t-jaspe strate"><div class="contour taille"><div class="dedans taille">
@@ -244,7 +244,7 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="voir-titre">Ce qui tourne déjà</h2>
-      <p class="intro">Des sorties et des images réelles, produites par le code des dépôts. Rien n'est retouché. Les rendus de Jaspe suivent déjà la palette des pierres ; le menu de Galet 0.2.0 porte encore l'accent orange d'avant.</p>
+      <p class="intro">Des sorties et des images réelles, produites par le code des dépôts. Rien n'est retouché. Les rendus de Jaspe suivent déjà la palette des pierres ; le menu de Galet 0.3.0 aussi, en bleu-vert.</p>
     </div>
     <figure class="vitrine-jaspe">
         <div class="strate"><div class="planche taille">
@@ -259,11 +259,11 @@
     <figure class="vitrine-jaspe">
         <div class="strate"><div class="planche taille">
           <div class="paire">
-            <img src="/img/galet-menu-sombre.webp" width="640" height="260" alt="Capture du menu de démarrage de Galet en thème sombre : panneau « Silex — démarrage », deux entrées dont la première, « Silex 0.2.0 », est choisie et cernée d'orange, et la ligne « Démarrage dans 3 s »." loading="lazy">
-            <img src="/img/galet-menu-clair.webp" width="640" height="260" alt="Le même menu en thème clair." loading="lazy">
+            <img src="/img/galet-menu-sombre.png" width="640" height="260" alt="Capture du menu de démarrage de Galet en thème sombre : panneau « Silex — démarrage », deux entrées dont la première, « Silex 0.3.0 », avec le logo de Silex, est choisie et cernée de bleu-vert, et la ligne « Démarrage dans 3 s »." loading="lazy">
+            <img src="/img/galet-menu-clair.png" width="640" height="260" alt="Le même menu en thème clair." loading="lazy">
           </div>
         </div></div>
-        <figcaption><strong>Capture réelle de Galet 0.2.0.</strong> Le menu de démarrage, dessiné par la boîte à outils Jaspe et capturé sous QEMU (<code>screendump</code>), en sombre puis en clair. Les entrées sont celles du banc de test : « Silex 0.2.0 » et un système factice, « Silex test OS ». Le dépôt de Galet compare ces images au pixel près au rendu du même menu sur l'hôte.</figcaption>
+        <figcaption><strong>Capture réelle de Galet 0.3.0.</strong> Le menu de démarrage, dessiné par la boîte à outils Jaspe et capturé sous QEMU (<code>screendump</code>), en sombre puis en clair. Les entrées sont celles du banc de test : « Silex 0.2.0 » et un système factice, « Silex test OS ». Le dépôt de Galet compare ces images au pixel près au rendu du même menu sur l'hôte.</figcaption>
       </figure>
 
     <div class="vitrine-grille">
@@ -643,7 +643,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>Ce site</h2>
-      <p>HTML et CSS écrits à la main, sans cadriciel, sans traceur, sans ressource externe. Les logos sont les fichiers SVG des pierres, servis tels quels. Version <span class="chiffres">1.3.0</span>.</p>
+      <p>HTML et CSS écrits à la main, sans cadriciel, sans traceur, sans ressource externe. Les logos sont les fichiers SVG des pierres, servis tels quels. Version <span class="chiffres">1.3.1</span>.</p>
     </div>
   </div>
 </footer>

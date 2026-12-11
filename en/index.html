@@ -154,12 +154,12 @@
       <li id="galet" class="fiche t-galet strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/galet.svg" width="80" height="80" alt=""></span>
-          <div><h3>Galet <span class="genre">Bootloader</span></h3><p class="role">The boot loader</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg><span>Works under QEMU, version 0.2.0</span></p></div>
+          <div><h3>Galet <span class="genre">Bootloader</span></h3><p class="role">The boot loader</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg><span>Works under QEMU, version 0.3.0</span></p></div>
         </div>
         <p>A UEFI application that replaces GRUB: it offers the other systems the firmware knows about, with a menu and a countdown, then loads Basalte, builds its page tables, reads the memory map and hands control over.</p>
         <p class="nom">A galet is a pebble: the hammerstone that strikes the first blow.</p>
-        <p class="etat">The boot menu is drawn by the Jaspe toolkit, in a 212,992-byte binary; 28 QEMU scenarios, 6 of which compare screen captures pixel for pixel. Unsigned: Secure Boot must be turned off.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.2.0, “Le menu de Galet sur Jaspe” (Galet's menu on Jaspe), with the <code>BOOTX64.EFI</code> binary</dd></dl><p class="liens"><a href="https://github.com/silex-forge/galet">Repository</a><a href="https://github.com/silex-forge/galet/releases/tag/v0.2.0">Release v0.2.0</a></p></div>
+        <p class="etat">The boot menu is drawn by the Jaspe toolkit, in a 222,208-byte binary, under the 320 KiB ceiling. Silex's logo sits beside its entry. Unsigned: Secure Boot must be turned off.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.3.0, “Le logo de Silex en regard de son entrée” (Silex's logo beside its entry), with the <code>BOOTX64.EFI</code> binary</dd></dl><p class="liens"><a href="https://github.com/silex-forge/galet">Repository</a><a href="https://github.com/silex-forge/galet/releases/tag/v0.3.0">Release v0.3.0</a></p></div>
       </div></div></li>
 
       <li id="jaspe" class="fiche t-jaspe strate"><div class="contour taille"><div class="dedans taille">
@@ -244,7 +244,7 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="voir-titre">What already runs</h2>
-      <p class="intro">Real output and real images, produced by the code in the repositories. Nothing is retouched. Jaspe's renders already follow the stones' palette; Galet 0.2.0's menu still carries the earlier orange accent.</p>
+      <p class="intro">Real output and real images, produced by the code in the repositories. Nothing is retouched. Jaspe's renders already follow the stones' palette; Galet 0.3.0's menu follows it too, in teal.</p>
     </div>
     <figure class="vitrine-jaspe">
         <div class="strate"><div class="planche taille">
@@ -259,11 +259,11 @@
     <figure class="vitrine-jaspe">
         <div class="strate"><div class="planche taille">
           <div class="paire">
-            <img src="/img/galet-menu-sombre.webp" width="640" height="260" alt="Capture of Galet's boot menu in the dark theme: a “Silex — démarrage” panel, two entries of which the first, “Silex 0.2.0”, is selected and outlined in orange, and the line “Démarrage dans 3 s” (starting in 3 s)." loading="lazy">
-            <img src="/img/galet-menu-clair.webp" width="640" height="260" alt="The same menu in the light theme." loading="lazy">
+            <img src="/img/galet-menu-sombre.png" width="640" height="260" alt="Capture of Galet's boot menu in the dark theme: a “Silex — démarrage” panel, two entries of which the first, “Silex 0.3.0”, with Silex's logo, is selected and outlined in teal, and the line “Démarrage dans 3 s” (starting in 3 s)." loading="lazy">
+            <img src="/img/galet-menu-clair.png" width="640" height="260" alt="The same menu in the light theme." loading="lazy">
           </div>
         </div></div>
-        <figcaption><strong>Real capture of Galet 0.2.0.</strong> The boot menu, drawn by the Jaspe toolkit and captured under QEMU (<code>screendump</code>), dark then light. The entries are those of the test bench: “Silex 0.2.0” and a dummy system, “Silex test OS”. Galet's repository compares these images pixel for pixel with the same menu rendered on the host.</figcaption>
+        <figcaption><strong>Real capture of Galet 0.3.0.</strong> The boot menu, drawn by the Jaspe toolkit and captured under QEMU (<code>screendump</code>), dark then light. The entries are those of the test bench: “Silex 0.3.0” and a dummy system, “Silex test OS”. Galet's repository compares these images pixel for pixel with the same menu rendered on the host.</figcaption>
       </figure>
 
     <div class="vitrine-grille">
@@ -643,7 +643,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>This site</h2>
-      <p>Hand-written HTML and CSS, no framework, no tracker, no external resource. The logos are the stones' SVG files, served as they are. Version <span class="chiffres">1.3.0</span>.</p>
+      <p>Hand-written HTML and CSS, no framework, no tracker, no external resource. The logos are the stones' SVG files, served as they are. Version <span class="chiffres">1.3.1</span>.</p>
     </div>
   </div>
 </footer>

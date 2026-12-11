@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 1.3.1 — 2026-12-11 · « Le menu de Galet en bleu-vert »
+
+- **Captures de Galet remplacées** par celles de la 0.3.0 (menu sombre et menu clair, copiées telles quelles depuis le dépôt de Galet, au format PNG) : le logo de Silex figure en regard de son entrée, l'accent est bleu-vert.
+- **Mention de l'ancien accent orange retirée** de l'introduction de « Ce qui marche », en français comme en anglais ; légende et texte alternatif relus.
+- **Fiche Galet** : version 0.3.0, release v0.3.0 « Le logo de Silex en regard de son entrée », binaire de 222 208 octets sous le plafond de 320 Kio. Le décompte de scénarios QEMU de la 0.2.0 est retiré, faute de chiffre relu pour la 0.3.0.
+- Version 1.3.1 affichée dans le pied de page.
+
 ## 1.3.0 — 2026-12-11 · « Les pierres d'abord »
 
 - **Accroche** : les neuf pierres deviennent le sujet : logos à 96 px (Silex à 128 px au cœur) posés sans tuile sur un socle de leur teinte, nom et rôle dessous ; titre ramené à 6 rem ; l'encadré « En construction » devient une ligne d'état sous un filet. Sur téléphone, les pierres arrivent dans le premier écran, juste après la phrase.
