@@ -54,9 +54,28 @@
 
 <section class="heros" aria-labelledby="titre">
   <div class="cadre">
-    <div class="heros-texte">
+    <div class="heros-titre">
       <h1 id="titre">Silex</h1>
       <p class="phrase">Un système d'exploitation écrit de zéro en Rust, où chaque programme n'a que ce qu'on lui a confié.</p>
+    </div>
+
+    <nav class="gisement" aria-labelledby="gisement-titre">
+      <h2 id="gisement-titre" class="cache">Les neuf pierres</h2>
+      <ol>
+        <li class="t-basalte" style="--i:1"><a href="#basalte"><span class="socle"><img src="/logos/basalte.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Basalte</span> <span class="genre">Kernel</span></a></li>
+        <li class="t-galet" style="--i:2"><a href="#galet"><span class="socle"><img src="/logos/galet.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Galet</span> <span class="genre">Amorceur</span></a></li>
+        <li class="t-jaspe" style="--i:3"><a href="#jaspe"><span class="socle"><img src="/logos/jaspe.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Jaspe</span> <span class="genre">Interface</span></a></li>
+        <li class="t-pyrite" style="--i:4"><a href="#pyrite"><span class="socle"><img src="/logos/pyrite.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Pyrite</span> <span class="genre">Compilateur</span></a></li>
+        <li class="t-silex coeur" style="--i:0"><a href="#silex"><span class="socle"><img src="/logos/silex.svg" width="128" height="128" alt=""></span><span class="nom-pierre">Silex</span> <span class="genre">Système</span></a></li>
+        <li class="t-geode" style="--i:5"><a href="#geode"><span class="socle"><img src="/logos/geode.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Géode</span> <span class="genre">Applications</span></a></li>
+        <li class="t-ardoise" style="--i:6"><a href="#ardoise"><span class="socle"><img src="/logos/ardoise.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Ardoise</span> <span class="genre">Fichiers</span></a></li>
+        <li class="t-obsidienne" style="--i:7"><a href="#obsidienne"><span class="socle"><img src="/logos/obsidienne.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Obsidienne</span> <span class="genre">Coffre</span></a></li>
+        <li class="t-onyx" style="--i:8"><a href="#onyx"><span class="socle"><img src="/logos/onyx.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Onyx</span> <span class="genre">Cryptographie</span></a></li>
+      </ol>
+      <p class="legende-gisement">Neuf pierres, un système : chacune mène à sa fiche.</p>
+    </nav>
+
+    <div class="heros-suite">
       <p class="qualites">Un micro-noyau à capacités pour x86_64, démarré par UEFI. Chaque pilote, service et application est un processus isolé, avec ses autorisations explicites et ses quotas. Léger, rapide, modulaire, et sûr par construction : quand deux exigences s'opposent, la sécurité passe d'abord.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
@@ -67,22 +86,6 @@
         <a class="bouton bouton-second" href="https://github.com/silex-forge"><span>Le code sur GitHub</span></a>
       </div>
     </div>
-
-    <nav class="gisement" aria-labelledby="gisement-titre">
-      <h2 id="gisement-titre" class="cache">Les neuf pierres</h2>
-      <ol>
-        <li class="t-basalte" style="--i:1"><a href="#basalte"><img src="/logos/basalte.svg" width="64" height="64" alt="">Basalte</a></li>
-        <li class="t-galet" style="--i:2"><a href="#galet"><img src="/logos/galet.svg" width="64" height="64" alt="">Galet</a></li>
-        <li class="t-jaspe" style="--i:3"><a href="#jaspe"><img src="/logos/jaspe.svg" width="64" height="64" alt="">Jaspe</a></li>
-        <li class="t-pyrite" style="--i:4"><a href="#pyrite"><img src="/logos/pyrite.svg" width="64" height="64" alt="">Pyrite</a></li>
-        <li class="t-silex coeur" style="--i:0"><a href="#silex"><img src="/logos/silex.svg" width="80" height="80" alt="">Silex</a></li>
-        <li class="t-geode" style="--i:5"><a href="#geode"><img src="/logos/geode.svg" width="64" height="64" alt="">Géode</a></li>
-        <li class="t-ardoise" style="--i:6"><a href="#ardoise"><img src="/logos/ardoise.svg" width="64" height="64" alt="">Ardoise</a></li>
-        <li class="t-obsidienne" style="--i:7"><a href="#obsidienne"><img src="/logos/obsidienne.svg" width="64" height="64" alt="">Obsidienne</a></li>
-        <li class="t-onyx" style="--i:8"><a href="#onyx"><img src="/logos/onyx.svg" width="64" height="64" alt="">Onyx</a></li>
-      </ol>
-      <p class="legende-gisement">Neuf pierres, un système : chacune mène à sa fiche.</p>
-    </nav>
   </div>
 </section>
 
@@ -93,16 +96,16 @@
       <p class="intro">Le 11 décembre 2026, d'après les README des projets. Tout ce qui marche a été vu sous QEMU et OVMF ; Silex n'a jamais démarré sur un ordinateur réel.</p>
     </div>
     <div class="deux-colonnes">
-      <div class="bilan strate"><div class="contour taille"><div class="dedans taille">
+      <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>Ce qui marche</h3>
         <ul>
           <li>Galet propose un menu de démarrage dessiné par la boîte à outils Jaspe, sait passer la main aux autres systèmes, charge Basalte et lui passe la main.</li>
-          <li>Basalte prend la machine : mémoire, exceptions et interruptions, minuterie, objets et capacités, processus, ordonnanceur, appels système ; les messages entre processus sont faits, leur relecture indépendante est en cours de correction.</li>
+          <li>Basalte prend la machine : mémoire, exceptions et interruptions, minuterie, objets et capacités, processus, ordonnanceur, appels système ; les messages entre processus sont faits et relus.</li>
           <li>Un <code>init</code> de test éprouve le noyau puis arrête la machine. Tout se lit sur le port série.</li>
           <li>Sur la machine de travail, les bibliothèques de Jaspe, Géode et Ardoise passent leurs tests, Miri compris : Jaspe dessine déjà des fenêtres entières, Géode empaquette et vérifie une application, Ardoise relit une image en vérifiant chaque bloc. Obsidienne, le coffre de mots de passe, a sa conception et son format, sur l'hôte ; sa cryptographie vient d'Onyx, la couche commune, qui n'a encore aucun audit publié.</li>
         </ul>
       </div></div></div>
-      <div class="bilan strate"><div class="contour taille"><div class="dedans taille">
+      <div class="bilan bilan-non"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Ce qui ne marche pas encore</h3>
         <ul>
           <li>Après le passage au noyau, rien n'est dessiné à l'écran et aucune touche n'est lue.</li>
@@ -125,120 +128,115 @@
 
       <li id="silex" class="fiche fiche-large t-silex strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <img class="pierre-dessin" src="/logos/silex.svg" width="56" height="56" alt="">
-          <div><h3>Silex</h3><p class="role">Le système qui assemble</p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/silex.svg" width="80" height="80" alt=""></span>
+          <div><h3>Silex <span class="genre">Système</span></h3><p class="role">Le système qui assemble</p><p class="badge"><span>Documents seulement, version 0.11.1</span></p></div>
         </div>
         <div class="fiche-corps"><div>
         <p>La conception d'ensemble, la feuille de route et le manuel du système. Silex porte les étapes qui n'ont pas encore de projet à elles (pilotes, fichiers et terminal, côté système du bureau, réseau) et construira plus tard l'image complète à partir des autres.</p>
         <p class="nom">Le silex est la pierre qu'on taille et qui donne l'étincelle. La charte graphique en découle : des surfaces minérales coupées à angles vifs, et pour chaque pierre un logo et une teinte.</p>
         </div><div class="fiche-colonne">
-        <p class="etat"><strong>Documents seulement, version 0.11.1.</strong> Le dépôt public est resté à la 0.1.0, le noyau des débuts ; la suite y sera publiée quand le bureau fonctionnera. Décidé, pas construit : tout ce qui n'est pas dans le noyau, pilotes compris, tournera confiné en espace utilisateur ; comptes d'utilisateurs et écran de connexion ; chiffrement par utilisateur ; lanceur d'applications plein écran et sélecteur Alt-Tab.</p>
-        <dl><dt>Dernière release</dt><dd>v0.1.0, « Premier souffle »</dd></dl>
-        <p class="liens"><a href="https://github.com/silex-forge/silex">Dépôt</a><a href="https://github.com/silex-forge/silex/releases/tag/v0.1.0">Release v0.1.0</a></p>
+        <p class="etat">Le dépôt public est resté à la 0.1.0, le noyau des débuts ; la suite y sera publiée quand le bureau fonctionnera. Décidé, pas construit : tout ce qui n'est pas dans le noyau, pilotes compris, tournera confiné en espace utilisateur ; comptes d'utilisateurs et écran de connexion ; chiffrement par utilisateur ; lanceur d'applications plein écran et sélecteur Alt-Tab.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.1.0, « Premier souffle »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/silex">Dépôt</a><a href="https://github.com/silex-forge/silex/releases/tag/v0.1.0">Release v0.1.0</a></p></div>
         </div></div>
       </div></div></li>
 
       <li id="basalte" class="fiche t-basalte strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <img class="pierre-dessin" src="/logos/basalte.svg" width="56" height="56" alt="">
-          <div><h3>Basalte</h3><p class="role">Le noyau</p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/basalte.svg" width="80" height="80" alt=""></span>
+          <div><h3>Basalte <span class="genre">Kernel</span></h3><p class="role">Le noyau</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalon 1.7 (init) ouvert, version 0.6.7</span></p></div>
         </div>
         <p>Un micro-noyau à capacités qui ne garde que la mémoire, l'ordonnancement, les messages et les capacités : tout le reste vivra dans des processus isolés. Il définit aussi le protocole de démarrage et porte le banc de test QEMU.</p>
         <p class="nom">Le basalte est la roche sombre et dure des socles : ce sur quoi tout le reste repose.</p>
-        <p class="etat"><strong>Jalon 1.6 (messages) clos, version 0.6.5.</strong> Les jalons 1.1 à 1.5 (démarrage, mémoire, interruptions, capacités, processus et ordonnanceur) sont clos et relus ; la relecture finale indépendante du 1.6 est en cours de correction. Restent <code>init</code> (1.7) et plusieurs cœurs (1.8).</p>
-        <dl><dt>Dernière release</dt><dd>aucune depuis la séparation ; la 0.1.0 est celle de Silex</dd></dl>
-        <p class="liens"><a href="https://github.com/silex-forge/basalte">Dépôt</a></p>
+        <p class="etat">Les jalons 1.1 à 1.6 (démarrage, mémoire, interruptions, capacités, processus et ordonnanceur, messages) sont clos et relus ; un aller-retour de message coûte 1 502 ns sous KVM. Le jalon 1.7 fait d\'<code>init</code> un vrai premier processus ; restent plusieurs cœurs (1.8).</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.6.6, « La minuterie passe avant la tempête »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/basalte">Dépôt</a><a href="https://github.com/silex-forge/basalte/releases/tag/v0.6.6">Release v0.6.6</a></p></div>
       </div></div></li>
 
       <li id="galet" class="fiche t-galet strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <img class="pierre-dessin" src="/logos/galet.svg" width="56" height="56" alt="">
-          <div><h3>Galet</h3><p class="role">Le chargeur de démarrage</p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/galet.svg" width="80" height="80" alt=""></span>
+          <div><h3>Galet <span class="genre">Amorceur</span></h3><p class="role">Le chargeur de démarrage</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg><span>Fonctionne sous QEMU, version 0.2.0</span></p></div>
         </div>
         <p>Une application UEFI qui remplace GRUB : elle propose les autres systèmes que le micrologiciel connaît, avec menu et compte à rebours, puis charge Basalte, construit ses tables de pages, relève la carte mémoire et lui passe la main.</p>
         <p class="nom">Le galet est le percuteur qui donne le premier coup.</p>
-        <p class="etat"><strong>Fonctionne sous QEMU, version 0.2.0.</strong> Le menu de démarrage est dessiné par la boîte à outils Jaspe, dans un binaire de 212 992 octets ; 28 scénarios QEMU, dont 6 comparent des captures d'écran au pixel près. Non signé : Secure Boot doit être désactivé.</p>
-        <dl><dt>Dernière release</dt><dd>v0.2.0, « Le menu de Galet sur Jaspe », avec le binaire <code>BOOTX64.EFI</code></dd></dl>
-        <p class="liens"><a href="https://github.com/silex-forge/galet">Dépôt</a><a href="https://github.com/silex-forge/galet/releases/tag/v0.2.0">Release v0.2.0</a></p>
+        <p class="etat">Le menu de démarrage est dessiné par la boîte à outils Jaspe, dans un binaire de 212 992 octets ; 28 scénarios QEMU, dont 6 comparent des captures d'écran au pixel près. Non signé : Secure Boot doit être désactivé.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.2.0, « Le menu de Galet sur Jaspe », avec le binaire <code>BOOTX64.EFI</code></dd></dl><p class="liens"><a href="https://github.com/silex-forge/galet">Dépôt</a><a href="https://github.com/silex-forge/galet/releases/tag/v0.2.0">Release v0.2.0</a></p></div>
       </div></div></li>
 
       <li id="jaspe" class="fiche t-jaspe strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <img class="pierre-dessin" src="/logos/jaspe.svg" width="56" height="56" alt="">
-          <div><h3>Jaspe</h3><p class="role">La boîte à outils graphique</p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/jaspe.svg" width="80" height="80" alt=""></span>
+          <div><h3>Jaspe <span class="genre">Interface</span></h3><p class="role">La boîte à outils graphique</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Crates pures en cours, version 0.40.0</span></p></div>
         </div>
         <p>Géométrie, rastériseur, texte (bidirectionnel compris), icônes, mise en page et widgets, tout rendu sur le processeur. Jaspe porte aussi le système de design du bureau : charte, jetons, polices et icônes.</p>
         <p class="nom">Le jaspe est de la famille du silex ; on le taille et on le polit pour l'ornement. Sa direction artistique s'appelle « pierre taillée ».</p>
-        <p class="etat"><strong>Crates pures en cours, version 0.38.0.</strong> Sans <code>unsafe</code>, sans dépendance tierce, testées sur la machine de travail : menus et sous-menus, atlas de glyphes, profil de démarrage <code>jaspe-boot</code>, icônes de tête du menu de démarrage avec la place du logo de Silex. Effets visuels (transparence, flou) : seulement avec le futur rendu sur carte graphique ; le rendu sur processeur est opaque et n'en exécute aucun. Seul le menu de Galet l'emploie, sous QEMU ; rien ne s'affiche encore sur Silex.</p>
-        <dl><dt>Dernière release</dt><dd>v0.38.0, « Icônes de tête du menu de démarrage »</dd></dl>
-        <p class="liens"><a href="https://github.com/silex-forge/jaspe">Dépôt</a><a href="https://github.com/silex-forge/jaspe/releases/tag/v0.38.0">Release v0.38.0</a></p>
+        <p class="etat">Sans <code>unsafe</code>, sans dépendance tierce, testées sur la machine de travail : menus et sous-menus, atlas de glyphes, profil de démarrage <code>jaspe-boot</code>, logos des pierres rendus fidèles à leur fichier, palette des pierres (un schéma par pierre, Galet par défaut). Effets visuels (transparence, flou) : seulement avec le futur rendu sur carte graphique ; le rendu sur processeur est opaque et n'en exécute aucun. Seul le menu de Galet l'emploie, sous QEMU ; rien ne s'affiche encore sur Silex.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.40.0, « La palette des pierres »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/jaspe">Dépôt</a><a href="https://github.com/silex-forge/jaspe/releases/tag/v0.40.0">Release v0.40.0</a></p></div>
       </div></div></li>
 
       <li id="pyrite" class="fiche t-pyrite strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <img class="pierre-dessin" src="/logos/pyrite.svg" width="56" height="56" alt="">
-          <div><h3>Pyrite</h3><p class="role">Le compilateur et la bibliothèque standard</p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/pyrite.svg" width="80" height="80" alt=""></span>
+          <div><h3>Pyrite <span class="genre">Compilateur</span></h3><p class="role">Le compilateur et la bibliothèque standard</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg><span>Conception seulement, version 0.1.1</span></p></div>
         </div>
         <p>La bibliothèque standard de Rust portée sur Silex, puis la chaîne qui tournera sur Silex même : <code>rustc</code> avec Cranelift, un éditeur de liens, un assembleur et un outil de construction. Le but : que Silex construise Silex.</p>
         <p class="nom">La pyrite est le minerai de fer qui fait jaillir l'étincelle quand on la frappe contre le silex. Et Rust, c'est la rouille du fer.</p>
-        <p class="etat"><strong>Conception seulement, version 0.1.1.</strong> Conception, étude de faisabilité et plans des jalons ; aucun code, aucune cible chiffrée mesurée.</p>
-        <dl><dt>Dernière release</dt><dd>v0.1.0, « Conception et plans »</dd></dl>
-        <p class="liens"><a href="https://github.com/silex-forge/pyrite">Dépôt</a><a href="https://github.com/silex-forge/pyrite/releases/tag/v0.1.0">Release v0.1.0</a></p>
+        <p class="etat">Conception, étude de faisabilité et plans des jalons ; aucun code, aucune cible chiffrée mesurée.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.1.0, « Conception et plans »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/pyrite">Dépôt</a><a href="https://github.com/silex-forge/pyrite/releases/tag/v0.1.0">Release v0.1.0</a></p></div>
       </div></div></li>
 
       <li id="geode" class="fiche t-geode strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <img class="pierre-dessin" src="/logos/geode.svg" width="56" height="56" alt="">
-          <div><h3>Géode</h3><p class="role">Le répertoire d'applications</p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/geode.svg" width="80" height="80" alt=""></span>
+          <div><h3>Géode <span class="genre">Applications</span></h3><p class="role">Le répertoire d'applications</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalons G.1 à G.3 terminés, version 0.5.0</span></p></div>
         </div>
         <p>Le format des paquets, leur signature, l'index du dépôt, le client qui installe et met à jour. Rien n'est accordé à l'installation : chaque autorisation est demandée par le système, au moment où elle sert, et aucun paquet n'exécute de script d'installation.</p>
         <p class="nom">Une géode est une roche creuse tapissée de cristaux. Dans Géode, chaque fichier d'un paquet est un cristal, désigné par l'empreinte de son contenu.</p>
-        <p class="etat"><strong>Jalons G.1 à G.3 terminés, version 0.5.0.</strong> On peut valider une application, l'empaqueter, relire le paquet en le vérifiant octet par octet, et le déroulé du client refuse chacune des attaques connues contre les dépôts de paquets (un test par attaque, signatures Ed25519 seules pour l'instant). Pas de dépôt ni de client : Géode n'installe encore rien. Magasin d'applications et mise à jour du système : conçus, pas construits.</p>
-        <dl><dt>Dernière release</dt><dd>v0.4.0, « Fiche et paquet »</dd></dl>
-        <p class="liens"><a href="https://github.com/silex-forge/geode">Dépôt</a><a href="https://github.com/silex-forge/geode/releases/tag/v0.4.0">Release v0.4.0</a></p>
+        <p class="etat">On peut valider une application, l'empaqueter, relire le paquet en le vérifiant octet par octet, et le déroulé du client refuse chacune des attaques connues contre les dépôts de paquets (un test par attaque, signatures Ed25519 seules pour l'instant). Pas de dépôt ni de client : Géode n'installe encore rien. Magasin d'applications et mise à jour du système : conçus, pas construits.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.4.0, « Fiche et paquet »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/geode">Dépôt</a><a href="https://github.com/silex-forge/geode/releases/tag/v0.4.0">Release v0.4.0</a></p></div>
       </div></div></li>
 
       <li id="ardoise" class="fiche t-ardoise strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <img class="pierre-dessin" src="/logos/ardoise.svg" width="56" height="56" alt="">
-          <div><h3>Ardoise</h3><p class="role">Le système de fichiers</p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/ardoise.svg" width="80" height="80" alt=""></span>
+          <div><h3>Ardoise <span class="genre">Fichiers</span></h3><p class="role">Le système de fichiers</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalon A.1 fini, format v1, version 0.2.2</span></p></div>
         </div>
         <p>Tout l'arbre en copie sur écriture, avec des sommes de contrôle de bout en bout : rien n'est réécrit en place, un volume est toujours dans une génération validée. Pas de journal à rejouer, pas de <code>fsck</code> après une coupure.</p>
         <p class="nom">L'ardoise est la pierre sur laquelle on écrit, et elle se délite en feuillets : les instantanés, que le format prépare dès sa version 1.</p>
-        <p class="etat"><strong>Jalon A.1 fini, format v1, version 0.2.2.</strong> Ardoise lit et vérifie, elle n'écrit pas encore en ligne. L'outil de l'hôte crée, liste, relit et vérifie une image. Le chiffrement par utilisateur est prévu, pas écrit.</p>
-        <dl><dt>Dernière release</dt><dd>v0.2.0, « La pierre se lit »</dd></dl>
-        <p class="liens"><a href="https://github.com/silex-forge/ardoise">Dépôt</a><a href="https://github.com/silex-forge/ardoise/releases/tag/v0.2.0">Release v0.2.0</a></p>
+        <p class="etat">Ardoise lit et vérifie, elle n'écrit pas encore en ligne. L'outil de l'hôte crée, liste, relit et vérifie une image. Le chiffrement par utilisateur est prévu, pas écrit.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.2.0, « La pierre se lit »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/ardoise">Dépôt</a><a href="https://github.com/silex-forge/ardoise/releases/tag/v0.2.0">Release v0.2.0</a></p></div>
       </div></div></li>
 
       <li id="obsidienne" class="fiche t-obsidienne strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <img class="pierre-dessin" src="/logos/obsidienne.svg" width="56" height="56" alt="">
-          <div><h3>Obsidienne</h3><p class="role">Le coffre de mots de passe</p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/obsidienne.svg" width="80" height="80" alt=""></span>
+          <div><h3>Obsidienne <span class="genre">Coffre</span></h3><p class="role">Le coffre de mots de passe</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalon O.1 clos, sur l'hôte, version 0.2.1</span></p></div>
         </div>
         <p>Un service, <code>vaultd</code>, qui garde mots de passe, notes sécurisées et codes TOTP de chaque utilisateur et ne les donne jamais à lire à une application : elle demande un remplissage, l'utilisateur choisit l'entrée dans une fenêtre dessinée par le système, et seul le secret choisi part, une fois, vers l'application ou le site auquel il est lié.</p>
         <p class="nom">L'obsidienne est un verre volcanique noir et opaque, au tranchant le plus fin : on y voit son reflet, jamais à travers. Une application voit sa demande aboutir ; elle ne voit jamais le coffre.</p>
-        <p class="etat"><strong>Jalon O.1 clos, sur l'hôte, version 0.2.1.</strong> Modèle de menace, format v1 spécifié à l'octet et sa crate, <code>obsidienne-format</code> ; la cryptographie vient d'Onyx, prise à une révision exacte. Six heures de fuzzing sans un défaut. Aucun service, rien ne s'installe sur Silex : le moteur du coffre est le jalon O.2.</p>
-        <dl><dt>Dernière release</dt><dd>v0.2.1, « Le sceau d'Onyx »</dd></dl>
-        <p class="liens"><a href="https://github.com/silex-forge/obsidienne">Dépôt</a><a href="https://github.com/silex-forge/obsidienne/releases/tag/v0.2.1">Release v0.2.1</a></p>
+        <p class="etat">Modèle de menace, format v1 spécifié à l'octet et sa crate, <code>obsidienne-format</code> ; la cryptographie vient d'Onyx, prise à une révision exacte. Six heures de fuzzing sans un défaut. Aucun service, rien ne s'installe sur Silex : le moteur du coffre est le jalon O.2.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.2.1, « Le sceau d'Onyx »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/obsidienne">Dépôt</a><a href="https://github.com/silex-forge/obsidienne/releases/tag/v0.2.1">Release v0.2.1</a></p></div>
       </div></div></li>
 
       <li id="onyx" class="fiche t-onyx strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <img class="pierre-dessin" src="/logos/onyx.svg" width="56" height="56" alt="">
-          <div><h3>Onyx</h3><p class="role">La couche cryptographique commune</p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/onyx.svg" width="80" height="80" alt=""></span>
+          <div><h3>Onyx <span class="genre">Cryptographie</span></h3><p class="role">La couche cryptographique commune</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Premier code, sur l'hôte, version 0.2.0</span></p></div>
         </div>
         <p>Une seule couche de cryptographie pour tout le système : chiffrement authentifié, dérivation de clés, hachage de mots de passe, SHA-256 et signatures Ed25519, derrière une interface sûre. Un nonce ne sert qu'une fois, la séparation de domaine est obligatoire, les clés s'effacent. Rust seulement, aucun code C.</p>
         <p class="nom">L'onyx est la pierre dans laquelle on gravait les sceaux : Onyx scelle, dérive et vérifie pour tout le système.</p>
-        <p class="etat"><strong>Premier code, sur l'hôte, version 0.2.0.</strong> Sorti avec son historique du dépôt d'Obsidienne, son premier client ; la 0.2.0 ajoute ce qu'il faut à Géode (Ed25519 strict, SHA-256 en flux). <strong>Aucun audit publié</strong> : ni d'Onyx, ni des crates qu'il enveloppe, à leurs versions employées. Un audit est exigé avant toute version 1.0 ; ce n'est pas une bibliothèque prête pour la production.</p>
-        <dl><dt>Dernière release</dt><dd>v0.2.0, « Le sceau »</dd></dl>
-        <p class="liens"><a href="https://github.com/silex-forge/onyx">Dépôt</a><a href="https://github.com/silex-forge/onyx/releases/tag/v0.2.0">Release v0.2.0</a></p>
+        <p class="etat">Sorti avec son historique du dépôt d'Obsidienne, son premier client ; la 0.2.0 ajoute ce qu'il faut à Géode (Ed25519 strict, SHA-256 en flux). <strong>Aucun audit publié</strong> : ni d'Onyx, ni des crates qu'il enveloppe, à leurs versions employées. Un audit est exigé avant toute version 1.0 ; ce n'est pas une bibliothèque prête pour la production.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.2.0, « Le sceau »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/onyx">Dépôt</a><a href="https://github.com/silex-forge/onyx/releases/tag/v0.2.0">Release v0.2.0</a></p></div>
+      </div></div></li>
+
+      <li id="rustty" class="fiche fiche-annexe t-rustty"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete">
+          <span class="pierre-tuile"><svg class="pierre-dessin" viewBox="0 0 48 48" aria-hidden="true"><polygon class="b" points="6,8 42,8 44,10 44,38 42,40 6,40 4,38 4,10"/><polygon class="c" points="12,18 20,24 12,30 12,27 16,24 12,21"/><polygon class="c" points="22,29 32,29 32,32 22,32"/></svg></span>
+          <div><h3>rustty</h3><p class="role">Le futur terminal</p></div>
+        </div>
+        <p>Pas une pierre, mais un terminal qui attend son système : rustty, écrit en Rust et inspiré de kitty, est appelé à devenir le terminal de Silex.</p>
+        <div class="fiche-pied"><p class="liens"><a href="https://github.com/yrbane/rustty">Dépôt</a></p></div>
       </div></div></li>
     </ul>
-
-    <div class="rustty t-rustty">
-      <svg class="pierre-dessin" viewBox="0 0 48 48" aria-hidden="true"><polygon class="b" points="6,8 42,8 44,10 44,38 42,40 6,40 4,38 4,10"/><polygon class="c" points="12,18 20,24 12,30 12,27 16,24 12,21"/><polygon class="c" points="22,29 32,29 32,32 22,32"/></svg>
-      <p>Et un terminal qui attend son système : <a href="https://github.com/yrbane/rustty">rustty</a>, terminal en Rust inspiré de kitty, est appelé à devenir le terminal de Silex.</p>
-    </div>
   </div>
 </section>
 
@@ -246,12 +244,12 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="voir-titre">Ce qui tourne déjà</h2>
-      <p class="intro">Des sorties et des images réelles, produites par le code des dépôts. Rien n'est retouché : les rendus de Jaspe et le menu de Galet portent encore l'accent orange d'avant la palette harmonisée et les nouveaux logos, que ce site suit déjà.</p>
+      <p class="intro">Des sorties et des images réelles, produites par le code des dépôts. Rien n'est retouché. Les rendus de Jaspe suivent déjà la palette des pierres ; le menu de Galet 0.2.0 porte encore l'accent orange d'avant.</p>
     </div>
     <figure class="vitrine-jaspe">
         <div class="strate"><div class="planche taille">
           <div class="paire">
-            <img src="/img/jaspe-vitrine-clair.webp" width="820" height="420" alt="Fenêtre de gestionnaire de fichiers en thème clair : barre d'outils, longue liste de fichiers dont une ligne choisie, et un panneau de partage avec champ, case, segment et deux boutons.">
+            <img src="/img/jaspe-vitrine-clair.webp" width="820" height="420" alt="Fenêtre de gestionnaire de fichiers en thème clair : barre d'outils, longue liste de fichiers dont une ligne choisie, et un panneau de réglages avec champ, cases, segment et deux boutons, à l'accent bleu-vert.">
             <img src="/img/jaspe-vitrine-sombre-rtl.webp" width="820" height="420" alt="La même fenêtre en thème sombre, disposée de droite à gauche." loading="lazy">
           </div>
         </div></div>
@@ -334,27 +332,29 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <figcaption><strong>Extrait.</strong> Les trois commandes et leur sortie, telles que le README d'Ardoise les montre : une image créée à partir d'un dossier, listée, puis entièrement relue et vérifiée. Abîmez un octet et <code>check</code> dit quel bloc, quel objet, quelle règle.</figcaption>
     </figure>
 
-    <h3 class="sous-titre" id="dessine">Ce qui est dessiné, pas encore construit</h3>
-    <div class="maquettes">
-      <figure>
-        <div class="strate"><div class="planche taille">
-          <img src="/img/maquette-bureau-sombre.webp" width="1280" height="645" alt="Maquette du bureau de Silex en thème sombre : panneau latéral d'icônes, fenêtres Fichiers, Réglages et Terminal, une notification, et en bas à gauche un indicateur système qui signale que le Terminal utilise le réseau, avec un bouton Couper." loading="lazy">
-        </div></div>
-        <figcaption><span class="marque-maquette">Maquette</span>Le bureau tel que la charte le dessine : une page HTML statique du dépôt de Jaspe, capturée dans Chromium. Ce n'est pas Silex qui tourne. En bas à gauche, une surface que seul le système dessine dit quelle application utilise le réseau, et permet de couper.</figcaption>
-      </figure>
-      <figure>
-        <div class="strate"><div class="planche taille">
-          <img src="/img/maquette-autorisations-clair.webp" width="428" height="736" alt="Maquette d'une demande d'autorisation en thème clair : l'application Atelier web veut recevoir des connexions sur le port 8080 ; la demande, signée Silex, montre la raison donnée, la portée réseau local, et quatre choix : Refuser, Cette fois, Tant que l'application est ouverte, Toujours." loading="lazy">
-        </div></div>
-        <figcaption><span class="marque-maquette">Maquette</span>Une demande d'autorisation : c'est le système qui la dessine, jamais l'application, le premier choix est « Refuser », et la touche Entrée n'accorde rien.</figcaption>
-      </figure>
+    <div class="dessine">
+      <h3 class="sous-titre" id="dessine">Ce qui est dessiné, pas encore construit</h3>
+      <div class="maquettes">
+        <figure>
+          <div class="strate"><div class="planche taille">
+            <img src="/img/maquette-bureau-sombre.webp" width="1280" height="645" alt="Maquette du bureau de Silex en thème sombre : panneau latéral d'icônes, fenêtres Fichiers, Réglages et Terminal, une notification, et en bas à gauche un indicateur système qui signale que le Terminal utilise le réseau, avec un bouton Couper." loading="lazy">
+          </div></div>
+          <figcaption><span class="marque-maquette">Maquette</span>Le bureau tel que la charte le dessine : une page HTML statique du dépôt de Jaspe, capturée dans Chromium. Ce n'est pas Silex qui tourne. En bas à gauche, une surface que seul le système dessine dit quelle application utilise le réseau, et permet de couper.</figcaption>
+        </figure>
+        <figure>
+          <div class="strate"><div class="planche taille">
+            <img src="/img/maquette-autorisations-clair.webp" width="428" height="736" alt="Maquette d'une demande d'autorisation en thème clair : l'application Atelier web veut recevoir des connexions sur le port 8080 ; la demande, signée Silex, montre la raison donnée, la portée réseau local, et quatre choix : Refuser, Cette fois, Tant que l'application est ouverte, Toujours." loading="lazy">
+          </div></div>
+          <figcaption><span class="marque-maquette">Maquette</span>Une demande d'autorisation : c'est le système qui la dessine, jamais l'application, le premier choix est « Refuser », et la touche Entrée n'accorde rien.</figcaption>
+        </figure>
+      </div>
+      <ul class="decide" aria-label="Décidé, pas construit">
+        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Un lanceur d'applications plein écran</strong><p>Une grille de grandes icônes SVG, ouverte par la touche Silex (la touche Super) ou par le bouton-logo du panneau. Décidé, pas construit.</p></li>
+        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Un sélecteur Alt-Tab</strong><p>Pour passer d'une fenêtre à l'autre. Ni la touche Silex ni Alt-Tab ne sont jamais livrées aux applications. Décidé, pas construit.</p></li>
+        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Des effets, avec la carte graphique seulement</strong><p>Transparence, flou, micro-effets 3D et animations attendront le futur rendu sur carte graphique. Le rendu sur processeur est opaque et immédiat : le premier bureau sera sans effets.</p></li>
+        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Un logo par pierre, le même partout</strong><p>Un seul fichier SVG par pierre, jamais redessiné ni décliné ; ce site sert les fichiers tels quels. La palette harmonisée (accent bleu-vert du galet) les accompagne.</p></li>
+      </ul>
     </div>
-    <ul class="decide" aria-label="Décidé, pas construit">
-      <li><strong>Un lanceur d'applications plein écran</strong><p>Une grille de grandes icônes SVG, ouverte par la touche Silex (la touche Super) ou par le bouton-logo du panneau. Décidé, pas construit.</p></li>
-      <li><strong>Un sélecteur Alt-Tab</strong><p>Pour passer d'une fenêtre à l'autre. Ni la touche Silex ni Alt-Tab ne sont jamais livrées aux applications. Décidé, pas construit.</p></li>
-      <li><strong>Des effets, avec la carte graphique seulement</strong><p>Transparence, flou, micro-effets 3D et animations attendront le futur rendu sur carte graphique. Le rendu sur processeur est opaque et immédiat : le premier bureau sera sans effets.</p></li>
-      <li><strong>Un logo par pierre, le même partout</strong><p>Un seul fichier SVG par pierre, jamais redessiné ni décliné ; ce site sert les fichiers tels quels. La palette harmonisée (accent bleu-vert du galet) les accompagne.</p></li>
-    </ul>
   </div>
 </section>
 
@@ -405,7 +405,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="20,78 420,78 424,82 424,128 420,132 20,132 16,128 16,82"/>
 <rect class="t-fill" x="16" y="82" width="5" height="46"/>
 <text class="titre" x="32" y="101">Galet</text>
-<text class="petit" x="32" y="120">chargeur : menu, chaînage, tables de pages</text>
+<text class="petit" x="32" y="120">Amorceur : menu, chaînage, tables de pages</text>
 <polygon class="signe-plein" points="407,88 414,95 407,102 400,95"/>
 </g>
 <g class="t-basalte">
@@ -413,7 +413,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="20,196 420,196 424,200 424,246 420,250 20,250 16,246 16,200"/>
 <rect class="t-fill" x="16" y="200" width="5" height="46"/>
 <text class="titre" x="32" y="219">Basalte</text>
-<text class="petit" x="32" y="238">noyau : mémoire, ordonnancement, messages, capacités</text>
+<text class="petit" x="32" y="238">Kernel : mémoire, ordonnancement, messages, capacités</text>
 <g class="signe-moitie"><polygon class="m" points="407,206 407,220 400,213"/><polygon points="407,206 414,213 407,220 400,213"/></g>
 </g>
 <g class="t-silex">
@@ -429,7 +429,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,396 212,396 216,400 216,446 212,450 32,450 28,446 28,400"/>
 <rect class="t-fill" x="28" y="400" width="5" height="46"/>
 <text class="titre" x="44" y="419">Ardoise</text>
-<text class="petit" x="44" y="438">fichiers, service fs</text>
+<text class="petit" x="44" y="438">Fichiers : service fs</text>
 <g class="signe-moitie"><polygon class="m" points="199,406 199,420 192,413"/><polygon points="199,406 206,413 199,420 192,413"/></g>
 </g>
 <g class="t-rustty">
@@ -469,7 +469,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,618 212,618 216,622 216,668 212,672 32,672 28,668 28,622"/>
 <rect class="t-fill" x="28" y="622" width="5" height="46"/>
 <text class="titre" x="44" y="641">Obsidienne</text>
-<text class="petit" x="44" y="660">coffre de mots de passe</text>
+<text class="petit" x="44" y="660">Coffre de mots de passe</text>
 <g class="signe-moitie"><polygon class="m" points="199,628 199,642 192,635"/><polygon points="199,628 206,635 199,642 192,635"/></g>
 </g>
 <g class="t-onyx">
@@ -477,7 +477,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="228,618 408,618 412,622 412,668 408,672 228,672 224,668 224,622"/>
 <rect class="t-fill" x="224" y="622" width="5" height="46"/>
 <text class="titre" x="240" y="641">Onyx</text>
-<text class="petit" x="240" y="660">cryptographie, sans C</text>
+<text class="petit" x="240" y="660">Cryptographie, sans C</text>
 <g class="signe-moitie"><polygon class="m" points="395,628 395,642 388,635"/><polygon points="395,628 402,635 395,642 388,635"/></g>
 </g>
 <g class="t-pyrite">
@@ -485,7 +485,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,692 408,692 412,696 412,742 408,746 32,746 28,742 28,696"/>
 <rect class="t-fill" x="28" y="696" width="5" height="46"/>
 <text class="titre" x="44" y="715">Pyrite</text>
-<text class="petit" x="44" y="734">bibliothèque standard et compilateur Rust</text>
+<text class="petit" x="44" y="734">Compilateur et bibliothèque standard Rust</text>
 <polygon class="signe-vide" points="395,702 402,709 395,716 388,709"/>
 </g>
 </svg>
@@ -525,44 +525,44 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li class="en-cours"><div>
         <h3>Noyau et chargeur</h3>
         <p class="preuve">Preuve : un <code>init</code> de test éprouve le noyau sous QEMU.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>En cours : jalons 1.1 à 1.6 clos ; relecture finale indépendante du 1.6 en cours de correction.</p>
-        <p class="projets">Basalte, Galet</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>En cours : jalons 1.1 à 1.6 clos et relus, jalon 1.7 (init) ouvert.</p>
+        <p class="projets">Basalte <span class="genre-court">(Kernel)</span>, Galet <span class="genre-court">(Amorceur)</span></p>
       </div></li>
       <li><div>
         <h3>Pilotes</h3>
         <p class="preuve">Bus PCI, virtio (disque, écran, clavier, tablette), gestionnaire de périphériques. Preuve : une image à l'écran, clavier et tablette lus, disque lu et écrit.</p>
         <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Conçue, jalons 2.1 à 2.7 proposés, pas commencée. Décidé : chaque pilote tourne confiné en espace utilisateur, aucun dans le noyau.</p>
-        <p class="projets">Silex</p>
+        <p class="projets">Silex <span class="genre-court">(Système)</span></p>
       </div></li>
       <li><div>
         <h3>Fichiers et terminal</h3>
         <p class="preuve">Fichiers, console, terminal et shell, autorisations et quotas en forme texte. Preuve : un shell lit et écrit des fichiers.</p>
         <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Conçue, pas commencée côté système ; Ardoise lit déjà ses images sur l'hôte (jalon A.1). Prévus : comptes d'utilisateurs et connexion en console, chiffrement par utilisateur, mise à jour du système par clé USB.</p>
-        <p class="projets">Silex, Ardoise, Géode</p>
+        <p class="projets">Silex <span class="genre-court">(Système)</span>, Ardoise <span class="genre-court">(Fichiers)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
         <h3>Bibliothèque standard</h3>
         <p class="preuve">Preuve : un programme Rust ordinaire tourne sur Silex.</p>
         <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Conçue et planifiée.</p>
-        <p class="projets">Pyrite</p>
+        <p class="projets">Pyrite <span class="genre-court">(Compilateur)</span></p>
       </div></li>
       <li><div>
         <h3>Compilateur</h3>
         <p class="preuve">Preuve : Silex construit Silex.</p>
         <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Conçue et planifiée.</p>
-        <p class="projets">Pyrite</p>
+        <p class="projets">Pyrite <span class="genre-court">(Compilateur)</span></p>
       </div></li>
       <li><div>
         <h3>Bureau</h3>
         <p class="preuve">Compositeur, session, applications, autorisations graphiques. Preuve : on démarre sur le bureau.</p>
         <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>Côté système pas commencé ; la boîte à outils (Jaspe), le format des paquets (Géode) et le coffre de mots de passe (Obsidienne) avancent sur l'hôte. Prévus : connexion graphique, session par utilisateur, magasin d'applications, lanceur plein écran et Alt-Tab ; effets seulement avec le rendu sur carte graphique.</p>
-        <p class="projets">Silex, Jaspe, Géode, Obsidienne</p>
+        <p class="projets">Silex <span class="genre-court">(Système)</span>, Jaspe <span class="genre-court">(Interface)</span>, Géode <span class="genre-court">(Applications)</span>, Obsidienne <span class="genre-court">(Coffre)</span></p>
       </div></li>
       <li><div>
         <h3>Réseau, pare-feu, SSH</h3>
         <p class="preuve">Réseau, pare-feu par application, DNS, SSH. Preuve : on se connecte en SSH depuis l'hôte.</p>
         <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Architecture seulement ; TLS (obligatoire pour Géode) : pile à choisir.</p>
-        <p class="projets">Silex, Obsidienne, Onyx</p>
+        <p class="projets">Silex <span class="genre-court">(Système)</span>, Obsidienne <span class="genre-court">(Coffre)</span>, Onyx <span class="genre-court">(Cryptographie)</span></p>
       </div></li>
     </ol>
   </div>
@@ -625,6 +625,9 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 
 <footer class="pied">
   <div class="cadre">
+    <nav class="pied-pierres" aria-label="Les neuf pierres">
+      <ul><li class="t-basalte"><a href="#basalte"><img src="/logos/basalte.svg" width="40" height="40" alt="Basalte, Kernel"></a></li><li class="t-galet"><a href="#galet"><img src="/logos/galet.svg" width="40" height="40" alt="Galet, Amorceur"></a></li><li class="t-jaspe"><a href="#jaspe"><img src="/logos/jaspe.svg" width="40" height="40" alt="Jaspe, Interface"></a></li><li class="t-pyrite"><a href="#pyrite"><img src="/logos/pyrite.svg" width="40" height="40" alt="Pyrite, Compilateur"></a></li><li class="t-silex"><a href="#silex"><img src="/logos/silex.svg" width="40" height="40" alt="Silex, Système"></a></li><li class="t-geode"><a href="#geode"><img src="/logos/geode.svg" width="40" height="40" alt="Géode, Applications"></a></li><li class="t-ardoise"><a href="#ardoise"><img src="/logos/ardoise.svg" width="40" height="40" alt="Ardoise, Fichiers"></a></li><li class="t-obsidienne"><a href="#obsidienne"><img src="/logos/obsidienne.svg" width="40" height="40" alt="Obsidienne, Coffre"></a></li><li class="t-onyx"><a href="#onyx"><img src="/logos/onyx.svg" width="40" height="40" alt="Onyx, Cryptographie"></a></li></ul>
+    </nav>
     <div>
       <h2>Licences</h2>
       <p>Tous les projets de Silex sont sous double licence, au choix : MIT ou Apache-2.0.</p>
@@ -640,7 +643,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>Ce site</h2>
-      <p>HTML et CSS écrits à la main, sans cadriciel, sans traceur, sans ressource externe. Les logos sont les fichiers SVG des pierres, servis tels quels. Version <span class="chiffres">1.2.0</span>.</p>
+      <p>HTML et CSS écrits à la main, sans cadriciel, sans traceur, sans ressource externe. Les logos sont les fichiers SVG des pierres, servis tels quels. Version <span class="chiffres">1.3.0</span>.</p>
     </div>
   </div>
 </footer>

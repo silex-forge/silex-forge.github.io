@@ -1,5 +1,22 @@
 # Journal des versions
 
+## 1.3.0 — 2026-12-11 · « Les pierres d'abord »
+
+- **Accroche** : les neuf pierres deviennent le sujet : logos à 96 px (Silex à 128 px au cœur) posés sans tuile sur un socle de leur teinte, nom et rôle dessous ; titre ramené à 6 rem ; l'encadré « En construction » devient une ligne d'état sous un filet. Sur téléphone, les pierres arrivent dans le premier écran, juste après la phrase.
+- **Rôle sous chaque nom** (demande de l'utilisateur) : Silex Système, Basalte Kernel, Galet Amorceur, Jaspe Interface, Pyrite Compilateur, Géode Applications, Ardoise Fichiers, Obsidienne Coffre, Onyx Cryptographie (en anglais System, Kernel, Bootloader, Interface, Compiler, Applications, Files, Vault, Cryptography), dans le lien de chaque tuile, dans les fiches, dans le schéma d'architecture, dans la feuille de route et dans le pied.
+- **Fiches** : logo à 80 px sur une tuile taillée du voile de la pierre ; état et version en tête, avec le losange plein, à moitié ou vide ; release et liens collés en bas, alignés d'une fiche à l'autre ; liens en boutons de 44 px ; rustty en dixième carte, en pointillés, parce que ce n'est pas une pierre.
+- **Où en est Silex** : « ce qui marche » en carte pleine à filet d'encre, « ce qui ne marche pas encore » en contour seul ; puces en losanges.
+- **Dessiné, pas construit** : maquettes et décisions dans un cadre en pointillés sur le fond de la page, chaque décision marquée du losange vide, pour qu'on ne prenne jamais une maquette pour Silex.
+- **Rendus de Jaspe refaits** depuis Jaspe 0.40.0 (palette des pierres) : la vitrine relancée depuis le tag, la planche des widgets prise à sa référence ; plus d'orange chez Jaspe, seul le menu de Galet 0.2.0 le garde, et la page le dit.
+- **Faits relus** : Basalte 0.6.7, jalons 1.1 à 1.6 clos et relus, jalon 1.7 (`init`) ouvert, release v0.6.6 ; Jaspe 0.40.0, release v0.40.0.
+- **Navigation** : barre d'une ligne sur téléphone (menu qui défile de côté), cibles de 44 px, ancre active sans script (`:target-current`, sinon la section atteinte par un lien), langue séparée d'un filet.
+- **Schéma** : plus de défilement de côté sur téléphone ; textes grossis pour rester lisibles réduits.
+- **Feuille de route** : un rail relie les sept étapes, seule l'étape en cours est pleine ; états moins gras.
+- **Fabrication** : deux colonnes au lieu de quatre, pour des citations moins hachées. **Pied** : rangée des neuf pierres.
+- **Détails** : sélection, barres de défilement et `accent-color` aux couleurs du site, césure en français et en anglais, appui des boutons, feuille d'impression (toujours en clair, sans barre ni fonds, adresses des liens écrites).
+- **Contrastes** : 132 couples recalculés (dont le texte des liens de fiche au survol), aucun échec ; minimum 3,27:1 en clair, 3,53:1 en sombre, pour des bordures.
+- **Poids** de l'accueil : 291 Kio contre 273 (+18 Kio : 7 Kio de CSS, 6 de HTML, 7 pour les nouveaux rendus de Jaspe, plus détaillés).
+
 ## 1.2.0 — 2026-12-11 · « Neuf pierres et leurs logos »
 
 - **Logos des pierres** : les neuf fichiers SVG validés le 2026-12-11 (Silex, Basalte, Galet, Jaspe, Pyrite, Géode, Ardoise, Obsidienne, Onyx) servis tels quels depuis `logos/`, copiés à l'octet près de `design/logo/` du dépôt de Jaspe (sommes SHA-256 identiques, contrôlées par `outils/verifier.py`) ; jamais redessinés, recolorés ni déclinés par thème. Le logo de Silex remplace l'ancien éclat à étincelle orange dans la barre, comme icône de l'onglet (`favicon.svg` retiré) et sur la page 404 ; chaque fiche porte le logo de sa pierre.

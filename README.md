@@ -13,7 +13,7 @@ Ses couleurs suivent la palette harmonisée de la charte de Jaspe (décidée le 
 | `index.html` | La page française, qui fait foi. |
 | `en/index.html` | La page anglaise : même structure, mêmes images. |
 | `404.html` | La page d'erreur, servie par GitHub Pages. |
-| `style.css` | Toute la mise en forme : jetons de couleur des deux thèmes, teinte de chaque pierre, pans à 45°, strate, rangée des pierres de l'accroche (qui se posent au chargement, immobiles sous `prefers-reduced-motion`). |
+| `style.css` | Toute la mise en forme : jetons de couleur des deux thèmes, teinte de chaque pierre, pans à 45°, strate, gisement des pierres de l'accroche (chacune sur son socle teinté, son nom et ce qu'elle est dessous ; elles se posent au chargement, immobiles sous `prefers-reduced-motion`), fiches, ancre active du menu sans script (`:target-current`, sinon `:target`), feuille d'impression. |
 | `logos/` | Les logos des neuf pierres, copiés à l'octet près de `design/logo/` du dépôt de Jaspe (validés le 2026-12-11). Jamais redessinés, recolorés ni déclinés ; `logos/silex.svg` sert aussi d'icône de l'onglet. |
 | `fonts/` | Atkinson Hyperlegible Next et JetBrains Mono, en sous-ensembles WOFF2, avec leur licence OFL. |
 | `img/` | Rendus réels et maquettes de Jaspe (WebP), captures réelles de Galet, image de partage (`partage.png`, faite des logos). |
@@ -63,7 +63,7 @@ Un logo ne se retouche jamais ici. Quand la charte de Jaspe en publie un nouveau
 
 ## Ce que montrent les images
 
-- **Rendus réels** : `jaspe-vitrine-*.webp` (exemple `vitrine` de Jaspe) et `jaspe-widgets-*.webp` (planche de référence des widgets). Ils sont produits par le code de Jaspe et portent encore l'accent orange d'avant la palette harmonisée, comme les captures de Galet (`galet-menu-*.webp`) ; la page le dit.
+- **Rendus réels** : `jaspe-vitrine-*.webp` (exemple `vitrine` de Jaspe) et `jaspe-widgets-*.webp` (planche de référence des widgets). Ils sont produits par le code de Jaspe 0.40.0 (palette des pierres) : la vitrine est rendue par `cargo run --release -p jaspe-widgets --example vitrine` depuis le tag, identique au pixel près à sa référence, la planche est la référence versée au même tag ; images WebP sans perte. Les captures de Galet (`galet-menu-*.webp`) portent encore l'accent orange de Galet 0.2.0 ; la page le dit.
 - **Maquettes** : `maquette-*.webp`, des pages HTML statiques de `design/mockups/` dans Jaspe, capturées dans Chromium sans tête. Elles sont légendées « Maquette » sur le site, parce que rien ne s'affiche encore sur Silex.
 - Les sorties série (Basalte et Galet) et la sortie de l'outil Ardoise sont recopiées de leurs README et légendées « Extrait ».
 
