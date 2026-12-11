@@ -23,7 +23,7 @@ TEXTES = {
                 "Basalte lance init et lui confie des capacités. En espace utilisateur, "
                 "chaque élément est un processus isolé : pilotes, puis fichiers (Ardoise) "
                 "et terminal, puis bureau (dessiné avec Jaspe) et applications (installées "
-                "par Géode), puis réseau. Pyrite fournit la bibliothèque standard et le compilateur.",
+                "par Géode), puis réseau, avec le coffre de mots de passe (Obsidienne). Pyrite fournit la bibliothèque standard et le compilateur.",
         "noyau": "Espace noyau",
         "user": "Espace utilisateur",
         "user2": "un processus isolé par boîte",
@@ -34,12 +34,13 @@ TEXTES = {
             "uefi": ("Micrologiciel UEFI de la machine", ""),
             "galet": ("Galet", "chargeur : menu, chaînage, tables de pages"),
             "basalte": ("Basalte", "noyau : mémoire, ordonnancement, messages, capacités"),
-            "pilotes": ("Pilotes", "étape 2 : PCI, virtio (disque, écran, clavier)"),
+            "pilotes": ("Pilotes", "étape 2 : PCI, virtio, confinés hors du noyau"),
             "ardoise": ("Ardoise", "fichiers, service fs"),
             "terminal": ("Terminal", "étape 3 : shell ; rustty"),
             "bureau": ("Bureau", "étape 6, dessiné par Jaspe"),
             "apps": ("Applications", "installées par Géode"),
             "reseau": ("Réseau", "étape 7 : pare-feu par application, DNS, SSH"),
+            "coffre": ("Obsidienne", "coffre de mots de passe (vaultd)"),
             "pyrite": ("Pyrite", "bibliothèque standard et compilateur Rust"),
         },
     },
@@ -49,7 +50,7 @@ TEXTES = {
                 "Basalte starts init and hands it capabilities. In user space every "
                 "element is an isolated process: drivers, then files (Ardoise) and the "
                 "terminal, then the desktop (drawn with Jaspe) and applications (installed "
-                "by Géode), then networking. Pyrite provides the standard library and the compiler.",
+                "by Géode), then networking, with the password vault (Obsidienne). Pyrite provides the standard library and the compiler.",
         "noyau": "Kernel space",
         "user": "User space",
         "user2": "one isolated process per box",
@@ -60,12 +61,13 @@ TEXTES = {
             "uefi": ("The machine's UEFI firmware", ""),
             "galet": ("Galet", "loader: menu, chainloading, page tables"),
             "basalte": ("Basalte", "kernel: memory, scheduling, messages, capabilities"),
-            "pilotes": ("Drivers", "stage 2: PCI, virtio (disk, display, keyboard)"),
+            "pilotes": ("Drivers", "stage 2: PCI, virtio, confined outside the kernel"),
             "ardoise": ("Ardoise", "file system, fs service"),
             "terminal": ("Terminal", "stage 3: shell; rustty"),
             "bureau": ("Desktop", "stage 6, drawn by Jaspe"),
             "apps": ("Applications", "installed by Géode"),
             "reseau": ("Networking", "stage 7: per-app firewall, DNS, SSH"),
+            "coffre": ("Obsidienne", "password vault (vaultd)"),
             "pyrite": ("Pyrite", "Rust standard library and compiler"),
         },
     },
@@ -82,9 +84,10 @@ BOITES = [
     ("bureau", 28, 470, 188, 54, "jaspe", "moitie"),
     ("apps", 224, 470, 188, 54, "geode", "moitie"),
     ("reseau", 28, 544, 384, 54, "silex", "vide"),
-    ("pyrite", 28, 618, 384, 54, "pyrite", "vide"),
+    ("coffre", 28, 618, 384, 54, "obsidienne", "moitie"),
+    ("pyrite", 28, 692, 384, 54, "pyrite", "vide"),
 ]
-HAUTEUR = 700
+HAUTEUR = 774
 
 
 def pans(x, y, w, h, p):
@@ -125,8 +128,8 @@ def dessiner(langue):
     o.append(f'<polygon class="zone-fond" points="{pans(4, 170, 432, 92, 6)}"/>')
     o.append(f'<polygon class="zone" points="{pans(4, 170, 432, 92, 6)}"/>')
     o.append(f'<text class="zone-titre" x="16" y="189">{escape(t["noyau"])}</text>')
-    o.append(f'<polygon class="zone-fond" points="{pans(4, 290, 432, 400, 6)}"/>')
-    o.append(f'<polygon class="zone" points="{pans(4, 290, 432, 400, 6)}"/>')
+    o.append(f'<polygon class="zone-fond" points="{pans(4, 290, 432, 474, 6)}"/>')
+    o.append(f'<polygon class="zone" points="{pans(4, 290, 432, 474, 6)}"/>')
     o.append(f'<text class="zone-titre" x="16" y="310">{escape(t["user"])}</text>')
     o.append(f'<text class="petit" x="232" y="310">{escape(t["user2"])}</text>')
     # flèches entre les étages

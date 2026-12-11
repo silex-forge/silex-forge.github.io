@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.1.0 — 2026-12-11 · « Une huitième pierre »
+
+- Nouvelle fiche : **Obsidienne**, le coffre de mots de passe du système (`vaultd`), au même format que les autres (rôle, sens du nom, état, dernière release) ; dite telle qu'elle est : conception, format v1 et deux crates sur l'hôte (version 0.1.4), aucun service utilisable. Teinte `t-obsidienne` (lie-de-vin, 4,5:1 au moins dans les deux thèmes), pierre dessinée, boîte « coffre » ajoutée au schéma d'architecture (`outils/schema.py`).
+- « Sept pierres » devient « Huit pierres » (titre, description de partage, pages française et anglaise).
+- Versions et états relus à la tête de chaque dépôt : Silex 0.10.3, Basalte 0.6.4 (jalon 1.6 clos, relecture finale indépendante en cours de correction, toujours aucune release), Galet 0.2.0 (menu dessiné par Jaspe, première release avec binaire), Jaspe 0.35.0, Géode 0.5.0 (jalons G.1 à G.3, signatures et chaîne de confiance ; dernière release v0.4.0), Ardoise 0.3.0 (format v2), Pyrite inchangée.
+- Dans « Ce qui tourne déjà » : les **vraies captures** du menu de Galet sous QEMU, en sombre et en clair (`img/galet-menu-*.webp`, copiées de `docs/captures/` de Galet), légendées comme captures réelles ; bannière de l'extrait série passée à 0.6.4.
+- Décisions de conception reflétées, marquées « prévu » ou « décidé, pas construit » : tout ce qui n'est pas dans le noyau tourne confiné en espace utilisateur, pilotes compris ; comptes d'utilisateurs et connexion ; chiffrement par utilisateur ; mise à jour du système et magasin dans Géode ; cryptographie en Rust seulement. Dépendances : ligne d'Obsidienne ; feuille de route : étapes 1, 2, 3, 6 et 7 complétées.
+- Chiffres des principes de fabrication relus à la source : 49 scénarios QEMU (Basalte), 123 tests (Ardoise), Géode importe deux crates de cryptographie (`sha2`, `ed25519-dalek`).
+
 ## 1.0.0 — 2026-12-11 · « La pierre et l'étincelle »
 
 - Première version du site vitrine de l'organisation `silex-forge`, publiée par GitHub Pages à l'adresse https://silex-forge.github.io/.

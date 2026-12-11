@@ -82,6 +82,7 @@
 .t-pyrite  { --t: #786100; --t-voile: #F2E8C9; --t-plein: #D9BB5C; }
 .t-geode   { --t: #754D9E; --t-voile: #EEE1FF; --t-plein: #D1A8FF; }
 .t-ardoise { --t: #46619C; --t-voile: #DDE8FF; --t-plein: #9DBDFF; }
+.t-obsidienne { --t: #8C2A5E; --t-voile: #FBE0EE; --t-plein: #F09CC8; }
 .t-rustty  { --t: #007346; --t-voile: #D0F2DC; --t-plein: #6CD79D; }
 @media (prefers-color-scheme: dark) {
   .t-silex   { --t: #FFA838; --t-voile: #432600; }
@@ -91,6 +92,7 @@
   .t-pyrite  { --t: #D9BB5C; --t-voile: #382D08; }
   .t-geode   { --t: #D1A8FF; --t-voile: #352645; }
   .t-ardoise { --t: #9DBDFF; --t-voile: #222D45; }
+  .t-obsidienne { --t: #F09CC8; --t-voile: #3A1428; }
   .t-rustty  { --t: #6CD79D; --t-voile: #0E3622; }
 }
 
