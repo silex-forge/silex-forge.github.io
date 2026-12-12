@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.3.2 — 2026-12-12 · « Un premier pas hors de QEMU »
+
+- **Où en est Silex** : premier démarrage sur une vraie machine le 12 décembre 2026, depuis une clé USB ; le menu de Galet 0.3.0 s'affiche et lance un autre système installé. Le noyau Basalte n'affiche encore rien à l'écran (il n'écrit que sur le port série) : son démarrage sur matériel réel n'est pas encore constaté. Page française et page anglaise.
+- **Fiches mises à jour** sur les versions taguées : Basalte 0.6.6, Galet 0.3.0, Jaspe 0.41.3, Géode 0.5.1, Ardoise 0.3.1, Obsidienne 0.2.9, Onyx 0.13.0 ; titres et liens des releases corrigés.
+- **Basalte** : la note de sécurité de son README (usage après libération dans le noyau, versions 0.6.2 à 0.6.10 à ne pas employer, correction en 0.6.11 pas encore publiée sous tag) est reprise dans sa fiche.
+- **Onyx** : deux relectures indépendantes ont trouvé des défauts, tous corrigés ; la fiche garde « aucun audit publié ».
+- **Galet** : binaire de 222 208 octets, le décompte de scénarios QEMU est retiré, faute de chiffre relu pour la 0.3.0.
+- Version 1.3.2 affichée dans le pied de page.
+
 ## 1.3.1 — 2026-12-11 · « Le menu de Galet en bleu-vert »
 
 - **Captures de Galet remplacées** par celles de la 0.3.0 (menu sombre et menu clair, copiées telles quelles depuis le dépôt de Galet, au format PNG) : le logo de Silex figure en regard de son entrée, l'accent est bleu-vert.

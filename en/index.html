@@ -93,7 +93,7 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="etat-titre">Where Silex stands</h2>
-      <p class="intro">On 11 December 2026, according to the projects' READMEs. Everything that works has been seen under QEMU and OVMF; Silex has never booted on a real computer.</p>
+      <p class="intro">On 12 December 2026, according to the projects' READMEs. Almost everything that works has been seen under QEMU and OVMF. First boot on a real machine on 12 December 2026, from a USB stick: the Galet 0.3.0 menu appears and launches another installed system. The Basalte kernel itself still shows nothing on screen (it writes only to the serial port), so its boot on real hardware has not yet been observed.</p>
     </div>
     <div class="deux-colonnes">
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
@@ -143,11 +143,11 @@
       <li id="basalte" class="fiche t-basalte strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/basalte.svg" width="80" height="80" alt=""></span>
-          <div><h3>Basalte <span class="genre">Kernel</span></h3><p class="role">The kernel</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Milestone 1.7 (init) open, version 0.6.7</span></p></div>
+          <div><h3>Basalte <span class="genre">Kernel</span></h3><p class="role">The kernel</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Milestone 1.7 (init) in progress, version 0.6.6</span></p></div>
         </div>
         <p>A capability microkernel that keeps only memory, scheduling, messages and capabilities: everything else will live in isolated processes. It also defines the boot protocol and carries the QEMU test bench.</p>
         <p class="nom">Basalt is the dark, hard bedrock: what everything else rests on.</p>
-        <p class="etat">Milestones 1.1 to 1.6 (boot, memory, interrupts, capabilities, processes and scheduler, messages) are closed and reviewed; a message round trip costs 1,502 ns under KVM. Milestone 1.7 turns <code>init</code> into a real first process; multiple cores (1.8) remain.</p>
+        <p class="etat">Milestones 1.1 to 1.6 (boot, memory, interrupts, capabilities, processes and scheduler, messages) are closed and reviewed; a message round trip costs 1,502 ns under KVM. Milestone 1.7 makes <code>init</code> a real first process; several cores remain (1.8). <strong>Security note from the repository:</strong> versions 0.6.2 to 0.6.10 carry a use-after-free in the kernel (finding C1 of the independent review of 2026-12-12), including version 0.6.6 published under a tag: an unprivileged process that <code>call</code>s a receiver belonging to a dying process, moving the last handle of the <code>Endpoint</code> in the message, makes the record of that object be released before the kernel registers the waiting caller in it — a write into freed memory, then a double free. Fixed in 0.6.11 (the caller holds the <code>Endpoint</code> before delivery; proven under QEMU by the <code>uaf:</code> probe), not yet published under a tag. Do not use any version from 0.6.2 to 0.6.10.</p>
         <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.6.6, “La minuterie passe avant la tempête” (the timer goes before the storm)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/basalte">Repository</a><a href="https://github.com/silex-forge/basalte/releases/tag/v0.6.6">Release v0.6.6</a></p></div>
       </div></div></li>
 
@@ -165,12 +165,12 @@
       <li id="jaspe" class="fiche t-jaspe strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/jaspe.svg" width="80" height="80" alt=""></span>
-          <div><h3>Jaspe <span class="genre">Interface</span></h3><p class="role">The graphics toolkit</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Pure crates in progress, version 0.40.0</span></p></div>
+          <div><h3>Jaspe <span class="genre">Interface</span></h3><p class="role">The graphics toolkit</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Pure crates in progress, version 0.41.3</span></p></div>
         </div>
         <p>Geometry, rasteriser, text (bidirectional included), icons, layout and widgets, all rendered on the CPU. Jaspe also holds the desktop design system: guidelines, tokens, fonts and icons.</p>
         <p class="nom">Jasper belongs to the flint family; it is cut and polished for ornament. Its art direction is called “cut stone”.</p>
         <p class="etat">No <code>unsafe</code>, no third-party dependency, tested on the development machine: menus and submenus, a glyph atlas, the <code>jaspe-boot</code> boot profile, the stones' logos rendered true to their files, the stones' palette (one scheme per stone, Galet by default). Visual effects (transparency, blur): only with the future graphics-card renderer; the processor renderer is opaque and runs none of them. Only Galet's menu uses it, under QEMU; nothing is displayed on Silex itself yet.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.40.0, “La palette des pierres” (the stones' palette)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/jaspe">Repository</a><a href="https://github.com/silex-forge/jaspe/releases/tag/v0.40.0">Release v0.40.0</a></p></div>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.41.3, “Une fenêtre ne reste jamais vide” (a window is never left empty)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/jaspe">Repository</a><a href="https://github.com/silex-forge/jaspe/releases/tag/v0.41.3">Release v0.41.3</a></p></div>
       </div></div></li>
 
       <li id="pyrite" class="fiche t-pyrite strate"><div class="contour taille"><div class="dedans taille">
@@ -187,45 +187,45 @@
       <li id="geode" class="fiche t-geode strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/geode.svg" width="80" height="80" alt=""></span>
-          <div><h3>Géode <span class="genre">Applications</span></h3><p class="role">The application repository</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Milestones G.1 to G.3 done, version 0.5.0</span></p></div>
+          <div><h3>Géode <span class="genre">Applications</span></h3><p class="role">The application repository</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Milestones G.1 to G.3 done, version 0.5.1</span></p></div>
         </div>
         <p>The package format, signatures, the repository index, the client that installs and updates. Nothing is granted at install time: each permission is asked for by the system when it is needed, and no package runs an install script.</p>
         <p class="nom">A geode is a hollow rock lined with crystals. In Géode, every file of a package is a crystal, named by the hash of its content.</p>
         <p class="etat">You can validate an application, package it, read the package back verifying it byte by byte, and the client's procedure refuses each known attack on package repositories (one test per attack, Ed25519 signatures only for now). No repository or client yet: Géode installs nothing so far. App store and system update: designed, not built.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.4.0, “Fiche et paquet” (card and package)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/geode">Repository</a><a href="https://github.com/silex-forge/geode/releases/tag/v0.4.0">Release v0.4.0</a></p></div>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.5.1, “Signatures et chaîne de confiance (jalon G.3)” (signatures and chain of trust, milestone G.3)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/geode">Repository</a><a href="https://github.com/silex-forge/geode/releases/tag/v0.5.1">Release v0.5.1</a></p></div>
       </div></div></li>
 
       <li id="ardoise" class="fiche t-ardoise strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/ardoise.svg" width="80" height="80" alt=""></span>
-          <div><h3>Ardoise <span class="genre">Files</span></h3><p class="role">The file system</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Milestone A.1 done, format v1, version 0.2.2</span></p></div>
+          <div><h3>Ardoise <span class="genre">Files</span></h3><p class="role">The file system</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Milestone A.1 done, milestone A.2 in progress, format v2, version 0.3.1</span></p></div>
         </div>
         <p>The whole tree is copy-on-write, with end-to-end checksums: nothing is rewritten in place, and a volume is always in a committed generation. No journal to replay, no <code>fsck</code> after a power cut.</p>
         <p class="nom">Ardoise is slate: the stone you write on, which splits into thin sheets, like the snapshots the format prepares from version 1.</p>
-        <p class="etat">Ardoise reads and verifies; it does not write online yet. The host tool creates, lists, reads back and checks an image. Per-user encryption is planned, not written.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.2.0, “La pierre se lit” (the stone can be read)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/ardoise">Repository</a><a href="https://github.com/silex-forge/ardoise/releases/tag/v0.2.0">Release v0.2.0</a></p></div>
+        <p class="etat">Format v2; the first adversarial review is closed, its 21 findings fixed (0.2.2 to 0.3.1). The host tool creates, lists, reads back and verifies an image; writing to the volume is milestone A.2, in progress. Per-user encryption is planned, not written.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.3.1, “Par morceaux” (in pieces)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/ardoise">Repository</a><a href="https://github.com/silex-forge/ardoise/releases/tag/v0.3.1">Release v0.3.1</a></p></div>
       </div></div></li>
 
       <li id="obsidienne" class="fiche t-obsidienne strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/obsidienne.svg" width="80" height="80" alt=""></span>
-          <div><h3>Obsidienne <span class="genre">Vault</span></h3><p class="role">The password vault</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Milestone O.1 closed, on the host, version 0.2.1</span></p></div>
+          <div><h3>Obsidienne <span class="genre">Vault</span></h3><p class="role">The password vault</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Milestone O.1 closed, milestone O.2 in progress, on the host, version 0.2.9</span></p></div>
         </div>
         <p>A service, <code>vaultd</code>, that keeps each user's passwords, secure notes and TOTP codes and never lets an application read them: the application asks for a fill-in, the user picks the entry in a window drawn by the system, and only the chosen secret leaves, once, to the application or site it is bound to.</p>
         <p class="nom">Obsidian is black, opaque volcanic glass with the finest edge: you see your reflection in it, never through it. An application sees its request succeed; it never sees the vault.</p>
-        <p class="etat">Threat model, a format v1 specified down to the byte and its crate, <code>obsidienne-format</code>; the cryptography comes from Onyx, pinned to an exact revision. Six hours of fuzzing without a single defect. No service, nothing installs on Silex: the vault engine is milestone O.2.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.2.1, “Le sceau d'Onyx” (Onyx's seal)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/obsidienne">Repository</a><a href="https://github.com/silex-forge/obsidienne/releases/tag/v0.2.1">Release v0.2.1</a></p></div>
+        <p class="etat">Threat model, format v1 specified to the byte and its crate, <code>obsidienne-format</code>; the cryptography comes from Onyx, taken at an exact revision. The vault engine (milestone O.2) is in progress, on the host: creating, locking and opening a vault, entries, atomic writes proven by power-cut tests. No service, nothing installs on Silex.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.2.9, “Le lien exact” (the exact binding)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/obsidienne">Repository</a><a href="https://github.com/silex-forge/obsidienne/releases/tag/v0.2.9">Release v0.2.9</a></p></div>
       </div></div></li>
 
       <li id="onyx" class="fiche t-onyx strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/onyx.svg" width="80" height="80" alt=""></span>
-          <div><h3>Onyx <span class="genre">Cryptography</span></h3><p class="role">The shared cryptography layer</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>First code, on the host, version 0.2.0</span></p></div>
+          <div><h3>Onyx <span class="genre">Cryptography</span></h3><p class="role">The shared cryptography layer</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>On the host, adversarial reviews fixed, version 0.13.0</span></p></div>
         </div>
         <p>A single cryptography layer for the whole system: authenticated encryption, key derivation, password hashing, SHA-256 and Ed25519 signatures, behind a safe interface. A nonce is used only once, domain separation is mandatory, keys erase themselves. Rust only, no C code.</p>
         <p class="nom">Onyx is the stone seals were carved in: Onyx seals, derives and verifies for the whole system.</p>
-        <p class="etat">Extracted with its history from the Obsidienne repository, its first client; 0.2.0 adds what Géode needs (strict Ed25519, streaming SHA-256). <strong>No published audit</strong>: neither of Onyx, nor of the crates it wraps, at the versions it uses. An audit is required before any 1.0; this is not a production-ready library.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.2.0, “Le sceau” (the seal)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/onyx">Repository</a><a href="https://github.com/silex-forge/onyx/releases/tag/v0.2.0">Release v0.2.0</a></p></div>
+        <p class="etat">Extracted with its history from the Obsidienne repository, its first client. Two independent reviews found flaws, all fixed (0.4.0 to 0.7.1, then 0.8.0 to 0.13.0); some fixes <strong>change derived or signed bytes</strong>. <strong>No published audit</strong>: neither of Onyx nor of the crates it wraps, at the versions used. An audit is required before any 1.0 version; this is not a production-ready library.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.13.0, “La porte à l'épreuve” (the gate put to the test)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/onyx">Repository</a><a href="https://github.com/silex-forge/onyx/releases/tag/v0.13.0">Release v0.13.0</a></p></div>
       </div></div></li>
 
       <li id="rustty" class="fiche fiche-annexe t-rustty"><div class="contour taille"><div class="dedans taille">
@@ -643,7 +643,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>This site</h2>
-      <p>Hand-written HTML and CSS, no framework, no tracker, no external resource. The logos are the stones' SVG files, served as they are. Version <span class="chiffres">1.3.1</span>.</p>
+      <p>Hand-written HTML and CSS, no framework, no tracker, no external resource. The logos are the stones' SVG files, served as they are. Version <span class="chiffres">1.3.2</span>.</p>
     </div>
   </div>
 </footer>
