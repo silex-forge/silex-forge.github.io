@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://silex-forge.github.io/img/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Le logo de Silex, un rognon de silex gris-brun, à côté du mot Silex ; dessous, les huit autres pierres du système en rangée.">
+<meta property="og:image:alt" content="Le logo de Silex, un rognon de silex gris-brun, à côté du mot Silex ; dessous, les neuf autres pierres du système en rangée.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -39,6 +39,7 @@
     <nav aria-label="Sections">
       <ul class="menu">
         <li><a href="#etat">État</a></li>
+        <li><a href="#bureau">Le bureau</a></li>
         <li><a href="#pierres">Les pierres</a></li>
         <li><a href="#voir">À voir</a></li>
         <li><a href="#architecture">Architecture</a></li>
@@ -80,7 +81,7 @@
       <p class="qualites">Un micro-noyau à capacités pour x86_64, démarré par UEFI. Chaque pilote, service et application est un processus isolé, avec ses autorisations explicites et ses quotas. Léger, rapide, modulaire, et sûr par construction : quand deux exigences s'opposent, la sécurité passe d'abord.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>En construction.</strong> Aujourd'hui, le chargeur et le noyau démarrent sous QEMU : le menu de démarrage est dessiné à l'écran, le noyau affiche son journal et <code>init</code> supervise ses services de test. Il n'y a encore ni pilote en service, ni fichier, ni bureau.</p>
+        <p><strong>En construction.</strong> Un premier bureau tourne sous QEMU et a démarré jusqu'au clavier sur un portable du commerce : pilote PS/2 isolé de Quartz et bureau de Jaspe sur Basalte. Il n'y a encore ni fichiers persistants, ni disque, ni USB, ni réseau, ni binaire prêt à installer.</p>
       </div>
       <div class="actions">
         <a class="bouton bouton-principal" href="#pierres">Découvrir les pierres</a>
@@ -94,32 +95,77 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="etat-titre">Où en est Silex</h2>
-      <p class="intro">Le 13 décembre 2026, d'après les journaux des versions taguées. Presque tout ce qui marche a été vu sous QEMU et OVMF. Sur matériel réel : le chargeur Galet affiche son menu et lance un autre système ; le noyau n'a pas encore été vu démarrer sur matériel réel.</p>
+      <p class="intro">Le 13 décembre 2026. Premier bureau assemblé sous machine virtuelle (QEMU + OVMF) et premier démarrage jusqu'au bureau sur matériel réel (au clavier, sans pointeur). Les fiches distinguent chaque version taguée du travail en cours, non publié.</p>
     </div>
     <div class="deux-colonnes">
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>Ce qui marche</h3>
         <ul>
-          <li>Galet (0.3.0) propose un menu de démarrage dessiné par la boîte à outils Jaspe, sait passer la main aux autres systèmes, charge Basalte et lui passe la main. La récupération du journal <code>\silex\dmesg.log</code> et l'entrée diagnostic sont en cours (tête 0.4.1).</li>
-          <li>Basalte (0.7.3) démarre sous UEFI, affiche son journal à l'écran dès l'entrée et sur panique, isole les processus, borne leurs ressources et livre messages, capacités, ports d'entrées-sorties (<code>IoPorts</code>) et lignes d'interruption IOAPIC (jalon 1.9 clos) ; les autres cœurs démarrent et restent au repos (jalon 1.8 commencé).</li>
-          <li><code>init</code> lit un manifeste compilé, lance les services, les supervise et les relance (jalon 1.7 clos) ; le scénario <code>keyboard-probe</code> lit depuis l'espace utilisateur les codes d'une touche du clavier de QEMU.</li>
-          <li>Sur la machine de travail, les bibliothèques passent leurs tests, Miri compris : Jaspe (0.42.0) dessine des fenêtres entières et le lanceur d'applications (Alt-Tab, onglets et logique du compositeur en cours, tête 0.46.0) ; Quartz (0.6.0) porte la logique pure PS/2, PCI, tampon d'écran et transport virtio 1.x (disque virtio en cours, tête 0.7.0) ; Ardoise (0.4.1) lit et écrit en copie sur écriture avec lots atomiques, quotas, <code>scrub</code> et preuve par coupures de courant ; Géode (0.5.1) empaquette et vérifie une application (correctifs de relecture en cours, tête 0.5.6) ; Obsidienne (0.2.12) crée, ouvre, verrouille (y compris par inactivité) et configure un coffre sur l'hôte avec effacement des clés et écriture atomique, sur Onyx (0.13.0, aucun audit publié).</li>
+          <li><strong>Premier bureau assemblé</strong> (en cours, non publié, assemblage 0.14.3) : sous QEMU + OVMF, Galet lance Basalte, qui lance <code>init</code>, qui lance le bureau de Jaspe ; clavier et souris passent par un pilote de Quartz dans son propre processus, relancé s'il meurt.</li>
+          <li><strong>Premier démarrage sur matériel réel jusqu'au bureau</strong> : sur un portable du commerce (16 cœurs, 32 Gio, écran en 800×600), clavier reconnu, lanceur ouvert par la touche Silex, application Notes ouverte et texte frappé. Deux défauts trouvés sur la machine ont été corrigés dans Galet et Basalte.</li>
+          <li>Galet (0.4.1 taguée ; 0.5.0 en cours, non publiée) dessine le menu avec Jaspe, chaîne les autres systèmes, relit <code>\silex\dmesg.log</code> et propose l'entrée diagnostic ; en cours, sortie du micrologiciel sans types de mémoire personnalisés et sélection de résolution par EDID.</li>
+          <li>Basalte (0.7.3 taguée ; 0.7.13 en cours, non publiée) isole les processus, borne leurs ressources et livre messages, capacités, <code>IoPorts</code> et IOAPIC (jalons 1.7 et 1.9 clos, 1.8 commencé) ; en cours, cession de l'écran au bureau même dans une plage réservée par le micrologiciel et journal des services dans un noyau livré.</li>
+          <li>Sur l'hôte (tests et Miri) : Quartz (0.7.0 taguée ; 0.13.0 en cours, dont le pilote PS/2 isolé en service et l'inventaire matériel), Jaspe (0.43.0 taguée : lanceur et Alt-Tab ; 0.55.1 en cours, dont le bureau qui tourne sur Silex), Ardoise (0.4.1 taguée ; 0.6.0 en cours : protocole de fichiers), Géode (0.5.1 taguée ; 0.5.6 en cours), Obsidienne (0.2.12) sur Onyx (0.13.0, aucun audit publié).</li>
         </ul>
       </div></div></div>
       <div class="bilan bilan-non"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Ce qui ne marche pas encore</h3>
         <ul>
-          <li>Les autres cœurs démarrent au repos mais n'exécutent encore aucun fil : seul le premier cœur porte le travail.</li>
-          <li>Aucun processus pilote ne tourne encore sur Basalte (en dehors des sondes du noyau), ni service de fichiers, ni shell, ni bibliothèque standard, ni compilateur, ni bureau, ni réseau.</li>
-          <li>Le noyau n'a pas encore été vu démarrer sur matériel réel.</li>
-          <li>Le chargeur n'est pas signé : Secure Boot doit être désactivé.</li>
+          <li>Aucun fichier persistant, aucun pilote de disque en service, ni USB (pas de pavé tactile ni de pointeur sur le portable d'essai), ni réseau.</li>
+          <li>Pas encore de terminal, ni de bibliothèque standard, ni de compilateur, ni d'applications en processus isolés (Notes et À propos vivent dans le processus du bureau).</li>
+          <li>La résolution native n'est pas encore assemblée dans le bureau (800×600 sur matériel réel) et il n'y a pas encore d'extinction propre.</li>
+          <li>Les autres cœurs démarrent au repos mais seul le premier cœur porte le travail.</li>
+          <li>Le noyau des clés d'essai est un noyau de débogage ; rien n'est publié en binaire prêt à installer, et le chargeur n'est pas signé (Secure Boot doit être désactivé).</li>
         </ul>
       </div></div></div>
     </div>
   </div>
 </section>
 
-<section id="pierres" aria-labelledby="pierres-titre">
+<section id="bureau" aria-labelledby="bureau-titre">
+  <div class="cadre">
+    <div class="entete-section">
+      <h2 id="bureau-titre">Le premier bureau</h2>
+      <p class="intro">Le 13 décembre 2026, Silex a affiché son premier bureau sous machine virtuelle, puis sur un vrai portable. Ces trois images sont des captures de machine virtuelle (QEMU + OVMF), pas des photographies.</p>
+    </div>
+    <div class="bureau-captures">
+      <figure>
+        <div class="strate"><div class="planche taille">
+          <img src="/img/bureau-lanceur.webp" width="1280" height="800" alt="Capture du premier bureau de Silex sous QEMU : le lanceur plein écran ouvert, champ de recherche en haut et deux applications, Notes (sélectionnée et cernée de bleu-vert) et À propos avec le logo de Silex." loading="lazy">
+        </div></div>
+        <figcaption><strong>Le lanceur plein écran.</strong> Ouvert par la touche Silex ; deux applications intégrées, Notes et À propos, et le pointeur logiciel au centre.</figcaption>
+      </figure>
+      <figure>
+        <div class="strate"><div class="planche taille">
+          <img src="/img/bureau-notes.webp" width="1280" height="800" alt="Capture du premier bureau de Silex sous QEMU : fenêtre Notes ouverte sur le fond sombre à anneaux concentriques, avec le mot bonjour frappé dans le champ de texte et le bouton Ajouter en bleu-vert." loading="lazy">
+        </div></div>
+        <figcaption><strong>Frappe dans Notes.</strong> Le clavier et la souris passent par un pilote PS/2 de Quartz, isolé dans son propre processus et relancé par <code>init</code> s'il meurt.</figcaption>
+      </figure>
+      <figure>
+        <div class="strate"><div class="planche taille">
+          <img src="/img/bureau-a-propos.webp" width="1280" height="800" alt="Capture du premier bureau de Silex sous QEMU : deux fenêtres superposées, Notes à l'arrière et À propos au premier plan, qui affiche Silex, bureau Jaspe rendu sur le processeur et les raccourcis touche Silex et Alt-Tab." loading="lazy">
+        </div></div>
+        <figcaption><strong>Deux fenêtres sur le bureau.</strong> « Notes » et « À propos », composées et rendues sur le processeur par Jaspe, qui tient l'écran directement.</figcaption>
+      </figure>
+    </div>
+    <div class="bureau-recit">
+      <div>
+        <h3>Sous machine virtuelle (QEMU + OVMF)</h3>
+        <p><strong>Galet</strong> lance <strong>Basalte</strong>, qui lance <code>init</code>, qui lance le bureau de <strong>Jaspe</strong>. Clavier et souris sont servis par un pilote de <strong>Quartz</strong> dans son propre processus : si le pilote meurt, <code>init</code> le relance sans perdre le bureau.</p>
+      </div>
+      <div>
+        <h3>Sur matériel réel, jusqu'au bureau</h3>
+        <p>Un portable du commerce, 16 cœurs, 32 Gio de mémoire, écran en 800×600, clavier reconnu : lanceur ouvert par la touche Silex, application Notes ouverte, texte frappé. <strong>Pas de pointeur</strong> sur cette machine (pavé tactile non géré, USB pas encore géré).</p>
+      </div>
+      <div>
+        <h3>Deux défauts trouvés sur matériel, et corrigés</h3>
+        <p>Le chargeur employait des types de mémoire personnalisés que le micrologiciel réel ne supportait pas (gel à la sortie du micrologiciel). Puis le noyau refusait de céder au bureau un écran placé dans une plage que le micrologiciel réserve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pierres" class="section-separee" aria-labelledby="pierres-titre">
   <div class="cadre">
     <div class="entete-section">
       <h2 id="pierres-titre">Dix pierres, un système</h2>
@@ -130,13 +176,13 @@
       <li id="silex" class="fiche fiche-large t-silex strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/silex.svg" width="80" height="80" alt=""></span>
-          <div><h3>Silex <span class="genre">Système</span></h3><p class="role">Le système qui assemble</p><p class="badge"><span>Documents seulement, version 0.1.0 (tête 0.11.3)</span></p></div>
+          <div><h3>Silex <span class="genre">Système</span></h3><p class="role">Le système qui assemble</p><p class="badge"><span>Tag 0.1.0 (0.14.3 en cours, non publiée)</span></p></div>
         </div>
         <div class="fiche-corps"><div>
-        <p>La conception d'ensemble, la feuille de route et le manuel du système. Silex porte les étapes qui n'ont pas encore de projet à elles (fichiers et terminal côté système, côté système du bureau, réseau) et construira plus tard l'image complète à partir des autres.</p>
+        <p>La conception d'ensemble, la feuille de route et le manuel du système. Silex porte les étapes qui n'ont pas encore de projet à elles (fichiers et terminal côté système, côté système du bureau, réseau) et assemble l'image de démarrage à partir des autres pierres.</p>
         <p class="nom">Le silex est la pierre qu'on taille et qui donne l'étincelle. La charte graphique en découle : des surfaces minérales coupées à angles vifs, et pour chaque pierre un logo et une teinte.</p>
         </div><div class="fiche-colonne">
-        <p class="etat">Le dépôt public est resté à la 0.1.0, le noyau des débuts ; la tête (0.11.3) tient la conception, les exigences entre projets et le manuel à jour. Décidé, pas construit : tout ce qui n'est pas dans le noyau, pilotes compris, tournera confiné en espace utilisateur ; comptes d'utilisateurs et écran de connexion ; chiffrement par utilisateur ; lanceur d'applications plein écran et sélecteur Alt-Tab.</p>
+        <p class="etat">Le dépôt public est resté à la 0.1.0, le noyau des débuts. En cours, non publiée (branche d'assemblage 0.14.3) : premier bureau assemblé (Galet, Basalte, <code>init</code>, pilote PS/2 isolé de Quartz et bureau de Jaspe) vu sous QEMU + OVMF et démarré jusqu'au bureau au clavier sur un portable réel (800×600, noyau de débogage, rien de publié en binaire prêt à installer). Reste à construire : fichiers persistants, disque, USB, réseau, terminal, applications isolées, comptes et chiffrement par utilisateur.</p>
         <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.1.0, « Premier souffle »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/silex">Dépôt</a><a href="https://github.com/silex-forge/silex/releases/tag/v0.1.0">Release v0.1.0</a></p></div>
         </div></div>
       </div></div></li>
@@ -144,51 +190,51 @@
       <li id="basalte" class="fiche t-basalte strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/basalte.svg" width="80" height="80" alt=""></span>
-          <div><h3>Basalte <span class="genre">Kernel</span></h3><p class="role">Le noyau</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalons 1.7 et 1.9 clos, 1.8 commencé, version 0.7.3</span></p></div>
+          <div><h3>Basalte <span class="genre">Kernel</span></h3><p class="role">Le noyau</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.7.3 (0.7.13 en cours, non publiée)</span></p></div>
         </div>
         <p>Un micro-noyau à capacités qui ne garde que la mémoire, l'ordonnancement, les messages et les capacités : tout le reste vivra dans des processus isolés. Il définit aussi le protocole de démarrage et porte le banc de test QEMU.</p>
         <p class="nom">Le basalte est la roche sombre et dure des socles : ce sur quoi tout le reste repose.</p>
-        <p class="etat">Les jalons 1.1 à 1.7 (démarrage, mémoire, interruptions, capacités, processus et ordonnanceur, messages, supervision et relance par <code>init</code>) et 1.9 (premiers pilotes en espace utilisateur : <code>IoPorts</code>, lignes IRQ IOAPIC) sont clos ; le jalon 1.8 (plusieurs cœurs) est commencé (les autres cœurs démarrent au repos). Le noyau affiche son journal à l'écran dès l'entrée et sur panique ; 73 scénarios QEMU. Les défauts de sécurité des versions 0.6.2 à 0.6.12 (usage après libération jusqu'à 0.6.10, vecteurs et tempêtes d'interruptions jusqu'à 0.6.12) sont corrigés ; ne pas employer ces anciennes versions.</p>
+        <p class="etat">En 0.7.3 : jalons 1.1 à 1.7 (démarrage, mémoire, interruptions, capacités, processus, messages, supervision par <code>init</code>) et 1.9 (<code>IoPorts</code>, lignes IRQ IOAPIC) clos ; jalon 1.8 (plusieurs cœurs) commencé (les autres cœurs démarrent au repos) ; journal à l'écran et 73 scénarios QEMU. En cours, non publiée (0.7.13) : cession de l'écran au bureau même dans une plage réservée par le micrologiciel (défaut corrigé sur matériel réel), journal des services dans un noyau livré et 86 scénarios QEMU. Les défauts de sécurité de 0.6.2 à 0.6.12 sont corrigés ; ne pas employer ces anciennes versions.</p>
         <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.7.3, « screen-fault faute sur tout processeur »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/basalte">Dépôt</a><a href="https://github.com/silex-forge/basalte/releases/tag/v0.7.3">Release v0.7.3</a></p></div>
       </div></div></li>
 
       <li id="galet" class="fiche t-galet strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/galet.svg" width="80" height="80" alt=""></span>
-          <div><h3>Galet <span class="genre">Amorceur</span></h3><p class="role">Le chargeur de démarrage</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg><span>Fonctionne sous QEMU, version 0.3.0 (tête 0.4.1)</span></p></div>
+          <div><h3>Galet <span class="genre">Amorceur</span></h3><p class="role">Le chargeur de démarrage</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg><span>Fonctionne sous QEMU, version 0.4.1 (0.5.0 en cours, non publiée)</span></p></div>
         </div>
         <p>Une application UEFI qui remplace GRUB : elle propose les autres systèmes que le micrologiciel connaît, avec menu et compte à rebours, puis charge Basalte, construit ses tables de pages, relève la carte mémoire et lui passe la main.</p>
         <p class="nom">Le galet est le percuteur qui donne le premier coup.</p>
-        <p class="etat">En 0.3.0, le menu de démarrage est dessiné par la boîte à outils Jaspe, dans un binaire de 222 208 octets, sous le plafond de 320 Kio. En cours à la tête 0.4.1 (non taguée) : contrat de démarrage v11, récupération du journal <code>\silex\dmesg.log</code> et entrée « Silex — diagnostic ». Non signé : Secure Boot doit être désactivé.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.3.0, « Le logo de Silex en regard de son entrée », avec le binaire <code>BOOTX64.EFI</code></dd></dl><p class="liens"><a href="https://github.com/silex-forge/galet">Dépôt</a><a href="https://github.com/silex-forge/galet/releases/tag/v0.3.0">Release v0.3.0</a></p></div>
+        <p class="etat">En 0.4.1 (taguée) : menu dessiné par Jaspe, contrat de démarrage v11, récupération vérifiée par relecture de <code>\silex\dmesg.log</code>, entrée « Silex — diagnostic », binaire de 254 464 octets sous le plafond de 320 Kio et 40 scénarios QEMU. En cours, non publiée (0.5.0) : sortie du micrologiciel sans types de mémoire personnalisés (défaut corrigé sur matériel réel) et sélection de la résolution native par EDID (45 scénarios QEMU). Non signé : Secure Boot doit être désactivé.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.4.1, « Un dmesg.log relu, ou pas de dmesg.log »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/galet">Dépôt</a><a href="https://github.com/silex-forge/galet/releases/tag/v0.4.1">Release v0.4.1</a></p></div>
       </div></div></li>
 
       <li id="quartz" class="fiche t-quartz strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/quartz.svg" width="80" height="80" alt=""></span>
-          <div><h3>Quartz <span class="genre">Pilotes</span></h3><p class="role">Les pilotes en espace utilisateur</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Logique pure sur l'hôte, version 0.6.0 (tête 0.7.0)</span></p></div>
+          <div><h3>Quartz <span class="genre">Pilotes</span></h3><p class="role">Les pilotes en espace utilisateur</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.7.0 (0.13.0 en cours, non publiée)</span></p></div>
         </div>
         <p>Les pilotes en espace utilisateur de Silex : chaque pilote vit hors du noyau, dans son propre processus confiné, avec les seuls droits de son périphérique. Chaque crate de logique est <code>no_std</code>, sans allocation, sans <code>unsafe</code>, sans dépendance tierce ni code C, et traite toute donnée reçue du matériel comme hostile.</p>
-        <p class="nom">Le quartz est le prisme cristallin de la famille de la silice : entre Basalte (le noyau) et Jaspe (l'interface), il donne à Silex son écran, ses entrées et ses disques.</p>
-        <p class="etat">Jalons Q.1 (<code>quartz-ps2</code> clavier et souris vérifiés contre capture i8042 de QEMU, <code>quartz-pci</code>, file <code>quartz-virtio</code>), Q.2 (<code>quartz-fb</code> tampon d'écran et curseur logiciel) et Q.5 (transport virtio 1.x sur PCI) faits sur l'hôte en 0.6.0. En cours à la tête 0.7.0 (non taguée) : jalon Q.6 (<code>quartz-virtio-blk</code>, logique pure du disque virtio). Aucun processus pilote ne tourne encore sur Basalte et rien n'a parlé à un périphérique réel, même sous QEMU.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.6.0, « Le transport »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/quartz">Dépôt</a><a href="https://github.com/silex-forge/quartz/releases/tag/v0.6.0">Release v0.6.0</a></p></div>
+        <p class="nom">Le quartz est le prisme cristallin de la famille de la silice : entre Basalte (le noyau) et Jaspe (l'interface), il donne à Silex ses entrées, ses disques et son matériel.</p>
+        <p class="etat">En 0.7.0 (taguée) : logique pure sur l'hôte pour PS/2, PCI, tampon d'écran, transport virtio 1.x et disque virtio (jalons Q.1, Q.2, Q.5 et Q.6). En cours, non publiée (0.13.0) : premier pilote en service sur Basalte, le pilote PS/2 isolé (clavier et souris sous QEMU, clavier sur un portable réel, relancé par <code>init</code> s'il meurt) et inventaire matériel en lecture seule. Pas encore de pilote de disque ni d'USB en service.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.7.0, « Le disque »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/quartz">Dépôt</a><a href="https://github.com/silex-forge/quartz/releases/tag/v0.7.0">Release v0.7.0</a></p></div>
       </div></div></li>
 
       <li id="jaspe" class="fiche t-jaspe strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/jaspe.svg" width="80" height="80" alt=""></span>
-          <div><h3>Jaspe <span class="genre">Interface</span></h3><p class="role">La boîte à outils graphique</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Crates pures en cours, version 0.42.0 (tête 0.46.0)</span></p></div>
+          <div><h3>Jaspe <span class="genre">Interface</span></h3><p class="role">La boîte à outils graphique</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.43.0 (0.55.1 en cours, non publiée)</span></p></div>
         </div>
         <p>Géométrie, rastériseur, texte (bidirectionnel compris), icônes, mise en page et widgets, tout rendu sur le processeur. Jaspe porte aussi le système de design du bureau : charte, jetons, polices et icônes.</p>
         <p class="nom">Le jaspe est de la famille du silex ; on le taille et on le polit pour l'ornement. Sa direction artistique s'appelle « pierre taillée ».</p>
-        <p class="etat">Sans <code>unsafe</code>, sans dépendance tierce ni code C, testées sur la machine de travail : menus et sous-menus, atlas de glyphes, profil <code>jaspe-boot</code>, logos des pierres, palette des pierres et, en 0.42.0, le lanceur d'applications plein écran (<code>Launcher</code> ; effets visuels seulement déclarés pour le futur rendu sur carte graphique). En cours à la tête 0.46.0 (non taguée) : sélecteur Alt-Tab, bouton-logo et <code>GlobalKeys</code>, onglets <code>Tabs</code>, logique du compositeur (<code>jaspe-desktop</code>). Seul le menu de Galet l'emploie ; rien ne s'affiche encore sur Silex.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.42.0, « Le lanceur d'applications »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/jaspe">Dépôt</a><a href="https://github.com/silex-forge/jaspe/releases/tag/v0.42.0">Release v0.42.0</a></p></div>
+        <p class="etat">Sans <code>unsafe</code>, sans dépendance tierce ni code C : en 0.43.0 (taguée), menus, atlas de glyphes, profil <code>jaspe-boot</code>, logos et palette des pierres, lanceur plein écran et sélecteur Alt-Tab (<code>Switcher</code> ; effets visuels seulement déclarés pour le futur rendu sur carte graphique). En cours, non publiée (0.55.1) : le bureau et son compositeur (<code>jaspe-desktop</code>), qui tournent désormais sur Silex dans le premier bureau (échelle entière pour écrans denses, fenêtres à instance unique).</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.43.0, « Le sélecteur Alt-Tab »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/jaspe">Dépôt</a><a href="https://github.com/silex-forge/jaspe/releases/tag/v0.43.0">Release v0.43.0</a></p></div>
       </div></div></li>
 
       <li id="pyrite" class="fiche t-pyrite strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/pyrite.svg" width="80" height="80" alt=""></span>
-          <div><h3>Pyrite <span class="genre">Compilateur</span></h3><p class="role">Le compilateur et la bibliothèque standard</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg><span>Conception seulement, version 0.1.0 (tête 0.1.1)</span></p></div>
+          <div><h3>Pyrite <span class="genre">Compilateur</span></h3><p class="role">Le compilateur et la bibliothèque standard</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg><span>Conception seulement, version 0.1.0 (0.1.1 en cours, non publiée)</span></p></div>
         </div>
         <p>La bibliothèque standard de Rust portée sur Silex, puis la chaîne qui tournera sur Silex même : <code>rustc</code> avec Cranelift, un éditeur de liens, un assembleur et un outil de construction. Le but : que Silex construise Silex.</p>
         <p class="nom">La pyrite est le minerai de fer qui fait jaillir l'étincelle quand on la frappe contre le silex. Et Rust, c'est la rouille du fer.</p>
@@ -199,7 +245,7 @@
       <li id="geode" class="fiche t-geode strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/geode.svg" width="80" height="80" alt=""></span>
-          <div><h3>Géode <span class="genre">Applications</span></h3><p class="role">Le répertoire d'applications</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalons G.1 à G.3 terminés, version 0.5.1 (tête 0.5.6)</span></p></div>
+          <div><h3>Géode <span class="genre">Applications</span></h3><p class="role">Le répertoire d'applications</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalons G.1 à G.3 terminés, version 0.5.1 (0.5.6 en cours, non publiée)</span></p></div>
         </div>
         <p>Le format des paquets, leur signature, l'index du dépôt, le client qui installe et met à jour. Rien n'est accordé à l'installation : chaque autorisation est demandée par le système, au moment où elle sert, et aucun paquet n'exécute de script d'installation.</p>
         <p class="nom">Une géode est une roche creuse tapissée de cristaux. Dans Géode, chaque fichier d'un paquet est un cristal, désigné par l'empreinte de son contenu.</p>
@@ -210,11 +256,11 @@
       <li id="ardoise" class="fiche t-ardoise strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/ardoise.svg" width="80" height="80" alt=""></span>
-          <div><h3>Ardoise <span class="genre">Fichiers</span></h3><p class="role">Le système de fichiers</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalons A.1 et A.2 clos, format v2, version 0.4.1</span></p></div>
+          <div><h3>Ardoise <span class="genre">Fichiers</span></h3><p class="role">Le système de fichiers</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalons A.1 et A.2 clos, version 0.4.1 (0.6.0 en cours, non publiée)</span></p></div>
         </div>
         <p>Tout l'arbre en copie sur écriture, avec des sommes de contrôle de bout en bout : rien n'est réécrit en place, un volume est toujours dans une génération validée. Pas de journal à rejouer, pas de <code>fsck</code> après une coupure.</p>
         <p class="nom">L'ardoise est la pierre sur laquelle on écrit, et elle se délite en feuillets : les instantanés, que le format prépare dès sa version 1.</p>
-        <p class="etat">Format v2 ; jalon A.1 (lecture) et jalon A.2 (écriture en ligne par copie sur écriture, lots atomiques <code>apply</code>, domaines et quotas, passage en lecture seule sur échec, <code>scrub</code>, preuve par coupures de courant sous <code>ardoise-sim</code>) clos en 0.4.0 et 0.4.1 (190 tests sur l'hôte et disque simulé). Aucun service ne tourne encore sur Silex. Le chiffrement par utilisateur est prévu, pas écrit.</p>
+        <p class="etat">Format v2 ; jalon A.1 (lecture) et jalon A.2 (écriture en ligne par copie sur écriture, lots atomiques <code>apply</code>, domaines et quotas, passage en lecture seule sur échec, <code>scrub</code>, preuve par coupures de courant sous <code>ardoise-sim</code>) clos en 0.4.0 et 0.4.1. En cours, non publiée (0.6.0) : protocole de fichiers, modèle de refus et cœur compilé pour la cible nue de Basalte. Aucun service ne tourne encore sur Silex. Le chiffrement par utilisateur est prévu, pas écrit.</p>
         <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.4.1, « La feuille qui se vide »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/ardoise">Dépôt</a><a href="https://github.com/silex-forge/ardoise/releases/tag/v0.4.1">Release v0.4.1</a></p></div>
       </div></div></li>
 
@@ -361,9 +407,8 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
         </figure>
       </div>
       <ul class="decide" aria-label="Décidé, pas construit">
-        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>Un lanceur d'applications plein écran</strong><p>Une grille de grandes icônes SVG, ouverte par la touche Silex (la touche Super) ou par le bouton-logo du panneau. Widget construit sur l'hôte dans Jaspe 0.42.0, pas encore sur Silex.</p></li>
-        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Un sélecteur Alt-Tab</strong><p>Pour passer d'une fenêtre à l'autre. Ni la touche Silex ni Alt-Tab ne sont jamais livrées aux applications. En cours dans Jaspe sur l'hôte, pas encore sur Silex.</p></li>
-        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Des effets, avec la carte graphique seulement</strong><p>Transparence, flou, micro-effets 3D et animations attendront le futur rendu sur carte graphique. Le rendu sur processeur est opaque et immédiat : le premier bureau sera sans effets.</p></li>
+        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>Applications en processus isolés et autorisations</strong><p>Le lanceur plein écran et Alt-Tab tournent déjà dans le premier bureau, mais Notes et À propos y sont encore intégrés : l'isolation des applications et les demandes d'autorisation graphiques restent à construire.</p></li>
+        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Des effets, avec la carte graphique seulement</strong><p>Transparence, flou, micro-effets 3D et animations attendront le futur rendu sur carte graphique. Le rendu sur processeur est opaque et immédiat : le premier bureau est sans effets.</p></li>
         <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Un logo par pierre, le même partout</strong><p>Un seul fichier SVG par pierre, jamais redessiné ni décliné ; ce site sert les fichiers tels quels. La palette harmonisée (accent bleu-vert du galet) les accompagne.</p></li>
       </ul>
     </div>
@@ -382,7 +427,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <div class="schema-defile" tabindex="0" role="group" aria-label="Architecture de Silex, du démarrage au bureau">
 <svg class="schema" viewBox="0 0 440 774" role="img" aria-labelledby="schema-fr-t schema-fr-d" xmlns="http://www.w3.org/2000/svg">
 <title id="schema-fr-t">Architecture de Silex, du démarrage au bureau</title>
-<desc id="schema-fr-d">Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. Basalte lance init et lui confie des capacités. En espace utilisateur, chaque élément est un processus isolé : pilotes (Quartz), puis fichiers (Ardoise) et terminal, puis bureau (dessiné avec Jaspe) et applications (installées par Géode), puis réseau, avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur.</desc>
+<desc id="schema-fr-d">Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. Basalte lance init et lui confie des capacités. En espace utilisateur, chaque élément est un processus isolé : pilotes (Quartz, dont PS/2 déjà en service), puis fichiers (Ardoise) et terminal, puis le bureau (dessiné avec Jaspe, qui tient l&#x27;écran directement) et les applications (installées par Géode), puis réseau, avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur.</desc>
 <polygon class="zone-fond" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <polygon class="zone" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <text class="zone-titre" x="16" y="189">Espace noyau</text>
@@ -433,7 +478,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,322 408,322 412,326 412,372 408,376 32,376 28,372 28,326"/>
 <rect class="t-fill" x="28" y="326" width="5" height="46"/>
 <text class="titre" x="44" y="345">Quartz</text>
-<text class="petit" x="44" y="364">Pilotes : PCI, PS/2, écran, virtio, hors du noyau</text>
+<text class="petit" x="44" y="364">Pilotes : PS/2 isolé en service, PCI, virtio</text>
 <g class="signe-moitie"><polygon class="m" points="395,332 395,346 388,339"/><polygon points="395,332 402,339 395,346 388,339"/></g>
 </g>
 <g class="t-ardoise">
@@ -457,7 +502,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,470 212,470 216,474 216,520 212,524 32,524 28,520 28,474"/>
 <rect class="t-fill" x="28" y="474" width="5" height="46"/>
 <text class="titre" x="44" y="493">Bureau</text>
-<text class="petit" x="44" y="512">étape 6, dessiné par Jaspe</text>
+<text class="petit" x="44" y="512">Jaspe, tient l&#x27;écran</text>
 <g class="signe-moitie"><polygon class="m" points="199,480 199,494 192,487"/><polygon points="199,480 206,487 199,494 192,487"/></g>
 </g>
 <g class="t-geode">
@@ -517,7 +562,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
           <li><strong>Quartz → Basalte</strong><span class="qui">Les pilotes en espace utilisateur s'appuient sur les objets, ports, interruptions et l'interface du noyau.</span></li>
           <li><strong>Silex, étape 3 → Basalte, Quartz</strong><span class="qui">Fichiers et terminal s'appuient sur les objets du noyau et les pilotes en espace utilisateur.</span></li>
           <li><strong>Pyrite → Silex, Basalte</strong><span class="qui">La bibliothèque standard attend les services des étapes 2 et 3 et quelques ajouts au noyau.</span></li>
-          <li><strong>Jaspe → Pyrite, Silex</strong><span class="qui">Aujourd'hui rien ; demain la bibliothèque standard, les protocoles et le compositeur du bureau.</span></li>
+          <li><strong>Jaspe → Pyrite, Silex</strong><span class="qui">Aujourd'hui le premier bureau s'en sert sur Basalte (en tenant l'écran directement) ; demain la bibliothèque standard et les protocoles des applications isolées.</span></li>
           <li><strong>Géode → Silex, Basalte, Jaspe, Pyrite</strong><span class="qui">Fichiers, autorisations, lanceur, compositeur, réseau, widgets et construction reproductible.</span></li>
           <li><strong>Obsidienne → Silex, Jaspe, Ardoise</strong><span class="qui">Elle attend du système l'identité infalsifiable des applications, de Jaspe un chemin de confiance et des surfaces non capturables, d'Ardoise un domaine chiffré.</span></li>
           <li><strong>Obsidienne, Géode, Ardoise, comptes → Onyx</strong><span class="qui">Onyx est la seule couche cryptographique prévue pour le coffre, les comptes, Géode, Ardoise, TLS et SSH. Aujourd'hui, seule Obsidienne l'emploie ; Géode vérifie encore ses signatures directement avec <code>ed25519-dalek</code>.</span></li>
@@ -538,13 +583,13 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li class="en-cours"><div>
         <h3>Noyau et chargeur</h3>
         <p class="preuve">Preuve : un <code>init</code> de test éprouve le noyau sous QEMU.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>En cours : jalons 1.1 à 1.7 (init) et 1.9 (pilotes) clos, jalon 1.8 (plusieurs cœurs) commencé.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>En cours : jalons 1.1 à 1.7 (init) et 1.9 (pilotes) clos, jalon 1.8 (plusieurs cœurs) commencé. Démarré sur matériel réel jusqu'au bureau après deux correctifs (sortie du micrologiciel dans Galet, cession de l'écran réservé dans Basalte).</p>
         <p class="projets">Basalte <span class="genre-court">(Kernel)</span>, Galet <span class="genre-court">(Amorceur)</span></p>
       </div></li>
       <li><div>
         <h3>Pilotes</h3>
         <p class="preuve">Bus PCI, PS/2, tampon d'écran, virtio (disque, écran, clavier, tablette), gestionnaire de périphériques. Preuve : une image à l'écran, clavier et souris/tablette lus, disque lu et écrit.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>Logique pure sur l'hôte en cours dans Quartz (jalons Q.1, Q.2 et Q.5 faits en 0.6.0, Q.6 en cours ; PS/2 dans son périmètre) ; aucun processus pilote ne tourne encore sur Basalte. Décidé : chaque pilote tourne confiné en espace utilisateur, aucun dans le noyau.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>En cours : premier pilote isolé en service sur Basalte (PS/2 de Quartz, clavier et souris sous QEMU, clavier sur un portable réel, relancé par <code>init</code> s'il meurt) et logique pure jusqu'au disque virtio. Pas encore de pilote de disque, d'USB ni de pavé tactile en service.</p>
         <p class="projets">Quartz <span class="genre-court">(Pilotes)</span>, Silex <span class="genre-court">(Système)</span></p>
       </div></li>
       <li><div>
@@ -568,7 +613,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Bureau</h3>
         <p class="preuve">Compositeur, session, applications, autorisations graphiques. Preuve : on démarre sur le bureau.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>Côté système pas commencé ; la boîte à outils (Jaspe), le format des paquets (Géode) et le coffre de mots de passe (Obsidienne) avancent sur l'hôte. Prévus : connexion graphique, session par utilisateur, magasin d'applications, lanceur plein écran et Alt-Tab ; effets seulement avec le rendu sur carte graphique.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>Premier bureau assemblé sous QEMU et démarré au clavier sur un portable réel (compositeur Jaspe qui tient l'écran, lanceur plein écran, Notes, À propos). Restent à construire : applications en processus isolés, résolution native assemblée, extinction propre, connexion graphique, autorisations et magasin d'applications ; effets seulement avec la carte graphique.</p>
         <p class="projets">Silex <span class="genre-court">(Système)</span>, Jaspe <span class="genre-court">(Interface)</span>, Géode <span class="genre-court">(Applications)</span>, Obsidienne <span class="genre-court">(Coffre)</span></p>
       </div></li>
       <li><div>
@@ -656,7 +701,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>Ce site</h2>
-      <p>HTML et CSS écrits à la main, sans cadriciel, sans traceur, sans ressource externe. Les logos sont les fichiers SVG des pierres, servis tels quels. Version <span class="chiffres">1.4.0</span>.</p>
+      <p>HTML et CSS écrits à la main, sans cadriciel, sans traceur, sans ressource externe. Les logos sont les fichiers SVG des pierres, servis tels quels. Version <span class="chiffres">1.5.0</span>.</p>
     </div>
   </div>
 </footer>

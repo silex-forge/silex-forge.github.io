@@ -21,9 +21,11 @@ TEXTES = {
         "titre": "Architecture de Silex, du démarrage au bureau",
         "desc": "Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. "
                 "Basalte lance init et lui confie des capacités. En espace utilisateur, "
-                "chaque élément est un processus isolé : pilotes (Quartz), puis fichiers (Ardoise) "
-                "et terminal, puis bureau (dessiné avec Jaspe) et applications (installées "
-                "par Géode), puis réseau, avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur.",
+                "chaque élément est un processus isolé : pilotes (Quartz, dont PS/2 déjà en service), "
+                "puis fichiers (Ardoise) et terminal, puis le bureau (dessiné avec Jaspe, qui tient "
+                "l'écran directement) et les applications (installées par Géode), puis réseau, avec "
+                "le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). "
+                "Pyrite fournit la bibliothèque standard et le compilateur.",
         "noyau": "Espace noyau",
         "user": "Espace utilisateur",
         "user2": "un processus isolé par boîte",
@@ -34,10 +36,10 @@ TEXTES = {
             "uefi": ("Micrologiciel UEFI de la machine", ""),
             "galet": ("Galet", "Amorceur : menu, chaînage, tables de pages"),
             "basalte": ("Basalte", "Kernel : mémoire, ordonnancement, messages, capacités"),
-            "pilotes": ("Quartz", "Pilotes : PCI, PS/2, écran, virtio, hors du noyau"),
+            "pilotes": ("Quartz", "Pilotes : PS/2 isolé en service, PCI, virtio"),
             "ardoise": ("Ardoise", "Fichiers : service fs"),
             "terminal": ("Terminal", "étape 3 : shell ; rustty"),
-            "bureau": ("Bureau", "étape 6, dessiné par Jaspe"),
+            "bureau": ("Bureau", "Jaspe, tient l'écran"),
             "apps": ("Applications", "installées par Géode"),
             "reseau": ("Réseau", "étape 7 : pare-feu par application, DNS, SSH"),
             "coffre": ("Obsidienne", "Coffre de mots de passe"),
@@ -49,9 +51,11 @@ TEXTES = {
         "titre": "Silex architecture, from boot to desktop",
         "desc": "The UEFI firmware starts Galet, which loads Basalte, the kernel. "
                 "Basalte starts init and hands it capabilities. In user space every "
-                "element is an isolated process: drivers (Quartz), then files (Ardoise) and the "
-                "terminal, then the desktop (drawn with Jaspe) and applications (installed "
-                "by Géode), then networking, with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and the compiler.",
+                "element is an isolated process: drivers (Quartz, with PS/2 already running), "
+                "then files (Ardoise) and the terminal, then the desktop (drawn with Jaspe, "
+                "holding the screen directly) and applications (installed by Géode), then "
+                "networking, with the password vault (Obsidienne) and the shared cryptography "
+                "layer (Onyx). Pyrite provides the standard library and the compiler.",
         "noyau": "Kernel space",
         "user": "User space",
         "user2": "one isolated process per box",
@@ -62,10 +66,10 @@ TEXTES = {
             "uefi": ("The machine's UEFI firmware", ""),
             "galet": ("Galet", "Bootloader: menu, chainloading, page tables"),
             "basalte": ("Basalte", "Kernel: memory, scheduling, messages, capabilities"),
-            "pilotes": ("Quartz", "Drivers: PCI, PS/2, screen, virtio, outside the kernel"),
+            "pilotes": ("Quartz", "Drivers: isolated PS/2 running, PCI, virtio"),
             "ardoise": ("Ardoise", "Files: fs service"),
             "terminal": ("Terminal", "stage 3: shell; rustty"),
-            "bureau": ("Desktop", "stage 6, drawn by Jaspe"),
+            "bureau": ("Desktop", "Jaspe, holds the screen"),
             "apps": ("Applications", "installed by Géode"),
             "reseau": ("Networking", "stage 7: per-app firewall, DNS, SSH"),
             "coffre": ("Obsidienne", "Vault for passwords"),

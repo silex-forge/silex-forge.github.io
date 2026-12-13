@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.5.0 — 2026-12-13 · « Le premier bureau »
+
+- **Nouvelle section « Le premier bureau »** (en français et en anglais, `#bureau`, entrée dans la barre de navigation) : trois captures de machine virtuelle (QEMU + OVMF, 1280 × 800, WebP sans perte : `img/bureau-lanceur.webp`, `img/bureau-notes.webp`, `img/bureau-a-propos.webp`, 28,5 Kio au total) et récit sobre du premier bureau sous QEMU (Galet, Basalte, `init`, pilote PS/2 isolé de Quartz relancé s'il meurt, bureau de Jaspe) et du premier démarrage jusqu'au bureau sur un portable du commerce (16 cœurs, 32 Gio, 800 × 600, clavier reconnu, sans pointeur), avec les deux défauts matériels trouvés et corrigés.
+- **« Où en est Silex » et feuille de route** mis à jour en français et en anglais : premier bureau assemblé, premier démarrage sur matériel réel, et limites explicites (pas de fichiers persistants, pas de pilote de disque, pas d'USB, pas de réseau, pas de terminal, pas d'applications en processus isolés, résolution native non assemblée, pas d'extinction propre, noyau de débogage sur les clés d'essai, aucun binaire prêt à installer).
+- **Fiches des dix pierres** alignées sur la dernière version taguée et, lorsqu'elle diffère, la version de travail dite « en cours, non publiée » : Silex 0.1.0 (0.14.3 en cours), Basalte 0.7.3 (0.7.13 en cours), Galet corrigée sur v0.4.1 (0.5.0 en cours), Quartz 0.7.0 (0.13.0 en cours), Jaspe 0.43.0 (0.55.1 en cours), Pyrite 0.1.0 (0.1.1 en cours), Géode 0.5.1 (0.5.6 en cours), Ardoise 0.4.1 (0.6.0 en cours), Obsidienne 0.2.12, Onyx 0.13.0.
+- **Schéma d'architecture** (`outils/schema.py`) : Quartz mentionne le pilote PS/2 isolé en service, le bureau (Jaspe) tient l'écran directement.
+- **Image de partage** (`img/partage.png`, 1200 × 630) régénérée avec les dix pierres (Quartz ajouté dans la rangée des neuf pierres sœurs) et texte alternatif `og:image:alt` mis à jour.
+- **Poids de l'accueil** : 339 Kio contre 306 (+33 Kio : trois captures WebP sans perte, nouvelle section et CSS). Version 1.5.0 dans `VERSION` et le pied des deux pages.
+
 ## 1.4.0 — 2026-12-13 · « Dix pierres, avec Quartz »
 
 - **Dixième pierre : Quartz (Pilotes / Drivers)** : logo `logos/quartz.svg` copié à l'octet près de `design/logo/quartz.svg` de la charte de Jaspe (somme SHA-256 vérifiée par `outils/verifier.py`), teinte `.t-quartz` tirée de la charte (`#337344` / `#D2E8D5` en clair, `#8ED09C` / `#2B3D2E` en sombre, contrastes ≥ 4,5:1). Fiche ajoutée, grille d'accueil réorganisée pour dix pierres (Silex centré au-dessus des neuf pierres sœurs), schéma d'architecture (`outils/schema.py`), dépendances, feuille de route, pied de page et compteurs mis à jour en français et en anglais.
