@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 1.4.0 — 2026-12-13 · « Dix pierres, avec Quartz »
+
+- **Dixième pierre : Quartz (Pilotes / Drivers)** : logo `logos/quartz.svg` copié à l'octet près de `design/logo/quartz.svg` de la charte de Jaspe (somme SHA-256 vérifiée par `outils/verifier.py`), teinte `.t-quartz` tirée de la charte (`#337344` / `#D2E8D5` en clair, `#8ED09C` / `#2B3D2E` en sombre, contrastes ≥ 4,5:1). Fiche ajoutée, grille d'accueil réorganisée pour dix pierres (Silex centré au-dessus des neuf pierres sœurs), schéma d'architecture (`outils/schema.py`), dépendances, feuille de route, pied de page et compteurs mis à jour en français et en anglais.
+- **États des projets relus** (version taguée, et tête committée si elle est en avance) : Silex 0.1.0 (tête 0.11.3), Basalte 0.7.3 (jalons 1.7 et 1.9 clos, 1.8 commencé, journal à l'écran, 73 scénarios QEMU, défauts de sécurité 0.6.2–0.6.12 corrigés), Galet 0.3.0 (tête 0.4.1), Quartz 0.6.0 (tête 0.7.0), Jaspe 0.42.0 (lanceur d'applications ; tête 0.46.0), Pyrite 0.1.0 (tête 0.1.1), Géode 0.5.1 (tête 0.5.6), Ardoise 0.4.1 (jalon A.2 clos, écriture en copie sur écriture), Obsidienne 0.2.12 (verrouillage et inactivité sur Onyx 0.13.0), Onyx 0.13.0 (toujours sans audit publié).
+- **Où en est Silex** mis à jour en français et en anglais d'après les journaux des versions taguées (ce qui n'est que commité est dit en cours) : supervision et relance par `init`, journal du noyau à l'écran, écriture d'Ardoise, coffre d'Obsidienne, logique pure de Quartz ; matériel réel tenu sobrement (le chargeur affiche son menu et lance un autre système ; le noyau n'a pas encore été vu démarrer sur matériel réel).
+- **Poids de l'accueil** : 306 Kio contre 301 (+5 Kio : logo SVG de Quartz, CSS et fiches). Version 1.4.0 dans `VERSION` et le pied des deux pages.
+
 ## 1.3.2 — 2026-12-12 · « Un premier pas hors de QEMU »
 
 - **Où en est Silex** : premier démarrage sur une vraie machine le 12 décembre 2026, depuis une clé USB ; le menu de Galet 0.3.0 s'affiche et lance un autre système installé. Le noyau Basalte n'affiche encore rien à l'écran (il n'écrit que sur le port série) : son démarrage sur matériel réel n'est pas encore constaté. Page française et page anglaise.

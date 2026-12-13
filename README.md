@@ -1,6 +1,6 @@
 # silex-forge.github.io
 
-Le site vitrine de [Silex](https://github.com/silex-forge/silex), système d'exploitation écrit en Rust, et de ses projets à noms de pierres : Basalte, Galet, Jaspe, Pyrite, Géode, Ardoise, Obsidienne et Onyx. Il est publié par GitHub Pages à l'adresse **https://silex-forge.github.io/** (français) et **https://silex-forge.github.io/en/** (anglais).
+Le site vitrine de [Silex](https://github.com/silex-forge/silex), système d'exploitation écrit en Rust, et de ses projets à noms de pierres : Basalte, Galet, Quartz, Jaspe, Pyrite, Géode, Ardoise, Obsidienne et Onyx. Il est publié par GitHub Pages à l'adresse **https://silex-forge.github.io/** (français) et **https://silex-forge.github.io/en/** (anglais).
 
 Le site est fait de HTML et de CSS écrits à la main, sans JavaScript. Il n'utilise ni cadriciel, ni étape de construction, ni ressource externe, ni traceur.
 
@@ -14,7 +14,7 @@ Ses couleurs suivent la palette harmonisée de la charte de Jaspe (décidée le 
 | `en/index.html` | La page anglaise : même structure, mêmes images. |
 | `404.html` | La page d'erreur, servie par GitHub Pages. |
 | `style.css` | Toute la mise en forme : jetons de couleur des deux thèmes, teinte de chaque pierre, pans à 45°, strate, gisement des pierres de l'accroche (chacune sur son socle teinté, son nom et ce qu'elle est dessous ; elles se posent au chargement, immobiles sous `prefers-reduced-motion`), fiches, ancre active du menu sans script (`:target-current`, sinon `:target`), feuille d'impression. |
-| `logos/` | Les logos des neuf pierres, copiés à l'octet près de `design/logo/` du dépôt de Jaspe (validés le 2026-12-11). Jamais redessinés, recolorés ni déclinés ; `logos/silex.svg` sert aussi d'icône de l'onglet. |
+| `logos/` | Les logos des dix pierres, copiés à l'octet près de `design/logo/` du dépôt de Jaspe. Jamais redessinés, recolorés ni déclinés ; `logos/silex.svg` sert aussi d'icône de l'onglet. |
 | `fonts/` | Atkinson Hyperlegible Next et JetBrains Mono, en sous-ensembles WOFF2, avec leur licence OFL. |
 | `img/` | Rendus réels et maquettes de Jaspe (WebP), captures réelles de Galet, image de partage (`partage.png`, faite des logos). |
 | `outils/schema.py` | Dessine le schéma d'architecture et le réécrit dans les deux pages. |

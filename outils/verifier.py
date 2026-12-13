@@ -33,6 +33,7 @@ LOGOS = {
     "obsidienne.svg": "924a2157b29e0d77d3e654ac5ac805de058c7de241b681dc82bf30d600c05d01",
     "onyx.svg": "bbda505415640444d31acfa9b877d8213feb729bb0d5161dd0b54d573b786b1b",
     "pyrite.svg": "6f2c82c0e3b90c35a382b2b40a3b3f4970cae4b43cfd5a9aec142d7221e3a18d",
+    "quartz.svg": "b60849265e779c67b2791b751ce9c108e1f9af956b553b7a816554de52345a05",
     "silex.svg": "451bcef20b0efbd5d8a3f3c85acf932f299665cb249008155567469bbcb5010a",
 }
 INTERDITS = [re.compile(r"/home/"), re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), re.compile(r"file://")]

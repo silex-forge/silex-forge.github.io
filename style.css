@@ -82,6 +82,7 @@
 .t-ardoise { --t: #4361A2; --t-voile: #DDE8FF; }
 .t-obsidienne { --t: #272E38; --t-voile: #DFE9F5; }
 .t-onyx { --t: #484848; --t-voile: #E8E8E8; }
+.t-quartz { --t: #337344; --t-voile: #D2E8D5; }
 .t-rustty { --t: #007346; --t-voile: #D3F1DE; }
 @media screen and (prefers-color-scheme: dark) {
   .t-silex { --t: #C7B3A0; --t-voile: #3A2A1B; }
@@ -93,6 +94,7 @@
   .t-ardoise { --t: #9DBDFF; --t-voile: #212D47; }
   .t-obsidienne { --t: #9DA5B1; --t-voile: #272E38; }
   .t-onyx { --t: #D7D7D7; --t-voile: #2E2E2E; }
+  .t-quartz { --t: #8ED09C; --t-voile: #2B3D2E; }
   .t-rustty { --t: #6CD79D; --t-voile: #153524; }
 }
 
@@ -240,7 +242,7 @@ body:has(#fabrication:target) .menu a[href="#fabrication"] { color: var(--texte)
 .etat-honnete strong { color: var(--texte); font-weight: 650; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-/* L'accroche : les neuf pierres en gisement, Silex au cœur, chacune posée
+/* L'accroche : les dix pierres en gisement, Silex au cœur, chacune posée
    sur son socle teinté et menant à sa fiche. Un seul moment animé, au
    chargement : les pierres se posent l'une après l'autre ; au survol, la
    pierre se soulève pour dire qu'elle est un lien. Rien ne bouge sous
@@ -253,6 +255,7 @@ body:has(#fabrication:target) .menu a[href="#fabrication"] { color: var(--texte)
   min-height: var(--cible); padding: 0.75rem 0.25rem 0.5rem;
   color: var(--texte-doux); text-decoration: none; font-size: 0.95rem; font-weight: 600;
 }
+.gisement .coeur { grid-column: 1 / -1; justify-self: center; }
 .gisement .coeur a { --taille: 128px; color: var(--texte); font-weight: 700; }
 .socle { position: relative; isolation: isolate; display: grid; place-items: end center; height: var(--taille); }
 .socle img { position: relative; z-index: 1; width: var(--taille); height: var(--taille); }

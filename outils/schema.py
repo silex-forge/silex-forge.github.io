@@ -21,7 +21,7 @@ TEXTES = {
         "titre": "Architecture de Silex, du démarrage au bureau",
         "desc": "Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. "
                 "Basalte lance init et lui confie des capacités. En espace utilisateur, "
-                "chaque élément est un processus isolé : pilotes, puis fichiers (Ardoise) "
+                "chaque élément est un processus isolé : pilotes (Quartz), puis fichiers (Ardoise) "
                 "et terminal, puis bureau (dessiné avec Jaspe) et applications (installées "
                 "par Géode), puis réseau, avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur.",
         "noyau": "Espace noyau",
@@ -34,7 +34,7 @@ TEXTES = {
             "uefi": ("Micrologiciel UEFI de la machine", ""),
             "galet": ("Galet", "Amorceur : menu, chaînage, tables de pages"),
             "basalte": ("Basalte", "Kernel : mémoire, ordonnancement, messages, capacités"),
-            "pilotes": ("Pilotes", "étape 2 : PCI, virtio, confinés hors du noyau"),
+            "pilotes": ("Quartz", "Pilotes : PCI, PS/2, écran, virtio, hors du noyau"),
             "ardoise": ("Ardoise", "Fichiers : service fs"),
             "terminal": ("Terminal", "étape 3 : shell ; rustty"),
             "bureau": ("Bureau", "étape 6, dessiné par Jaspe"),
@@ -49,7 +49,7 @@ TEXTES = {
         "titre": "Silex architecture, from boot to desktop",
         "desc": "The UEFI firmware starts Galet, which loads Basalte, the kernel. "
                 "Basalte starts init and hands it capabilities. In user space every "
-                "element is an isolated process: drivers, then files (Ardoise) and the "
+                "element is an isolated process: drivers (Quartz), then files (Ardoise) and the "
                 "terminal, then the desktop (drawn with Jaspe) and applications (installed "
                 "by Géode), then networking, with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and the compiler.",
         "noyau": "Kernel space",
@@ -62,7 +62,7 @@ TEXTES = {
             "uefi": ("The machine's UEFI firmware", ""),
             "galet": ("Galet", "Bootloader: menu, chainloading, page tables"),
             "basalte": ("Basalte", "Kernel: memory, scheduling, messages, capabilities"),
-            "pilotes": ("Drivers", "stage 2: PCI, virtio, confined outside the kernel"),
+            "pilotes": ("Quartz", "Drivers: PCI, PS/2, screen, virtio, outside the kernel"),
             "ardoise": ("Ardoise", "Files: fs service"),
             "terminal": ("Terminal", "stage 3: shell; rustty"),
             "bureau": ("Desktop", "stage 6, drawn by Jaspe"),
@@ -80,7 +80,7 @@ BOITES = [
     ("uefi", 16, 8, 408, 40, None, None),
     ("galet", 16, 78, 408, 54, "galet", "plein"),
     ("basalte", 16, 196, 408, 54, "basalte", "moitie"),
-    ("pilotes", 28, 322, 384, 54, "silex", "vide"),
+    ("pilotes", 28, 322, 384, 54, "quartz", "moitie"),
     ("ardoise", 28, 396, 188, 54, "ardoise", "moitie"),
     ("terminal", 224, 396, 188, 54, "rustty", "vide"),
     ("bureau", 28, 470, 188, 54, "jaspe", "moitie"),
