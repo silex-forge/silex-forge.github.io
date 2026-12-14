@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 1.5.1 — 2026-12-13 · « Des captures du bureau lisibles »
+
+- **Captures de la section « Le premier bureau » remplacées** (en français et en anglais) : les trois vues en 1280 × 800, où le bureau n'occupait que le coin haut gauche avec un texte minuscule, sont remplacées par des recadrages sans agrandissement au ratio 4:3 tirés de captures 800 × 600 en WebP sans perte (`img/bureau-lanceur.webp` en 696 × 522, `img/bureau-notes.webp` en 640 × 480, `img/bureau-a-propos.webp` en 600 × 450 ; 22,6 Kio au total contre 28,5). Le panneau latéral, le champ de recherche, « Notes », « bonjour » et « À propos » sont désormais lisibles en trois colonnes à 1440 px comme empilés à 390 px.
+- **Attributs et textes alternatifs** mis à jour dans `index.html` et `en/index.html` pour refléter exactement les nouvelles dimensions et le cadrage.
+- **Poids de l'accueil** : 334 Kio contre 339 (−5 Kio). Version 1.5.1 dans `VERSION` et le pied des deux pages.
+
 ## 1.5.0 — 2026-12-13 · « Le premier bureau »
 
 - **Nouvelle section « Le premier bureau »** (en français et en anglais, `#bureau`, entrée dans la barre de navigation) : trois captures de machine virtuelle (QEMU + OVMF, 1280 × 800, WebP sans perte : `img/bureau-lanceur.webp`, `img/bureau-notes.webp`, `img/bureau-a-propos.webp`, 28,5 Kio au total) et récit sobre du premier bureau sous QEMU (Galet, Basalte, `init`, pilote PS/2 isolé de Quartz relancé s'il meurt, bureau de Jaspe) et du premier démarrage jusqu'au bureau sur un portable du commerce (16 cœurs, 32 Gio, 800 × 600, clavier reconnu, sans pointeur), avec les deux défauts matériels trouvés et corrigés.
