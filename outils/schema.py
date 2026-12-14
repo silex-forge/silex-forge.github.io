@@ -21,8 +21,8 @@ TEXTES = {
         "titre": "Architecture de Silex, du démarrage au bureau",
         "desc": "Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. "
                 "Basalte lance init et lui confie des capacités. En espace utilisateur, "
-                "chaque élément est un processus isolé : pilotes (Quartz, dont PS/2 déjà en service), "
-                "puis fichiers (Ardoise) et terminal, puis le bureau (dessiné avec Jaspe, qui tient "
+                "chaque élément est un processus isolé : pilotes (Quartz, dont PS/2, USB xHCI et le gestionnaire de périphériques en service), "
+                "puis fichiers (Ardoise, service en mémoire) et terminal, puis le bureau (dessiné avec Jaspe, qui tient "
                 "l'écran directement) et les applications (installées par Géode), puis réseau, avec "
                 "le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). "
                 "Pyrite fournit la bibliothèque standard et le compilateur.",
@@ -36,8 +36,8 @@ TEXTES = {
             "uefi": ("Micrologiciel UEFI de la machine", ""),
             "galet": ("Galet", "Amorceur : menu, chaînage, tables de pages"),
             "basalte": ("Basalte", "Kernel : mémoire, ordonnancement, messages, capacités"),
-            "pilotes": ("Quartz", "Pilotes : PS/2 isolé en service, PCI, virtio"),
-            "ardoise": ("Ardoise", "Fichiers : service fs"),
+            "pilotes": ("Quartz", "Pilotes : PS/2, USB xHCI, gestionnaire"),
+            "ardoise": ("Ardoise", "Fichiers : service en mémoire"),
             "terminal": ("Terminal", "étape 3 : shell ; rustty"),
             "bureau": ("Bureau", "Jaspe, tient l'écran"),
             "apps": ("Applications", "installées par Géode"),
@@ -51,8 +51,8 @@ TEXTES = {
         "titre": "Silex architecture, from boot to desktop",
         "desc": "The UEFI firmware starts Galet, which loads Basalte, the kernel. "
                 "Basalte starts init and hands it capabilities. In user space every "
-                "element is an isolated process: drivers (Quartz, with PS/2 already running), "
-                "then files (Ardoise) and the terminal, then the desktop (drawn with Jaspe, "
+                "element is an isolated process: drivers (Quartz, with PS/2, USB xHCI and the device manager running), "
+                "then files (Ardoise, in-memory service) and the terminal, then the desktop (drawn with Jaspe, "
                 "holding the screen directly) and applications (installed by Géode), then "
                 "networking, with the password vault (Obsidienne) and the shared cryptography "
                 "layer (Onyx). Pyrite provides the standard library and the compiler.",
@@ -66,8 +66,8 @@ TEXTES = {
             "uefi": ("The machine's UEFI firmware", ""),
             "galet": ("Galet", "Bootloader: menu, chainloading, page tables"),
             "basalte": ("Basalte", "Kernel: memory, scheduling, messages, capabilities"),
-            "pilotes": ("Quartz", "Drivers: isolated PS/2 running, PCI, virtio"),
-            "ardoise": ("Ardoise", "Files: fs service"),
+            "pilotes": ("Quartz", "Drivers: PS/2, USB xHCI, device manager"),
+            "ardoise": ("Ardoise", "Files: in-memory service"),
             "terminal": ("Terminal", "stage 3: shell; rustty"),
             "bureau": ("Desktop", "Jaspe, holds the screen"),
             "apps": ("Applications", "installed by Géode"),
