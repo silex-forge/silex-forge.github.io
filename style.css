@@ -426,6 +426,27 @@ figcaption strong { color: var(--texte); font-weight: 650; }
 .decide strong .signe { width: 15px; height: 15px; margin-top: 0.15rem; }
 .decide p { margin: 0; color: var(--texte-doux); font-size: 0.97rem; }
 
+/* ------------------------------------------------------------ comparaison Galet / GRUB */
+.comparaison-defile { overflow-x: auto; }
+.comparaison {
+  width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5;
+  background: var(--carte); border: 1px solid var(--bordure);
+}
+.comparaison th, .comparaison td {
+  padding: 0.75rem 1rem; text-align: start; vertical-align: top;
+  border-bottom: 1px solid var(--bordure);
+}
+.comparaison thead th {
+  background: var(--bande); color: var(--texte); font-weight: 650;
+  border-bottom: 2px solid var(--bordure-forte);
+}
+.comparaison thead th.col-galet { border-top: 3px solid var(--encre); }
+.comparaison tbody th { font-weight: 650; color: var(--texte); width: 22%; }
+.comparaison tbody td { width: 39%; color: var(--texte); }
+.comparaison tbody tr:last-child th, .comparaison tbody tr:last-child td { border-bottom: 0; }
+.comparaison-resume { margin-top: 1.5rem; color: var(--texte-doux); font-size: 0.98rem; }
+.comparaison-resume strong { color: var(--texte); font-weight: 650; }
+
 /* ------------------------------------------------------------ architecture */
 .archi { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 @media (max-width: 62rem) { .archi { grid-template-columns: minmax(0, 1fr); } }
@@ -532,7 +553,7 @@ figcaption strong { color: var(--texte); font-weight: 650; }
   .gisement a { --taille: 48px; }
   .gisement .coeur a { --taille: 60px; }
   h2, h3 { break-after: avoid; }
-  .fiche, figure, .bilan, .route > li, .principes > li, .decide li, .dependances li { break-inside: avoid; }
+  .fiche, figure, .bilan, .route > li, .principes > li, .decide li, .dependances li, .comparaison tr { break-inside: avoid; }
   .terminal pre { white-space: pre-wrap; overflow: visible; }
   .fiches, .principes { grid-template-columns: 1fr 1fr; }
   main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: var(--texte-doux); overflow-wrap: anywhere; }
