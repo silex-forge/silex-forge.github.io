@@ -81,7 +81,7 @@
       <p class="qualites">A capability microkernel for x86_64, booted by UEFI. Every driver, service and application is an isolated process, with explicit permissions and quotas of its own. Light, fast, modular and secure by construction: when two requirements clash, security comes first.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>Under construction.</strong> A first desktop runs under QEMU (Silex 0.26.0) and has booted on an off-the-shelf laptop (0.22.0 stick: desktop, Files, Hardware, USB mouse, shutdown; nothing newer has been tried on real hardware yet): Quartz's isolated PS/2 and USB xHCI drivers, Ardoise's in-memory file service and Jaspe's desktop on the release Basalte kernel. Files live in memory only (nothing survives shutdown); there is still no disk driver, no networking, no terminal and no installable binary.</p>
+        <p><strong>Under construction.</strong> A first desktop runs under QEMU (Silex 0.29.0) with files that survive shutdown on an NVMe test partition and a first virtio-net network (DHCP, DNS, TCP), alongside a Rust toolchain that builds and tests kernel crates on Silex itself (Pyrite 0.17.1). On real hardware (one off-the-shelf laptop, with an earlier USB stick), only the desktop at 800×600, in-memory Files, Hardware, a USB mouse and shutdown have run; nothing newer (disk, persistent files, networking, Pyrite, Galet 0.8.1) has been tried on real hardware yet. There is still no Wi-Fi, no real network-card driver, no terminal and no installable binary.</p>
       </div>
       <div class="actions">
         <a class="bouton bouton-principal" href="#pierres">Meet the stones</a>
@@ -95,27 +95,27 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="etat-titre">Where Silex stands</h2>
-      <p class="intro">On 15 December 2026. Versions published today: Silex 0.26.0, Galet 0.8.1, Basalte 0.10.1, Quartz 0.16.1, Jaspe 0.60.1 and Ardoise 0.11.1 (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">“État de la version” page</a>, in French). A first desktop ran on an off-the-shelf laptop with the 0.22.0 stick; nothing after 0.22.0 (0.23.0 to 0.26.0, Notes prompting before losing text, Galet 0.8.x) has been tried on real hardware yet.</p>
+      <p class="intro">On 19 December 2026. Published versions: Silex 0.29.0, Galet 0.8.1, Basalte 0.17.2, Quartz 0.21.0, Jaspe 0.65.0, Ardoise 0.17.0, Pyrite 0.17.1, Géode 0.5.1, Obsidienne 0.2.12 and Onyx 0.13.0 (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">“État de la version” page</a>, in French). A first desktop ran on an off-the-shelf laptop with an earlier USB stick; nothing newer (NVMe disk, persistent files, networking, Pyrite, Galet 0.8.1) has been tried on real hardware yet.</p>
     </div>
     <div class="deux-colonnes">
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>What works</h3>
         <ul>
-          <li><strong>First assembled desktop</strong> (Silex 0.26.0, “Un chargeur qui dit son écran”): under QEMU + OVMF (19 scenarios), Galet 0.8.1 launches the release Basalte 0.7.17 kernel (pinned; 0.10.1 is published but not yet adopted), which launches <code>init</code>, Quartz's isolated drivers (PS/2, USB xHCI, device manager, inventory), Ardoise 0.11.1's in-memory file service (atomic replacement keeping the old text if saving fails) and Jaspe 0.60.1's desktop (Files with F2 rename, Hardware with named PCI functions, Notes opening, editing a line, saving and prompting before losing unsaved text, ACPI shutdown, up to 3,840×2,160 at scale 3). Everything added from 0.23.0 to 0.26.0 has only run in a virtual machine.</li>
-          <li><strong>On real hardware (one machine, 0.22.0 stick)</strong>: nothing new since the 0.22.0 stick. On an off-the-shelf laptop, the desktop displays, Hardware opens and scrolls, Files creates a folder and a file, a USB mouse drives the pointer and the power button shuts the machine down. The screen stayed at 800×600 (cause not established); Galet 0.8.x aims to fix it, but has not yet been tried on real hardware.</li>
-          <li>Galet 0.8.1 dresses its menu (“Galet · Amorceur”, screen mode and reason, key help), picks native resolution up to 3,840×2,400 without ever reducing the firmware's mode, retries another mode if the first is refused, lets you choose a mode by hand (← / →), explains loading errors in French and hands SMBIOS tables to the kernel (0.7.0 to 0.8.1 seen under QEMU only).</li>
-          <li>Basalte 0.10.1 (release kernel announcing its variant with <code>kernel: shipped</code>) isolates processes, bounds their resources and delivers messages, capabilities, <code>IoPorts</code>, IOAPIC, capability-gated shutdown and reboot (<code>power</code>), service logging (<code>log</code>), sealed read-only SMBIOS tables for a single service (<code>smbios</code>), machine memory query (<code>system_info</code>) and reserved-memory screen handoff (95 QEMU scenarios).</li>
-          <li>The other stones: Quartz 0.16.1 (USB keyboard and mouse over xHCI, device manager, PS/2, inventory), Ardoise 0.11.1 (in-memory <code>ardoised</code> service with atomic replacement, <code>ardoise-disk</code> crate not yet wired to a disk driver; read-only ext4 on a test disk under QEMU, not bundled in Silex), Jaspe 0.60.1 (desktop, Files, Hardware, Notes), Géode (0.5.1 tagged; 0.5.6 in progress), Obsidienne (0.2.12) on Onyx (0.13.0, no published audit).</li>
+          <li><strong>First desktop, persistent files and first network under QEMU</strong> (Silex 0.29.0, “Un premier réseau”, 24 QEMU + OVMF scenarios): Galet 0.8.1 launches a pinned release Basalte kernel, <code>init</code>, Quartz 0.21.0's isolated drivers (PS/2, USB xHCI, NVMe with a read-only relay and a write relay confined to the <code>silex-essai</code> test partition, and <code>virtio-net</code>), the <code>reseau</code> service (DHCP lease, DNS lookup and 4,096-byte TCP echo with the host), <code>ardoised</code> (files surviving shutdown and power-cut scenarios on <code>silex-essai</code>, falling back to an 8 MiB in-memory volume otherwise), <code>ext4d</code> (read-only Linux partition logged at boot) and Jaspe's desktop (Files, Hardware, Notes saving and prompting before losing text, ACPI shutdown, up to 3,840×2,160 at scale 3). All of this has run in a virtual machine only.</li>
+          <li><strong>On real hardware (one machine, earlier USB stick)</strong>: nothing new since that test. On an off-the-shelf laptop, the desktop displayed at 800×600 (cause not established), Hardware opened and scrolled, Files created a folder and a file in memory, a USB mouse drove the pointer and the power button shut the machine down. Galet 0.8.1, NVMe disk access, persistent files and networking have not yet been tried on real hardware.</li>
+          <li><strong>Kernel and boot loader</strong>: Basalte 0.17.2 schedules threads across all cores (milestone 1.8), maps the boot image read-only without copying, offers a syscall-free monotonic clock page, <code>PT_TLS</code>, namespaces and a 256 KiB compiler-independent boot stack (102 QEMU scenarios; Silex 0.29.0 still pins an earlier published release). Galet 0.8.1 picks native resolution up to 3,840×2,400 without ever reducing the firmware's mode, retries on refusal, shows the dressed “Galet · Amorceur” menu, explains loading errors in French and hands SMBIOS to the kernel (54 QEMU scenarios).</li>
+          <li><strong>Rust toolchain and standard library</strong> (Pyrite 0.17.1, under QEMU only): <code>std</code> for <code>x86_64-unknown-silex</code> (Ardoise files, threads, unwinding, processes and pipes), static <code>rustc</code> with Cranelift and no LLVM, the <code>wild</code> linker, the <code>silex-as</code> assembler, sandboxed procedural macros and <code>sbuild</code>, which computes its own build plan and builds and runs tests of Basalte kernel crates right inside Silex.</li>
+          <li><strong>The other stones</strong>: Quartz 0.21.0 (PS/2, USB xHCI, NVMe and partition relays, <code>virtio-net</code>), Ardoise 0.17.0 (persistent test partition, relay-free folder-scoped derived handles, per-service private folders under QEMU), Jaspe 0.65.0 (out-of-process display protocol <code>jaspe-wire</code>, <code>jaspe-reglages</code> store, 13-category Settings app with live changes and <code>jaspe-reseau</code> crate, on the host; not yet wired into Silex 0.29.0), Géode 0.5.1, Obsidienne 0.2.12 on Onyx 0.13.0 (no published audit).</li>
         </ul>
       </div></div></div>
       <div class="bilan bilan-non"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>What does not work yet</h3>
         <ul>
-          <li><strong>Files in memory only</strong>: nothing survives shutdown or a service restart; no disk driver yet; read-only ext4 (<code>ext4d</code>) is not bundled in Silex.</li>
-          <li>No touchpad support, no USB hubs (controller root ports only, standard keyboards and mice), no networking.</li>
-          <li>No terminal, standard library or compiler yet, and no isolated application processes (Files, Hardware, Notes and À propos still live inside the desktop process).</li>
-          <li>On the single laptop tried so far (0.22.0 stick), the screen stayed at 800×600 (cause not established); Galet 0.8.x aims to fix it, but has not yet been tried on real hardware.</li>
-          <li>The other cores boot into idle (only the first core carries work); no installable binary is published and the boot loader is unsigned (Secure Boot must be turned off).</li>
+          <li><strong>Disk and persistence on real hardware</strong>: the NVMe driver, the <code>silex-essai</code> test partition and <code>ext4d</code> have only run under QEMU; outside <code>silex-essai</code>, files live in memory and nothing survives shutdown; no application displays the Linux partition read by <code>ext4d</code> yet.</li>
+          <li><strong>Networking limited to QEMU</strong>: <code>virtio-net</code> only, no real network-card or Wi-Fi driver, no TLS, no per-application firewall, no network UI wired into the desktop, and no application uses it yet.</li>
+          <li>No touchpad support, no USB hubs (controller root ports only, standard keyboards and mice), no terminal or shell yet, and no isolated application processes in Silex (Files, Hardware, Notes and À propos still live inside the desktop process).</li>
+          <li>On the single laptop tried so far (earlier stick), the screen stayed at 800×600 (cause not established); Galet 0.8.1 aims to fix it, but has not yet been tried on real hardware.</li>
+          <li>Silex 0.29.0 still schedules on one core only (Basalte 0.17.2's multi-core support is not yet adopted there); no installable binary is published and the boot loader is unsigned (Secure Boot must be turned off).</li>
         </ul>
       </div></div></div>
     </div>
@@ -126,40 +126,40 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="bureau-titre">The first desktop</h2>
-      <p class="intro">In version 0.26.0, the desktop brings together Files (on Ardoise 0.11.1's in-memory volume), Hardware and Notes (saving without losing the previous text and prompting before closing), on a release kernel and Galet 0.8.1. These three images are virtual-machine screenshots (QEMU + OVMF, taken on Silex 0.24.0), not photographs.</p>
+      <p class="intro">In version 0.29.0, the desktop brings together Files (on the <code>silex-essai</code> NVMe test partition, or in memory without one), Hardware and Notes (saving without losing the previous text and prompting before closing), on a release Basalte kernel, Galet 0.8.1 and Quartz 0.21.0, plus a first virtio-net network under QEMU. These three images are virtual-machine screenshots (QEMU + OVMF), not photographs.</p>
     </div>
     <div class="bureau-captures">
       <figure>
         <div class="strate"><div class="planche taille">
-          <img src="/img/bureau-fichiers.webp" width="740" height="555" alt="Virtual-machine screenshot (QEMU + OVMF) of the Files explorer on Silex 0.24.0: Dossier personnel listing Documents, Images, Bienvenue.txt and essai.txt selected, with the status line “4 éléments — essai.txt, 8 octets. Volume en mémoire : rien ne survit à l'arrêt.”." loading="lazy">
+          <img src="/img/bureau-fichiers.webp" width="740" height="555" alt="Virtual-machine screenshot (QEMU + OVMF) of the Files explorer after a reboot: Dossier personnel listing Documents, Bienvenue.txt and essai.txt selected, with the status line “3 éléments — essai.txt, 8 octets. Partition d'essai « silex-essai » : les fichiers restent après l'arrêt.”." loading="lazy">
         </div></div>
-        <figcaption><strong>Files on an in-memory volume (virtual-machine screenshot).</strong> The explorer talks to Ardoise's isolated <code>ardoised</code> service, which holds no hardware capability; the status line warns that nothing survives shutdown.</figcaption>
+        <figcaption><strong>Files on the test partition (virtual-machine screenshot).</strong> After shutdown and reboot under QEMU, <code>ardoised</code> finds <code>essai.txt</code> intact on <code>silex-essai</code>, confined by Quartz's write relay; without a usable test partition, the desktop falls back to an in-memory volume.</figcaption>
       </figure>
       <figure>
         <div class="strate"><div class="planche taille">
-          <img src="/img/bureau-materiel.webp" width="744" height="558" alt="Virtual-machine screenshot (QEMU + OVMF) of the Hardware app on Silex 0.24.0: Processeur, Mémoire (Non disponible), Écran (1360x768, Échelle 1), Disques (Non disponible), Clavier et pointeur (PS/2) and Périphériques PCI sections." loading="lazy">
+          <img src="/img/bureau-materiel.webp" width="744" height="558" alt="Virtual-machine screenshot (QEMU + OVMF) of the Hardware app: Processeur, Mémoire (Non disponible), Écran (1360x768, Échelle 1), Disques (Non disponible), Clavier et pointeur (PS/2) and Périphériques PCI sections." loading="lazy">
         </div></div>
         <figcaption><strong>The Hardware inventory (virtual-machine screenshot).</strong> CPU, PCI and ACPI come from <code>quartz-inventory</code> (Quartz), display mode and input from the desktop; memory and disks report “Non disponible”.</figcaption>
       </figure>
       <figure>
         <div class="strate"><div class="planche taille">
-          <img src="/img/bureau-notes-enregistre.webp" width="1024" height="768" alt="Virtual-machine screenshot (QEMU + OVMF) of Notes on Silex 0.24.0: file essai.txt containing the line bonjour, text input field and teal Ajouter button, status line “Enregistré dans « essai.txt ».”, and power button at the bottom of the side panel." loading="lazy">
+          <img src="/img/bureau-notes-enregistre.webp" width="1068" height="800" alt="Virtual-machine screenshot (QEMU + OVMF) of Notes: window titled “Notes | essai.txt” containing the line bonjour, text input field and teal Ajouter button, status line “Enregistré dans « essai.txt ».”, and power button at the bottom of the side panel." loading="lazy">
         </div></div>
-        <figcaption><strong>Notes saving a file (virtual-machine screenshot).</strong> In 0.24.0 (QEMU only), Notes writes to Ardoise's in-memory volume; at bottom left, the power button shuts the machine down via ACPI.</figcaption>
+        <figcaption><strong>Notes saving a file (virtual-machine screenshot).</strong> Under QEMU, Notes writes <code>essai.txt</code> to Ardoise's test partition, committed before shutdown; at bottom left, the power button shuts the machine down via ACPI.</figcaption>
       </figure>
     </div>
     <div class="bureau-recit">
       <div>
         <h3>In a virtual machine (QEMU + OVMF)</h3>
-        <p><strong>Galet 0.8.1</strong> launches the release <strong>Basalte 0.7.17</strong> kernel, which launches <code>init</code>, <strong>Quartz</strong>'s isolated drivers (PS/2, USB xHCI, device manager, inventory), <code>ardoised</code> (<strong>Ardoise 0.11.1</strong>) and <strong>Jaspe 0.60.1</strong>'s desktop. Everything added from 0.23.0 to 0.26.0 (Notes saving and prompting before losing text, dressed boot menu and resolution up to 3,840×2,160) has only run in a virtual machine.</p>
+        <p><strong>Galet 0.8.1</strong> launches a release <strong>Basalte</strong> kernel, which launches <code>init</code>, <strong>Quartz 0.21.0</strong>'s isolated drivers (PS/2, USB xHCI, NVMe and its two relays, <code>virtio-net</code>, device manager, inventory), <code>reseau</code>, <code>ardoised</code>, <code>ext4d</code> and <strong>Jaspe</strong>'s desktop. Files survive shutdown on the <code>silex-essai</code> test partition, and <code>reseau</code> gets a DHCP lease and exchanges TCP data with the host (QEMU only).</p>
       </div>
       <div>
-        <h3>On real hardware (0.22.0 stick)</h3>
-        <p>Nothing new since the 0.22.0 stick, tried on one machine (an off-the-shelf laptop): the desktop displays, Hardware opens and scrolls, Files creates a folder and a file, a <strong>USB mouse</strong> drives the pointer and the power button shuts the machine down. Touchpads and USB hubs are not supported.</p>
+        <h3>On real hardware (earlier USB stick)</h3>
+        <p>Nothing new since an earlier stick tried on one machine (an off-the-shelf laptop): the desktop displayed at 800×600, Hardware opened and scrolled, Files created a folder and a file in memory, a <strong>USB mouse</strong> drove the pointer and the power button shut the machine down. Touchpads and USB hubs are not supported.</p>
       </div>
       <div>
         <h3>Still to investigate</h3>
-        <p>On that laptop, the screen stayed at 800×600 on the 0.22.0 stick with no established cause: <strong>Galet 0.8.1</strong> aims to fix it (3,840×2,400 ceiling, never reducing the firmware's mode, retry on refused mode, full screen report) but has not yet been tried on real hardware. Files stay in memory, with no disk driver yet.</p>
+        <p>Neither <strong>Galet 0.8.1</strong> (which aims to fix the laptop's 800×600 mode), nor the NVMe driver, nor persistent files on <code>silex-essai</code>, nor read-only ext4 has run on real hardware yet. Networking only knows <code>virtio-net</code> under QEMU: no real network card or Wi-Fi adapter has a driver yet.</p>
       </div>
     </div>
   </div>
@@ -176,26 +176,26 @@
       <li id="silex" class="fiche fiche-large t-silex strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/silex.svg" width="80" height="80" alt=""></span>
-          <div><h3>Silex <span class="genre">System</span></h3><p class="role">The system that assembles</p><p class="badge"><span>Version 0.26.0</span></p></div>
+          <div><h3>Silex <span class="genre">System</span></h3><p class="role">The system that assembles</p><p class="badge"><span>Version 0.29.0</span></p></div>
         </div>
         <div class="fiche-corps"><div>
         <p>The overall design, the roadmap and the system manual. Silex carries the stages that have no project of their own yet (files and terminal on the system side, the system side of the desktop, networking) and assembles the boot image from the other stones.</p>
         <p class="nom">Silex is French for flint: the stone you knap, and the one that throws the spark. The visual identity follows from it: mineral surfaces cut at sharp angles, and for each stone a logo and a hue.</p>
         </div><div class="fiche-colonne">
-        <p class="etat">In 0.26.0: first desktop assembled on a release kernel (Galet 0.8.1, pinned Basalte 0.7.17, Quartz 0.16.0, Ardoise 0.11.1, Jaspe 0.60.1) with in-memory Files, Hardware, Notes saving without losing the previous text and prompting before closing, USB keyboard and mouse, ACPI shutdown and large displays up to 3,840×2,160 at scale 3 (19 QEMU scenarios). Seen on a real laptop with the 0.22.0 stick (desktop at 800×600, Files, Hardware, USB mouse, shutdown); nothing after 0.22.0 has been tried on real hardware yet. Still to build: disk driver and persistent files, networking, terminal, isolated applications, accounts and per-user encryption.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.26.0, “Un chargeur qui dit son écran” (a loader that speaks its screen)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/silex">Repository</a><a href="https://github.com/silex-forge/silex/releases/tag/v0.26.0">Release v0.26.0</a><a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">Version status</a></p></div>
+        <p class="etat">In 0.29.0: first desktop assembled on a release kernel (Galet 0.8.1, Quartz 0.21.0 and earlier pinned published releases of Basalte, Ardoise and Jaspe) with persistent files on the <code>silex-essai</code> NVMe test partition (falling back to memory), read-only ext4 logged at boot, a first network under QEMU (<code>virtio-net</code> and the <code>reseau</code> service: DHCP lease, DNS and TCP echo with the host), Files, Hardware, Notes, USB keyboard and mouse, ACPI shutdown and large displays up to 3,840×2,160 (24 QEMU scenarios). Seen on a real laptop with an earlier stick only (800×600 desktop, in-memory Files, USB mouse, shutdown); disk, persistent files and networking have only run under QEMU. Still to build: Wi-Fi and real network cards, terminal, isolated applications, accounts and per-user encryption.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.29.0, “Un premier réseau” (a first network)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/silex">Repository</a><a href="https://github.com/silex-forge/silex/releases/tag/v0.29.0">Release v0.29.0</a><a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">Version status</a></p></div>
         </div></div>
       </div></div></li>
 
       <li id="basalte" class="fiche t-basalte strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/basalte.svg" width="80" height="80" alt=""></span>
-          <div><h3>Basalte <span class="genre">Kernel</span></h3><p class="role">The kernel</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.10.1</span></p></div>
+          <div><h3>Basalte <span class="genre">Kernel</span></h3><p class="role">The kernel</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.17.2</span></p></div>
         </div>
         <p>A capability microkernel that keeps only memory, scheduling, messages and capabilities: everything else will live in isolated processes. It also defines the boot protocol and carries the QEMU test bench.</p>
         <p class="nom">Basalt is the dark, hard bedrock: what everything else rests on.</p>
-        <p class="etat">In 0.10.1: release kernel announcing its variant (<code>kernel: shipped</code>), sealed read-only SMBIOS tables for a single service (<code>smbios</code>), machine memory query without a capability (<code>system_info</code>), capability-gated shutdown and reboot (<code>power</code>, ACPI S5), service logging (<code>log</code>), reserved-memory screen handoff and 95 QEMU scenarios (Silex 0.26.0 still pins 0.7.17). Milestones 1.1 to 1.7 and 1.9 closed, 1.8 (multiple cores) started. The security flaws of 0.6.2 to 0.6.12 are fixed; do not use those older versions.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.10.1, “Le README relu contre ce qui est livré”</dd></dl><p class="liens"><a href="https://github.com/silex-forge/basalte">Repository</a><a href="https://github.com/silex-forge/basalte/releases/tag/v0.10.1">Release v0.10.1</a></p></div>
+        <p class="etat">In 0.17.2: threads scheduled across all cores (milestone 1.8, cross-core TLB shootdown), shared read-only boot image mapped without copying, syscall-free monotonic clock page, <code>PT_TLS</code>, process spawning with namespaces and a guarded 256 KiB boot stack for core 0 with in-place kernel init so stack depth no longer depends on the compiler (102 QEMU scenarios; not yet adopted in Silex 0.29.0 or tried on real hardware). Security flaws found in early reviews have long been fixed; use a recent release.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.17.2, “Une pile de démarrage qui ne dépend plus du compilateur”</dd></dl><p class="liens"><a href="https://github.com/silex-forge/basalte">Repository</a><a href="https://github.com/silex-forge/basalte/releases/tag/v0.17.2">Release v0.17.2</a></p></div>
       </div></div></li>
 
       <li id="galet" class="fiche t-galet strate"><div class="contour taille"><div class="dedans taille">
@@ -205,63 +205,63 @@
         </div>
         <p>A UEFI application that replaces GRUB: it offers the other systems the firmware knows about, with a menu and a countdown, then loads Basalte, builds its page tables, reads the memory map and hands control over.</p>
         <p class="nom">A galet is a pebble: the hammerstone that strikes the first blow.</p>
-        <p class="etat">In 0.8.1: native resolution across all graphics outputs (ceiling raised to 3,840×2,400, never drops below the firmware's mode, retries if a mode is refused) and dressed menu “Galet · Amorceur” showing the screen mode, its reason and key help. Loading errors are explained in French, the diagnostic report lists every size of every output, and the verified SMBIOS entry point is handed to the kernel (54 QEMU scenarios, 294,400-byte binary under the 320 KiB ceiling). Nothing has been tried on real hardware since 0.6.0; unsigned (Secure Boot must be turned off).</p>
+        <p class="etat">In 0.8.1: native resolution across all graphics outputs (3,840×2,400 ceiling, never drops below the firmware's mode, retries if a mode is refused) and dressed menu “Galet · Amorceur” showing the screen mode, its reason and key help. Loading errors are explained in French, the diagnostic report lists every size of every output, and the verified SMBIOS entry point is handed to the kernel (54 QEMU scenarios, 294,400-byte binary under the 320 KiB ceiling). Not yet tried on real hardware; unsigned (Secure Boot must be turned off).</p>
         <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.8.1, “Les limites, relues” (limits reviewed)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/galet">Repository</a><a href="https://github.com/silex-forge/galet/releases/tag/v0.8.1">Release v0.8.1</a><a href="#galet-grub">Compared with GRUB</a></p></div>
       </div></div></li>
 
       <li id="quartz" class="fiche t-quartz strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/quartz.svg" width="80" height="80" alt=""></span>
-          <div><h3>Quartz <span class="genre">Drivers</span></h3><p class="role">User-space drivers</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.16.1</span></p></div>
+          <div><h3>Quartz <span class="genre">Drivers</span></h3><p class="role">User-space drivers</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.21.0</span></p></div>
         </div>
         <p>Silex's user-space drivers: every driver lives outside the kernel, in its own confined process, with only the rights of its device. Every logic crate is <code>no_std</code>, allocation-free, without <code>unsafe</code>, with no third-party dependency or C code, and treats all data from hardware as hostile.</p>
         <p class="nom">Quartz is the crystalline prism of the silica family: between Basalte (the kernel) and Jaspe (the interface), it gives Silex its input, disks and hardware access.</p>
-        <p class="etat">In 0.16.1: USB keyboard and mouse over xHCI (<code>quartz-xhcid</code>; USB mouse seen on real hardware in Silex 0.22.0), device manager (<code>quartz-devmgr</code>) holding all hardware roots alone, isolated PS/2 driver (restarted by <code>init</code> if it dies) and read-only hardware inventory. No disk driver, USB hub or touchpad support yet.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.16.1, “Miri en quatre tranches” (Miri in four shards)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/quartz">Repository</a><a href="https://github.com/silex-forge/quartz/releases/tag/v0.16.1">Release v0.16.1</a></p></div>
+        <p class="etat">In 0.21.0: <code>virtio-net</code> network driver (<code>quartz-netd</code> and frames protocol, QEMU only), NVMe disk driver (<code>quartz-nvmed</code>, read-only by default) with a read-only relay (<code>quartz-diskd</code>) and a write relay confined to the <code>silex-essai</code> test partition (<code>quartz-partd</code>, QEMU only), USB keyboard and mouse over xHCI (<code>quartz-xhcid</code>; USB mouse seen on real hardware), device manager (<code>quartz-devmgr</code>), isolated PS/2 driver and hardware inventory. No real network-card or Wi-Fi driver, no real disk tested, no USB hubs or touchpads.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.21.0, “Une carte réseau virtio” (a virtio network card)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/quartz">Repository</a><a href="https://github.com/silex-forge/quartz/releases/tag/v0.21.0">Release v0.21.0</a></p></div>
       </div></div></li>
 
       <li id="jaspe" class="fiche t-jaspe strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/jaspe.svg" width="80" height="80" alt=""></span>
-          <div><h3>Jaspe <span class="genre">Interface</span></h3><p class="role">The graphics toolkit</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.60.1</span></p></div>
+          <div><h3>Jaspe <span class="genre">Interface</span></h3><p class="role">The graphics toolkit</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.65.0</span></p></div>
         </div>
         <p>Geometry, rasteriser, text (bidirectional included), icons, layout and widgets, all rendered on the CPU. Jaspe also holds the desktop design system: guidelines, tokens, fonts and icons.</p>
         <p class="nom">Jasper belongs to the flint family; it is cut and polished for ornament. Its art direction is called “cut stone”.</p>
-        <p class="etat">No <code>unsafe</code>, no third-party dependency or C code: in 0.60.1, the desktop and its compositor (<code>jaspe-desktop</code>, keyboard-only operation, integer scaling for dense displays, full-screen launcher and Alt-Tab) and the built-in Files (F2 rename), Hardware (named PCI functions) and Notes (opening, editing a line, saving and prompting before losing unsaved text, QEMU only) apps. Visual effects wait for the future graphics-card renderer.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.60.1, “Les trous de la campagne de mutations”</dd></dl><p class="liens"><a href="https://github.com/silex-forge/jaspe">Repository</a><a href="https://github.com/silex-forge/jaspe/releases/tag/v0.60.1">Release v0.60.1</a></p></div>
+        <p class="etat">No <code>unsafe</code>, no third-party dependency or C code: in 0.65.0, the desktop (<code>jaspe-desktop</code>) gains the out-of-process display protocol (<code>jaspe-wire</code>), the typed <code>jaspe-reglages</code> store, the 13-category Settings app (theme, colour scheme, scale and AZERTY/QWERTY layout applied immediately, honest status for unbuilt services), the <code>jaspe-reseau</code> network crate and the masked <code>SecretField</code> widget (tested on the host only, not yet wired into Silex 0.29.0). Visual effects wait for the future graphics-card renderer.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.65.0, “Tous les réglages” (all settings)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/jaspe">Repository</a><a href="https://github.com/silex-forge/jaspe/releases/tag/v0.65.0">Release v0.65.0</a></p></div>
       </div></div></li>
 
       <li id="pyrite" class="fiche t-pyrite strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/pyrite.svg" width="80" height="80" alt=""></span>
-          <div><h3>Pyrite <span class="genre">Compiler</span></h3><p class="role">The compiler and the standard library</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg><span>Design only, version 0.1.0 (0.1.1 in progress, unpublished)</span></p></div>
+          <div><h3>Pyrite <span class="genre">Compiler</span></h3><p class="role">The compiler and the standard library</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Under QEMU, version 0.17.1</span></p></div>
         </div>
         <p>The Rust standard library ported to Silex, then the toolchain that will run on Silex itself: <code>rustc</code> with Cranelift, a linker, an assembler and a build tool. The goal: Silex builds Silex.</p>
         <p class="nom">Pyrite is the iron ore that throws a spark when struck against flint. And rust is what iron turns into.</p>
-        <p class="etat">Design, feasibility study and milestone plans; no code, and none of the numeric targets measured.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.1.0, “Conception et plans” (design and plans)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/pyrite">Repository</a><a href="https://github.com/silex-forge/pyrite/releases/tag/v0.1.0">Release v0.1.0</a></p></div>
+        <p class="etat">In 0.17.1 (under QEMU only, never on real hardware): <code>std</code> for <code>x86_64-unknown-silex</code> (Ardoise files, threads and futex, stack unwinding, processes and pipes, <code>core</code>/<code>alloc</code>/<code>std</code> test suites), static <code>rustc</code> with Cranelift and no LLVM, the <code>wild</code> linker, the <code>silex-as</code> assembler, sandboxed procedural macros and <code>sbuild</code>, which computes its own plan, runs sandboxed <code>build.rs</code> scripts and builds and tests Basalte kernel crates inside Silex (byte-identical <code>.rlib</code>s to the host). Networking in <code>std</code> and building the whole kernel remain ahead.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.17.1, “Basalte cherché avant l'essai”</dd></dl><p class="liens"><a href="https://github.com/silex-forge/pyrite">Repository</a><a href="https://github.com/silex-forge/pyrite/releases/tag/v0.17.1">Release v0.17.1</a></p></div>
       </div></div></li>
 
       <li id="geode" class="fiche t-geode strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/geode.svg" width="80" height="80" alt=""></span>
-          <div><h3>Géode <span class="genre">Applications</span></h3><p class="role">The application repository</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Milestones G.1 to G.3 done, version 0.5.1 (0.5.6 in progress, unpublished)</span></p></div>
+          <div><h3>Géode <span class="genre">Applications</span></h3><p class="role">The application repository</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Milestones G.1 to G.3 done, version 0.5.1</span></p></div>
         </div>
         <p>The package format, signatures, the repository index, the client that installs and updates. Nothing is granted at install time: each permission is asked for by the system when it is needed, and no package runs an install script.</p>
         <p class="nom">A geode is a hollow rock lined with crystals. In Géode, every file of a package is a crystal, named by the hash of its content.</p>
-        <p class="etat">You can validate an application, package it, read the package back verifying it byte by byte, and the client's procedure refuses each known attack on package repositories (one test per attack, Ed25519 signatures only for now). In progress at HEAD 0.5.6 (untagged): findings from the independent review of G.3 fixed and “no C” check tightened. No repository or client yet: Géode installs nothing so far. App store and system update: designed, not built.</p>
+        <p class="etat">In 0.5.1: you can validate an application, package it, read the package back verifying it byte by byte, and the client's procedure refuses each known attack on package repositories (one test per attack, Ed25519 signatures only for now, post-quantum space reserved, “no C” check and Miri). No repository or client yet: Géode installs nothing so far. App store and system update: designed, not built.</p>
         <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.5.1, “Miri dans les temps” (Miri on time)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/geode">Repository</a><a href="https://github.com/silex-forge/geode/releases/tag/v0.5.1">Release v0.5.1</a></p></div>
       </div></div></li>
 
       <li id="ardoise" class="fiche t-ardoise strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/ardoise.svg" width="80" height="80" alt=""></span>
-          <div><h3>Ardoise <span class="genre">Files</span></h3><p class="role">The file system</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In-memory service, version 0.11.1</span></p></div>
+          <div><h3>Ardoise <span class="genre">Files</span></h3><p class="role">The file system</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Test partition and memory, version 0.17.0</span></p></div>
         </div>
         <p>The whole tree is copy-on-write, with end-to-end checksums: nothing is rewritten in place, and a volume is always in a committed generation. No journal to replay, no <code>fsck</code> after a power cut.</p>
         <p class="nom">Ardoise is slate: the stone you write on, which splits into thin sheets, like the snapshots the format prepares from version 1.</p>
-        <p class="etat">In 0.11.1: isolated <code>ardoised</code> file service running in Silex on an 8 MiB in-memory volume (nothing survives shutdown; seen on real hardware with the 0.22.0 stick), atomic replacement <code>Client::replace</code> (keeps the old content if writing fails), <code>ardoise-disk</code> crate on the host (not yet wired to a disk driver) and read-only ext4 reader (<code>ardoise-ext4</code>, <code>ardoise-gpt</code> and <code>ext4d</code> under QEMU on a bundled test disk, not included in Silex). Format v2, milestones A.1 and A.2 closed; per-user encryption is planned, not written.</p>
-        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.11.1, “La marge de Miri, tenue”</dd></dl><p class="liens"><a href="https://github.com/silex-forge/ardoise">Repository</a><a href="https://github.com/silex-forge/ardoise/releases/tag/v0.11.1">Release v0.11.1</a></p></div>
+        <p class="etat">In 0.17.0 (QEMU only except the in-memory volume): <code>ardoised</code> persists on the NVMe test partition via Quartz's write relay (8 MiB in-memory fallback, atomic <code>Client::replace</code>), derives folder-scoped handles without a relay, and gives each service its own private folder isolated by verified <code>init</code> handle tags (unencrypted at rest until encryption is written); <code>ext4d</code> reads an ext4 partition on an NVMe disk via Quartz's read-only relay. No real disk has been read or written yet.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.17.0, “À chacun son dossier” (each to its own folder)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/ardoise">Repository</a><a href="https://github.com/silex-forge/ardoise/releases/tag/v0.17.0">Release v0.17.0</a></p></div>
       </div></div></li>
 
       <li id="obsidienne" class="fiche t-obsidienne strate"><div class="contour taille"><div class="dedans taille">
@@ -282,7 +282,7 @@
         </div>
         <p>A single cryptography layer for the whole system: authenticated encryption, key derivation, password hashing, SHA-256 and Ed25519 signatures, behind a safe interface. A nonce is used only once, domain separation is mandatory, keys erase themselves. Rust only, no C code.</p>
         <p class="nom">Onyx is the stone seals were carved in: Onyx seals, derives and verifies for the whole system.</p>
-        <p class="etat">Extracted with its history from the Obsidienne repository, its first client. Two independent reviews found flaws, all fixed (0.4.0 to 0.7.1, then 0.8.0 to 0.13.0); some fixes <strong>change derived or signed bytes</strong>. <strong>No published audit</strong>: neither of Onyx nor of the crates it wraps, at the versions used. An audit is required before any 1.0 version; this is not a production-ready library.</p>
+        <p class="etat">Extracted with its history from the Obsidienne repository, its first client, and now also used by Pyrite's <code>sbuild</code> for hashing. Two independent reviews found flaws, all fixed through 0.13.0; some fixes <strong>change derived or signed bytes</strong>. <strong>No published audit</strong>: neither of Onyx nor of the crates it wraps, at the versions used. An audit is required before any 1.0 version; this is not a production-ready library.</p>
         <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.13.0, “La porte à l'épreuve” (the gate put to the test)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/onyx">Repository</a><a href="https://github.com/silex-forge/onyx/releases/tag/v0.13.0">Release v0.13.0</a></p></div>
       </div></div></li>
 
@@ -302,7 +302,7 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="voir-titre">What already runs</h2>
-      <p class="intro">Real output and real images, produced by the code in the repositories. Nothing is retouched. Jaspe's renders already follow the stones' palette; Galet 0.8's dressed menu follows it too, in teal.</p>
+      <p class="intro">Real output and real images, produced by the code in the repositories. Nothing is retouched. Jaspe's renders already follow the stones' palette; Galet 0.8.1's dressed menu follows it too, in teal.</p>
     </div>
     <figure class="vitrine-jaspe">
         <div class="strate"><div class="planche taille">
@@ -317,11 +317,11 @@
     <figure class="vitrine-jaspe">
         <div class="strate"><div class="planche taille">
           <div class="paire">
-            <img src="/img/galet-menu-2560.webp" width="760" height="530" alt="Virtual-machine screenshot (QEMU + OVMF) of Galet 0.8's menu at 2560×1600: “Silex — démarrage” panel listing Silex 0.10.1 (selected, outlined in teal), Silex test OS and Silex — diagnostic, with “Écran : 2560 × 1600 — plus grand mode offert par le micrologiciel” and the key help at the bottom." loading="lazy">
-            <img src="/img/galet-menu-mode-refuse.webp" width="760" height="530" alt="Virtual-machine screenshot (QEMU + OVMF) of Galet 0.8's menu after a SetMode refusal: same panel at 1280×800 with “Écran : 1280 × 800 — mode du micrologiciel : il a refusé le mode demandé” and the key help at the bottom." loading="lazy">
+            <img src="/img/galet-menu-2560.webp" width="760" height="530" alt="Virtual-machine screenshot (QEMU + OVMF) of Galet 0.8.1's menu at 2560×1600: “Silex — démarrage” panel listing Silex 0.10.1 (selected, outlined in teal), Silex test OS and Silex — diagnostic, with “Écran : 2560 × 1600 — plus grand mode offert par le micrologiciel” and the key help at the bottom." loading="lazy">
+            <img src="/img/galet-menu-mode-refuse.webp" width="760" height="530" alt="Virtual-machine screenshot (QEMU + OVMF) of Galet 0.8.1's menu after a SetMode refusal: same panel at 1280×800 with “Écran : 1280 × 800 — mode du micrologiciel : il a refusé le mode demandé” and the key help at the bottom." loading="lazy">
           </div>
         </div></div>
-        <figcaption><strong>Galet 0.8 menu (virtual-machine screenshots).</strong> Cropped captures under QEMU + OVMF (<code>screendump</code>, not photographs): left at 2,560×1,600 (scale 2, downscaled to 1× for readability) showing the chosen mode and its reason; right when the firmware refuses the requested mode and Galet keeps the firmware's own. The full screen also shows “Galet · Amorceur” and its version at the top.</figcaption>
+        <figcaption><strong>Galet 0.8.1 menu (virtual-machine screenshots).</strong> Cropped captures under QEMU + OVMF (<code>screendump</code>, not photographs): left at 2,560×1,600 (scale 2, downscaled to 1× for readability) showing the chosen mode and its reason; right when the firmware refuses the requested mode and Galet keeps the firmware's own. The full screen also shows “Galet · Amorceur” and its version at the top.</figcaption>
       </figure>
 
     <div class="vitrine-grille">
@@ -438,7 +438,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
           </tr>
           <tr>
             <th scope="row">Size</th>
-            <td>One file (<code>BOOTX64.EFI</code>), 294,400 bytes measured on 0.8.0 (320 KiB ceiling enforced by the bench).</td>
+            <td>One file (<code>BOOTX64.EFI</code>), 294,400 bytes (320 KiB ceiling enforced by the bench).</td>
             <td>Image built by <code>grub-mkimage</code> plus modules; size depends on bundled modules (not measured: to be verified).</td>
           </tr>
           <tr>
@@ -510,7 +510,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <div class="schema-defile" tabindex="0" role="group" aria-label="Silex architecture, from boot to desktop">
 <svg class="schema" viewBox="0 0 440 774" role="img" aria-labelledby="schema-en-t schema-en-d" xmlns="http://www.w3.org/2000/svg">
 <title id="schema-en-t">Silex architecture, from boot to desktop</title>
-<desc id="schema-en-d">The UEFI firmware starts Galet, which loads Basalte, the kernel. Basalte starts init and hands it capabilities. In user space every element is an isolated process: drivers (Quartz, with PS/2, USB xHCI and the device manager running), then files (Ardoise, in-memory service) and the terminal, then the desktop (drawn with Jaspe, holding the screen directly) and applications (installed by Géode), then networking, with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and the compiler.</desc>
+<desc id="schema-en-d">The UEFI firmware starts Galet, which loads Basalte, the kernel. Basalte starts init and hands it capabilities. In user space every element is an isolated process: drivers (Quartz, with PS/2, USB xHCI, NVMe and virtio-net under QEMU), then files (Ardoise, test partition or memory) and the terminal, then the desktop (drawn with Jaspe, holding the screen directly) and applications (installed by Géode), then networking (first network under QEMU), with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and the compiler (under QEMU).</desc>
 <polygon class="zone-fond" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <polygon class="zone" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <text class="zone-titre" x="16" y="189">Kernel space</text>
@@ -561,7 +561,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,322 408,322 412,326 412,372 408,376 32,376 28,372 28,326"/>
 <rect class="t-fill" x="28" y="326" width="5" height="46"/>
 <text class="titre" x="44" y="345">Quartz</text>
-<text class="petit" x="44" y="364">Drivers: PS/2, USB xHCI, device manager</text>
+<text class="petit" x="44" y="364">Drivers: PS/2, USB xHCI, NVMe, virtio-net</text>
 <g class="signe-moitie"><polygon class="m" points="395,332 395,346 388,339"/><polygon points="395,332 402,339 395,346 388,339"/></g>
 </g>
 <g class="t-ardoise">
@@ -569,7 +569,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,396 212,396 216,400 216,446 212,450 32,450 28,446 28,400"/>
 <rect class="t-fill" x="28" y="400" width="5" height="46"/>
 <text class="titre" x="44" y="419">Ardoise</text>
-<text class="petit" x="44" y="438">Files: in-memory service</text>
+<text class="petit" x="44" y="438">Files: test partition, RAM</text>
 <g class="signe-moitie"><polygon class="m" points="199,406 199,420 192,413"/><polygon points="199,406 206,413 199,420 192,413"/></g>
 </g>
 <g class="t-rustty">
@@ -601,8 +601,8 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,544 408,544 412,548 412,594 408,598 32,598 28,594 28,548"/>
 <rect class="t-fill" x="28" y="548" width="5" height="46"/>
 <text class="titre" x="44" y="567">Networking</text>
-<text class="petit" x="44" y="586">stage 7: per-app firewall, DNS, SSH</text>
-<polygon class="signe-vide" points="395,554 402,561 395,568 388,561"/>
+<text class="petit" x="44" y="586">DHCP, DNS, TCP (QEMU); firewall and SSH to build</text>
+<g class="signe-moitie"><polygon class="m" points="395,554 395,568 388,561"/><polygon points="395,554 402,561 395,568 388,561"/></g>
 </g>
 <g class="t-obsidienne">
 <polygon class="strate-s" points="32,621 212,621 216,625 216,671 212,675 32,675 28,671 28,625"/>
@@ -625,8 +625,8 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,692 408,692 412,696 412,742 408,746 32,746 28,742 28,696"/>
 <rect class="t-fill" x="28" y="696" width="5" height="46"/>
 <text class="titre" x="44" y="715">Pyrite</text>
-<text class="petit" x="44" y="734">Compiler and Rust standard library</text>
-<polygon class="signe-vide" points="395,702 402,709 395,716 388,709"/>
+<text class="petit" x="44" y="734">std, rustc (Cranelift), wild, sbuild (QEMU)</text>
+<g class="signe-moitie"><polygon class="m" points="395,702 395,716 388,709"/><polygon points="395,702 402,709 395,716 388,709"/></g>
 </g>
 </svg>
 </div>
@@ -648,7 +648,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
           <li><strong>Jaspe → Pyrite, Silex</strong><span class="qui">Today the first desktop uses it on Basalte (holding the screen directly); later the standard library and the protocols for isolated applications.</span></li>
           <li><strong>Géode → Silex, Basalte, Jaspe, Pyrite</strong><span class="qui">Files, permissions, launcher, compositor, networking, widgets and reproducible builds.</span></li>
           <li><strong>Obsidienne → Silex, Jaspe, Ardoise</strong><span class="qui">It expects the system to provide unforgeable application identity, Jaspe a trusted path and surfaces that cannot be captured, Ardoise an encrypted domain.</span></li>
-          <li><strong>Obsidienne, Géode, Ardoise, accounts → Onyx</strong><span class="qui">Onyx is the only cryptography layer planned for the vault, accounts, Géode, Ardoise, TLS and SSH. Today only Obsidienne uses it; Géode still verifies its signatures with <code>ed25519-dalek</code> directly.</span></li>
+          <li><strong>Obsidienne, Pyrite, Géode, Ardoise, accounts → Onyx</strong><span class="qui">Onyx is the only cryptography layer planned for the vault, accounts, Géode, Ardoise, TLS and SSH. Today Obsidienne and Pyrite (<code>sbuild</code>) use it; Géode still verifies its signatures with <code>ed25519-dalek</code> directly.</span></li>
           <li><strong>Ardoise and Silex</strong><span class="qui">Ardoise provides the mechanism (folder handles, quota domains); Silex decides who gets which folder.</span></li>
         </ul>
       </div>
@@ -666,43 +666,43 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li class="en-cours"><div>
         <h3>Kernel and boot loader</h3>
         <p class="preuve">Proof: a test <code>init</code> exercises the kernel under QEMU.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>In progress: milestones 1.1 to 1.7 (init) and 1.9 (drivers) closed, milestone 1.8 (multiple cores) started. Release kernel announcing its variant, SMBIOS tables, ACPI shutdown and service logging in Basalte 0.10.1 (Silex 0.26.0 still pins 0.7.17); native resolution up to 3,840×2,400, dressed menu, errors in French and SMBIOS in Galet 0.8.1 (not yet tried on real hardware).</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: threads on all cores (milestone 1.8), shared read-only boot image, syscall-free clock page and 256 KiB boot stack in Basalte 0.17.2 (102 QEMU scenarios; Silex 0.29.0 pins an earlier published release); native resolution up to 3,840×2,400, dressed menu, errors in French and SMBIOS in Galet 0.8.1 (not yet tried on real hardware).</span></p>
         <p class="projets">Basalte <span class="genre-court">(Kernel)</span>, Galet <span class="genre-court">(Bootloader)</span></p>
       </div></li>
       <li><div>
         <h3>Drivers</h3>
         <p class="preuve">PCI bus, PS/2, framebuffer, virtio (disk, display, keyboard, tablet), device manager. Proof: a picture on screen, keyboard and mouse/tablet read, disk read and written.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>In progress: isolated PS/2 and USB xHCI drivers, device manager and hardware inventory running on Basalte (USB mouse seen on real hardware in Silex 0.22.0). No disk driver, USB hub or touchpad support yet.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress (Quartz 0.21.0): isolated PS/2, USB xHCI (USB mouse seen on real hardware), NVMe disk with a read-only relay and a write relay confined to <code>silex-essai</code>, <code>virtio-net</code> network card (QEMU only), device manager and hardware inventory. No real network card, Wi-Fi, USB hub or touchpad support yet.</span></p>
         <p class="projets">Quartz <span class="genre-court">(Drivers)</span>, Silex <span class="genre-court">(System)</span></p>
       </div></li>
       <li><div>
         <h3>Files and terminal</h3>
         <p class="preuve">Files, console, terminal and shell, permissions and quotas in text form. Proof: a shell reads and writes files.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><code>ardoised</code> file service running on an in-memory volume (nothing survives shutdown, no disk driver yet); read-only ext4 (<code>ext4d</code>) under QEMU on a test disk, not bundled. Terminal, shell, accounts and per-user encryption remain to be built.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress (Ardoise 0.17.0, under QEMU): <code>ardoised</code> persists on the NVMe test partition (in-memory fallback), derives folder-scoped handles and isolates a private folder per service; <code>ext4d</code> reads the Linux partition read-only to the kernel log. No real disk tried yet; terminal, shell, accounts and per-user encryption remain to be built.</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Ardoise <span class="genre-court">(Files)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
         <h3>Standard library</h3>
         <p class="preuve">Proof: an ordinary Rust program runs on Silex.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Designed and planned.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress (Pyrite 0.17.1, under QEMU): <code>std</code> for <code>x86_64-unknown-silex</code> (Ardoise files, threads and futex, stack unwinding, processes, pipes and namespaces); the test suites of <code>core</code>, <code>alloc</code>, <code>std</code> and several common crates pass under QEMU. Networking is not yet supported in <code>std</code>.</span></p>
         <p class="projets">Pyrite <span class="genre-court">(Compiler)</span></p>
       </div></li>
       <li><div>
         <h3>Compiler</h3>
         <p class="preuve">Proof: Silex builds Silex.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Designed and planned.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress (Pyrite 0.17.1, under QEMU): <code>rustc</code> with Cranelift, <code>wild</code>, <code>silex-as</code>, sandboxed procedural macros and <code>sbuild</code> build and test Basalte kernel crates inside Silex (byte-identical <code>.rlib</code>s to the host). Building the whole kernel and the full system remains ahead.</span></p>
         <p class="projets">Pyrite <span class="genre-court">(Compiler)</span></p>
       </div></li>
       <li><div>
         <h3>Desktop</h3>
         <p class="preuve">Compositor, session, applications, graphical permissions. Proof: the machine boots to the desktop.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>First desktop assembled under QEMU (Silex 0.26.0: Jaspe 0.60.1 compositor, launcher, in-memory Files on Ardoise 0.11.1, Hardware, Notes saving without losing the previous text and prompting before closing, ACPI shutdown, 3,840×2,160 at scale 3) and seen on a real laptop with the 0.22.0 stick (desktop at 800×600, Files, Hardware, USB mouse, shutdown; nothing newer tried on real hardware yet). Still to build: isolated application processes, native resolution confirmed on real hardware, graphical login, permissions and app store; effects with a graphics card only.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>First desktop assembled under QEMU (Silex 0.29.0: persistent files on <code>silex-essai</code>, Files, Hardware, Notes, ACPI shutdown, 3,840×2,160 at scale 3) and seen on a real laptop with an earlier stick (800×600, in-memory files, USB mouse). Jaspe 0.65.0 adds the <code>jaspe-wire</code> protocol, 13-category Settings and <code>jaspe-reseau</code> on the host (not yet wired into Silex). Still to build: isolated application processes, native resolution confirmed on real hardware, graphical login, permissions and app store; effects with a graphics card only.</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Jaspe <span class="genre-court">(Interface)</span>, Géode <span class="genre-court">(Applications)</span>, Obsidienne <span class="genre-court">(Vault)</span></p>
       </div></li>
       <li><div>
         <h3>Networking, firewall, SSH</h3>
         <p class="preuve">Networking, per-application firewall, DNS, SSH. Proof: you log in over SSH from the host.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Architecture only; TLS (mandatory for Géode): stack still to choose.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress under QEMU (Silex 0.29.0): DHCP lease, DNS lookup and TCP echo with the host over Quartz 0.21.0's <code>virtio-net</code> driver (no application uses it yet). Still to build: real network cards and Wi-Fi, per-application firewall, TLS (mandatory for Géode) and SSH.</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Obsidienne <span class="genre-court">(Vault)</span>, Onyx <span class="genre-court">(Cryptography)</span></p>
       </div></li>
     </ol>
@@ -784,7 +784,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>This site</h2>
-      <p>Hand-written HTML and CSS, no framework, no tracker, no external resource. The logos are the stones' SVG files, served as they are. Version <span class="chiffres">1.7.0</span>.</p>
+      <p>Hand-written HTML and CSS, no framework, no tracker, no external resource. The logos are the stones' SVG files, served as they are. Version <span class="chiffres">1.8.0</span>.</p>
     </div>
   </div>
 </footer>

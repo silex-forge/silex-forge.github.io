@@ -21,11 +21,11 @@ TEXTES = {
         "titre": "Architecture de Silex, du démarrage au bureau",
         "desc": "Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. "
                 "Basalte lance init et lui confie des capacités. En espace utilisateur, "
-                "chaque élément est un processus isolé : pilotes (Quartz, dont PS/2, USB xHCI et le gestionnaire de périphériques en service), "
-                "puis fichiers (Ardoise, service en mémoire) et terminal, puis le bureau (dessiné avec Jaspe, qui tient "
-                "l'écran directement) et les applications (installées par Géode), puis réseau, avec "
+                "chaque élément est un processus isolé : pilotes (Quartz, dont PS/2, USB xHCI, NVMe et virtio-net sous QEMU), "
+                "puis fichiers (Ardoise, partition d'essai ou mémoire) et terminal, puis le bureau (dessiné avec Jaspe, qui tient "
+                "l'écran directement) et les applications (installées par Géode), puis réseau (premier réseau sous QEMU), avec "
                 "le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). "
-                "Pyrite fournit la bibliothèque standard et le compilateur.",
+                "Pyrite fournit la bibliothèque standard et le compilateur (sous QEMU).",
         "noyau": "Espace noyau",
         "user": "Espace utilisateur",
         "user2": "un processus isolé par boîte",
@@ -36,26 +36,26 @@ TEXTES = {
             "uefi": ("Micrologiciel UEFI de la machine", ""),
             "galet": ("Galet", "Amorceur : menu, chaînage, tables de pages"),
             "basalte": ("Basalte", "Kernel : mémoire, ordonnancement, messages, capacités"),
-            "pilotes": ("Quartz", "Pilotes : PS/2, USB xHCI, gestionnaire"),
-            "ardoise": ("Ardoise", "Fichiers : service en mémoire"),
+            "pilotes": ("Quartz", "Pilotes : PS/2, USB xHCI, NVMe, virtio-net"),
+            "ardoise": ("Ardoise", "Fichiers : partition, mémoire"),
             "terminal": ("Terminal", "étape 3 : shell ; rustty"),
             "bureau": ("Bureau", "Jaspe, tient l'écran"),
             "apps": ("Applications", "installées par Géode"),
-            "reseau": ("Réseau", "étape 7 : pare-feu par application, DNS, SSH"),
+            "reseau": ("Réseau", "DHCP, DNS, TCP (QEMU) ; pare-feu et SSH à faire"),
             "coffre": ("Obsidienne", "Coffre de mots de passe"),
             "onyx": ("Onyx", "Cryptographie, sans C"),
-            "pyrite": ("Pyrite", "Compilateur et bibliothèque standard Rust"),
+            "pyrite": ("Pyrite", "std, rustc (Cranelift), wild, sbuild (QEMU)"),
         },
     },
     "en": {
         "titre": "Silex architecture, from boot to desktop",
         "desc": "The UEFI firmware starts Galet, which loads Basalte, the kernel. "
                 "Basalte starts init and hands it capabilities. In user space every "
-                "element is an isolated process: drivers (Quartz, with PS/2, USB xHCI and the device manager running), "
-                "then files (Ardoise, in-memory service) and the terminal, then the desktop (drawn with Jaspe, "
+                "element is an isolated process: drivers (Quartz, with PS/2, USB xHCI, NVMe and virtio-net under QEMU), "
+                "then files (Ardoise, test partition or memory) and the terminal, then the desktop (drawn with Jaspe, "
                 "holding the screen directly) and applications (installed by Géode), then "
-                "networking, with the password vault (Obsidienne) and the shared cryptography "
-                "layer (Onyx). Pyrite provides the standard library and the compiler.",
+                "networking (first network under QEMU), with the password vault (Obsidienne) and the shared cryptography "
+                "layer (Onyx). Pyrite provides the standard library and the compiler (under QEMU).",
         "noyau": "Kernel space",
         "user": "User space",
         "user2": "one isolated process per box",
@@ -66,15 +66,15 @@ TEXTES = {
             "uefi": ("The machine's UEFI firmware", ""),
             "galet": ("Galet", "Bootloader: menu, chainloading, page tables"),
             "basalte": ("Basalte", "Kernel: memory, scheduling, messages, capabilities"),
-            "pilotes": ("Quartz", "Drivers: PS/2, USB xHCI, device manager"),
-            "ardoise": ("Ardoise", "Files: in-memory service"),
+            "pilotes": ("Quartz", "Drivers: PS/2, USB xHCI, NVMe, virtio-net"),
+            "ardoise": ("Ardoise", "Files: test partition, RAM"),
             "terminal": ("Terminal", "stage 3: shell; rustty"),
             "bureau": ("Desktop", "Jaspe, holds the screen"),
             "apps": ("Applications", "installed by Géode"),
-            "reseau": ("Networking", "stage 7: per-app firewall, DNS, SSH"),
+            "reseau": ("Networking", "DHCP, DNS, TCP (QEMU); firewall and SSH to build"),
             "coffre": ("Obsidienne", "Vault for passwords"),
             "onyx": ("Onyx", "Cryptography, no C"),
-            "pyrite": ("Pyrite", "Compiler and Rust standard library"),
+            "pyrite": ("Pyrite", "std, rustc (Cranelift), wild, sbuild (QEMU)"),
         },
     },
 }
@@ -89,10 +89,10 @@ BOITES = [
     ("terminal", 224, 396, 188, 54, "rustty", "vide"),
     ("bureau", 28, 470, 188, 54, "jaspe", "moitie"),
     ("apps", 224, 470, 188, 54, "geode", "moitie"),
-    ("reseau", 28, 544, 384, 54, "silex", "vide"),
+    ("reseau", 28, 544, 384, 54, "silex", "moitie"),
     ("coffre", 28, 618, 188, 54, "obsidienne", "moitie"),
     ("onyx", 224, 618, 188, 54, "onyx", "moitie"),
-    ("pyrite", 28, 692, 384, 54, "pyrite", "vide"),
+    ("pyrite", 28, 692, 384, 54, "pyrite", "moitie"),
 ]
 HAUTEUR = 774
 
