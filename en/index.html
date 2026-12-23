@@ -95,7 +95,7 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="etat-titre">Where Silex stands</h2>
-      <p class="intro">On 23 December 2026. Published versions: Silex 0.42.0, Galet 0.8.1, Basalte 0.33.0, Quartz 0.34.0, Jaspe 0.69.0, Ardoise 0.21.0, Pyrite 0.19.1, Géode 0.5.1, Obsidienne 0.2.12 and Onyx 0.17.0 (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">“État de la version” page</a>, in French). A first desktop ran on an off-the-shelf laptop with an earlier USB stick; nothing newer (NVMe disk, persistent files and settings, encryption at rest, networking, Wi-Fi directly on real hardware, <code>virtio-gpu</code>, Terminal, Pyrite, Galet 0.8.1) has been tried on real hardware yet.</p>
+      <p class="intro">On 23 December 2026. Published versions: Silex 0.42.0, Galet 0.8.1, Basalte 0.33.0, Quartz 0.34.0, Jaspe 0.69.0, Ardoise 0.21.0, Pyrite 0.19.1, Géode 0.5.1, Obsidienne 0.2.12, Onyx 0.17.0, Tourmaline 0.8.0 and Grès 0.4.1 (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">“État de la version” page</a>, in French). A first desktop ran on an off-the-shelf laptop with an earlier USB stick; nothing newer (NVMe disk, persistent files and settings, encryption at rest, networking, Wi-Fi directly on real hardware, <code>virtio-gpu</code>, Terminal, Pyrite, Galet 0.8.1) has been tried on real hardware yet.</p>
     </div>
     <div class="deux-colonnes">
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
@@ -105,7 +105,7 @@
           <li><strong>On real hardware (one machine, earlier USB stick)</strong>: nothing new since that test. On an off-the-shelf laptop, the desktop displayed at 800×600 (cause not established), Hardware opened and scrolled, Files created a folder and a file in memory, a USB mouse drove the pointer and the power button shut the machine down. Galet 0.8.1, Basalte 0.29.0 to 0.33.0, NVMe disk access, persistent files and settings, encryption at rest, networking and Wi-Fi on real hardware have not yet been tried there.</li>
           <li><strong>Kernel and boot loader</strong>: Basalte 0.33.0 (“Comptes rendus”, 121 QEMU scenarios; Silex 0.42.0 still pins 0.29.0) adds to multi-core scheduling, Intel VT-d IOMMU, guarded 256 KiB stacks per core and the ABI security audit: deadline <code>call</code>s, non-blocking kernel log reading (<code>log_read</code>), read-only CPU, memory and process statistics (<code>stats_read</code>, <code>process_name</code>), plus IOMMU page tables charged to and returned to the paying account and generation numbers on interrupt gates. Galet 0.8.1 picks native resolution up to 3,840×2,400 without ever reducing the firmware's mode, retries on refusal, shows the dressed “Galet · Amorceur” menu, explains loading errors in French and hands SMBIOS to the kernel (54 QEMU scenarios).</li>
           <li><strong>Rust toolchain and standard library</strong> (Pyrite 0.19.1, “Le noyau de Cranelift sur quatre cœurs”, under QEMU only): <code>std</code> for <code>x86_64-unknown-silex</code>, <code>rustc</code> with Cranelift, <code>wild</code>, <code>silex-as</code> and <code>sbuild</code> build a Basalte kernel inside Silex that is <strong>byte-for-byte reproducible</strong> with the host build from the same toolchain, verified by <code>check-codegen</code> (no floating-point or vector register writes and no red-zone access below <code>rsp</code>) and now <strong>booted on four cores</strong> under QEMU with KVM (and on one core without KVM); release builds stay on LLVM.</li>
-          <li><strong>The other stones</strong>: Ardoise 0.21.0 (“Les noms sous clé”: per-domain XChaCha20-Poly1305 encryption at rest including <code>home</code> and sealed names, staged block writes with atomic install, server-side copy, UTC timestamps, tree deletion and folder version counters, under QEMU and on the host; Silex 0.42.0 still pins 0.18.0), Jaspe 0.69.0 (“Le moniteur”: <code>jaspe-charts</code> graphing crate and Monitor app on the host; Silex 0.42.0 still pins 0.68.0), Quartz 0.34.0 (adopted in Silex 0.42.0), Onyx 0.17.0 (WPA2 and TLS 1.3 primitives, the C-free <code>onyx-rustls</code> provider and allocation-free in-place AEAD sealing; no published audit), Géode 0.5.1 and Obsidienne 0.2.12.</li>
+          <li><strong>The other stones</strong>: Ardoise 0.21.0 (“Les noms sous clé”: per-domain XChaCha20-Poly1305 encryption at rest including <code>home</code> and sealed names, staged block writes with atomic install, server-side copy, UTC timestamps, tree deletion and folder version counters, under QEMU and on the host; Silex 0.42.0 still pins 0.18.0), Jaspe 0.69.0 (“Le moniteur”: <code>jaspe-charts</code> graphing crate and Monitor app on the host; Silex 0.42.0 still pins 0.68.0), Quartz 0.34.0 (adopted in Silex 0.42.0), Tourmaline 0.8.0 (“Révoqué, donc refusé”: networking stack, WPA2-Personal, TLS 1.3 client on <code>onyx-rustls</code> with caller-supplied CRL revocation; TLS not yet wired into the release Silex 0.42.0 image), Grès 0.4.1 (“Une intégration continue qui se lit”: shared <code>no_std</code> unsafe-free bricks for GPT, CRC-32 and hostile-input reading, shared QEMU bench and quality gate), Onyx 0.17.0 (WPA2 and TLS 1.3 primitives, the C-free <code>onyx-rustls</code> provider and allocation-free in-place AEAD sealing; no published audit), Géode 0.5.1 and Obsidienne 0.2.12.</li>
         </ul>
       </div></div></div>
       <div class="bilan bilan-non"><div class="contour taille"><div class="dedans taille">
@@ -284,6 +284,28 @@
         <p class="nom">Onyx is the stone seals were carved in: Onyx seals, derives and verifies for the whole system.</p>
         <p class="etat">In 0.17.0: adds legacy primitives named by protocol (WPA2), <strong>TLS 1.3</strong> primitives (X25519, counter-nonce AES-GCM and ChaCha20-Poly1305, HKDF, ECDSA/Ed25519/RSA verification), the C-free <code>onyx-rustls</code> provider for <code>rustls</code> (used in Silex for the QEMU HTTPS probe), plus allocation-free in-place AEAD sealing (<code>seal_detached</code> / <code>open_detached</code> zeroing the buffer on failure) and twice-as-fast stack scrubbing. <strong>No published audit</strong>: neither of Onyx nor of the crates it wraps, at the versions used. An audit is required before any 1.0 version; this is not a production-ready library.</p>
         <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.17.0, “Sceller sur place” (seal in place)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/onyx">Repository</a><a href="https://github.com/silex-forge/onyx/releases/tag/v0.17.0">Release v0.17.0</a></p></div>
+      </div></div></li>
+
+      <li id="tourmaline" class="fiche t-tourmaline strate"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete">
+          <span class="pierre-tuile"><svg class="pierre-dessin" viewBox="0 0 48 48" aria-hidden="true"><polygon class="b" points="24,5 39,14 39,34 24,43 9,34 9,14"/><polygon class="c" points="24,13 32,18 32,30 24,35 16,30 16,18"/></svg></span>
+          <div><h3>Tourmaline <span class="genre">Networking</span></h3><p class="role">The networking stack</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Under QEMU and on the host, version 0.8.0</span></p></div>
+        </div>
+        <p>The network manager (Ethernet and Wi-Fi interfaces, profiles, connection state machine), WPA2-Personal authentication, the IP layer (<code>smoltcp</code>: DHCPv4, DNS, TCP client) and the TLS 1.3 client (<code>tourmaline-tls</code>, <code>rustls</code> on <code>onyx-rustls</code>). Every crate is <code>no_std</code> + <code>alloc</code> and without <code>unsafe</code>; the <code>reseau</code> service lives in Silex, card drivers in Quartz.</p>
+        <p class="nom">Tourmaline is Silex's networking stone (official logo not yet drawn in the Jaspe guidelines).</p>
+        <p class="etat">In 0.8.0 (on the host, and under QEMU via <code>reseau</code> over <code>virtio-net</code> for DHCP, DNS and TCP; TLS not yet wired into the release Silex 0.42.0 image): adds <strong>certificate revocation via caller-supplied CRLs</strong> (<code>RevocationLists</code>, <code>client_config_with_revocation</code>), with an explicit policy (<code>Accept</code> or <code>Refuse</code>) when no list covers a certificate, bounded inputs and fatal TLS alerts on rejection. WPA2-Personal verifies the MIC over received bytes and updates the replay counter only after a valid MIC. Never tried on real hardware booted directly into Silex.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.8.0, “Révoqué, donc refusé” (revoked, therefore refused)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/tourmaline">Repository</a><a href="https://github.com/silex-forge/tourmaline/releases/tag/v0.8.0">Release v0.8.0</a></p></div>
+      </div></div></li>
+
+      <li id="gres" class="fiche t-gres strate"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete">
+          <span class="pierre-tuile"><svg class="pierre-dessin" viewBox="0 0 48 48" aria-hidden="true"><polygon class="b" points="6,12 22,12 24,14 24,22 22,24 6,24 4,22 4,14"/><polygon class="c" points="28,12 42,12 44,14 44,22 42,24 28,24 26,22 26,14"/><polygon class="c" points="6,27 18,27 20,29 20,37 18,39 6,39 4,37 4,29"/><polygon class="b" points="24,27 42,27 44,29 44,37 42,39 24,39 22,37 22,29"/></svg></span>
+          <div><h3>Grès <span class="genre">Bricks</span></h3><p class="role">Shared building blocks</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Host and bare target, version 0.4.1</span></p></div>
+        </div>
+        <p>One crate per topic, at the very bottom of the stack: no third-party dependencies, no dependencies on other Silex projects, no C code, <code>no_std</code>, allocation-free by default and without <code>unsafe</code>. Every byte read (disk, wire, firmware) is treated as hostile.</p>
+        <p class="nom">Grès is sandstone, made of cemented grains: small, simple pieces that hold together (official logo not yet drawn in the Jaspe guidelines).</p>
+        <p class="etat">In 0.4.1: provides <code>gres-crc32</code> (IEEE 802.3 CRC-32), <code>gres-gpt</code> (allocation-free GPT partition-table reader) and <code>gres-secu</code> (safe hostile-input reading), plus host-only — never shipped — <code>gres-essai</code>, the shared QEMU bench <code>gres-banc</code>, and the shared quality gate and mutation runner (<code>outils/porte.py</code>, <code>outils/mutants.py</code>). Version 0.4.1 fixes a YAML quoting bug in CI so the mutation job runs.</p>
+        <div class="fiche-pied"><dl><dt>Latest release</dt><dd>v0.4.1, “Une intégration continue qui se lit” (a CI that parses)</dd></dl><p class="liens"><a href="https://github.com/silex-forge/gres">Repository</a><a href="https://github.com/silex-forge/gres/releases/tag/v0.4.1">Release v0.4.1</a></p></div>
       </div></div></li>
 
       <li id="rustty" class="fiche fiche-annexe t-rustty"><div class="contour taille"><div class="dedans taille">
@@ -510,7 +532,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <div class="schema-defile" tabindex="0" role="group" aria-label="Silex architecture, from boot to desktop">
 <svg class="schema" viewBox="0 0 440 774" role="img" aria-labelledby="schema-en-t schema-en-d" xmlns="http://www.w3.org/2000/svg">
 <title id="schema-en-t">Silex architecture, from boot to desktop</title>
-<desc id="schema-en-d">The UEFI firmware starts Galet, which loads Basalte, the kernel. Basalte starts init and hands it capabilities. In user space every element is an isolated process: drivers (Quartz, with PS/2, USB xHCI, NVMe, network and virtio-gpu under QEMU), then files (Ardoise, test partition, private folders, quotas and encryption at rest under QEMU) and the terminal (echo window, no shell yet), then the desktop (drawn with Jaspe, on the firmware screen or virtio-gpu under QEMU) and applications (installed by Géode), then networking (virtio-net, test TLS 1.3 and Wi-Fi under QEMU), with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and the compiler, which builds a reproducible kernel booted on 4 cores under QEMU.</desc>
+<desc id="schema-en-d">The UEFI firmware starts Galet, which loads Basalte, the kernel. Basalte starts init and hands it capabilities. In user space every element is an isolated process: drivers (Quartz, with PS/2, USB xHCI, NVMe, network and virtio-gpu under QEMU), then files (Ardoise, test partition, private folders, quotas and encryption at rest under QEMU) and the terminal (echo window, no shell yet), then the desktop (drawn with Jaspe, on the firmware screen or virtio-gpu under QEMU) and applications (installed by Géode), then networking (Tourmaline: virtio-net, test TLS 1.3 and Wi-Fi under QEMU), with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and the compiler, which builds a reproducible kernel booted on 4 cores under QEMU.</desc>
 <polygon class="zone-fond" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <polygon class="zone" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <text class="zone-titre" x="16" y="189">Kernel space</text>
@@ -596,12 +618,12 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <text class="petit" x="240" y="512">installed by Géode</text>
 <g class="signe-moitie"><polygon class="m" points="395,480 395,494 388,487"/><polygon points="395,480 402,487 395,494 388,487"/></g>
 </g>
-<g class="t-silex">
+<g class="t-tourmaline">
 <polygon class="strate-s" points="32,547 408,547 412,551 412,597 408,601 32,601 28,597 28,551"/>
 <polygon class="boite" points="32,544 408,544 412,548 412,594 408,598 32,598 28,594 28,548"/>
 <rect class="t-fill" x="28" y="548" width="5" height="46"/>
-<text class="titre" x="44" y="567">Networking</text>
-<text class="petit" x="44" y="586">DHCP, DNS, TCP, TLS, Wi-Fi (QEMU); SSH to build</text>
+<text class="titre" x="44" y="567">Tourmaline</text>
+<text class="petit" x="44" y="586">Networking: DHCP, DNS, TCP, TLS, Wi-Fi (QEMU); SSH to build</text>
 <g class="signe-moitie"><polygon class="m" points="395,554 395,568 388,561"/><polygon points="395,554 402,561 395,568 388,561"/></g>
 </g>
 <g class="t-obsidienne">
@@ -648,8 +670,9 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
           <li><strong>Jaspe → Pyrite, Silex</strong><span class="qui">Today the first desktop uses it on Basalte (holding the screen directly); later the standard library and the protocols for isolated applications.</span></li>
           <li><strong>Géode → Silex, Basalte, Jaspe, Pyrite</strong><span class="qui">Files, permissions, launcher, compositor, networking, widgets and reproducible builds.</span></li>
           <li><strong>Obsidienne → Silex, Jaspe, Ardoise</strong><span class="qui">It expects the system to provide unforgeable application identity, Jaspe a trusted path and surfaces that cannot be captured, Ardoise an encrypted domain.</span></li>
-          <li><strong>Obsidienne, Pyrite, Géode, Ardoise, networking, accounts → Onyx</strong><span class="qui">Onyx is the only cryptography layer planned for the vault, accounts, Géode, Ardoise, TLS and SSH. Today Obsidienne, Pyrite (<code>sbuild</code>), Ardoise (encryption at rest) and the networking/TLS layer use it; Géode still verifies its signatures with <code>ed25519-dalek</code> directly.</span></li>
+          <li><strong>Obsidienne, Pyrite, Géode, Ardoise, Tourmaline, accounts → Onyx</strong><span class="qui">Onyx is the only cryptography layer planned for the vault, accounts, Géode, Ardoise, Tourmaline (WPA2, TLS 1.3) and SSH. Today Obsidienne, Pyrite (<code>sbuild</code>), Ardoise (encryption at rest) and Tourmaline use it; Géode still verifies its signatures with <code>ed25519-dalek</code> directly.</span></li>
           <li><strong>Ardoise and Silex</strong><span class="qui">Ardoise provides the mechanism (folder handles, quota domains); Silex decides who gets which folder.</span></li>
+          <li><strong>Grès</strong><span class="qui">At the very bottom, with no dependency on any other Silex project: <code>no_std</code> bricks (GPT, CRC-32, hostile-input reading), shared QEMU bench and quality gate for repositories that adopt them.</span></li>
         </ul>
       </div>
     </div>
@@ -702,8 +725,8 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Networking, firewall, SSH</h3>
         <p class="preuve">Networking, per-application firewall, DNS, SSH. Proof: you log in over SSH from the host.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress under QEMU (Silex 0.42.0 and Onyx 0.17.0): DHCP lease, DNS lookup, TCP, test HTTPS/TLS 1.3 probe (on the test image via <code>onyx-rustls</code>) and Network panel over <code>virtio-net</code>, plus WPA2-Personal Wi-Fi tested in an earlier release with a real card passed through to QEMU via VFIO (no card tested on 0.42.0; no application beyond Settings uses it yet). Still to build: real Ethernet cards, Wi-Fi directly on real hardware, per-application firewall, HTTPS in the release image and SSH.</span></p>
-        <p class="projets">Silex <span class="genre-court">(System)</span>, Obsidienne <span class="genre-court">(Vault)</span>, Onyx <span class="genre-court">(Cryptography)</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress under QEMU (Silex 0.42.0, Tourmaline 0.8.0 and Onyx 0.17.0): DHCP lease, DNS lookup, TCP, test HTTPS/TLS 1.3 probe (on the test image via <code>onyx-rustls</code>) and Network panel over <code>virtio-net</code>, plus WPA2-Personal Wi-Fi tested in an earlier release with a real card passed through to QEMU via VFIO (no card tested on 0.42.0; no application beyond Settings uses it yet). Tourmaline 0.8.0 adds caller-supplied CRL certificate revocation on the host (TLS not yet wired into the release Silex 0.42.0 image). Still to build: real Ethernet cards, Wi-Fi directly on real hardware, per-application firewall, HTTPS in the release image and SSH.</span></p>
+        <p class="projets">Silex <span class="genre-court">(System)</span>, Tourmaline <span class="genre-court">(Networking)</span>, Obsidienne <span class="genre-court">(Vault)</span>, Onyx <span class="genre-court">(Cryptography)</span></p>
       </div></li>
     </ol>
   </div>
@@ -784,7 +807,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>This site</h2>
-      <p>Hand-written HTML and CSS, no framework, no tracker, no external resource. The logos are the stones' SVG files, served as they are. Version <span class="chiffres">1.11.0</span>.</p>
+      <p>Hand-written HTML and CSS, no framework, no tracker, no external resource. The logos are the stones' SVG files, served as they are. Version <span class="chiffres">1.12.0</span>.</p>
     </div>
   </div>
 </footer>

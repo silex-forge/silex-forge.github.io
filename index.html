@@ -95,7 +95,7 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="etat-titre">Où en est Silex</h2>
-      <p class="intro">Le 23 décembre 2026. Versions publiées : Silex 0.42.0, Galet 0.8.1, Basalte 0.33.0, Quartz 0.34.0, Jaspe 0.69.0, Ardoise 0.21.0, Pyrite 0.19.1, Géode 0.5.1, Obsidienne 0.2.12 et Onyx 0.17.0 (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">page « État de la version »</a>). Un premier bureau a tourné sur un portable du commerce avec une clé USB antérieure ; rien de plus récent (disque NVMe, fichiers et réglages persistants, chiffrement au repos, réseau, Wi-Fi direct sur machine réelle, <code>virtio-gpu</code>, Terminal, Pyrite, Galet 0.8.1) n'a encore été essayé sur matériel réel.</p>
+      <p class="intro">Le 23 décembre 2026. Versions publiées : Silex 0.42.0, Galet 0.8.1, Basalte 0.33.0, Quartz 0.34.0, Jaspe 0.69.0, Ardoise 0.21.0, Pyrite 0.19.1, Géode 0.5.1, Obsidienne 0.2.12, Onyx 0.17.0, Tourmaline 0.8.0 et Grès 0.4.1 (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">page « État de la version »</a>). Un premier bureau a tourné sur un portable du commerce avec une clé USB antérieure ; rien de plus récent (disque NVMe, fichiers et réglages persistants, chiffrement au repos, réseau, Wi-Fi direct sur machine réelle, <code>virtio-gpu</code>, Terminal, Pyrite, Galet 0.8.1) n'a encore été essayé sur matériel réel.</p>
     </div>
     <div class="deux-colonnes">
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
@@ -105,7 +105,7 @@
           <li><strong>Sur matériel réel (une seule machine, clé USB antérieure)</strong> : rien de nouveau depuis cet essai. Sur un portable du commerce, le bureau s'affichait en 800×600 (cause non établie), Matériel s'ouvrait et défilait, Fichiers créait un dossier et un fichier en mémoire, une souris USB servait de pointeur et le bouton d'arrêt éteignait la machine. Galet 0.8.1, Basalte 0.29.0 à 0.33.0, le disque NVMe, les fichiers et réglages persistants, le chiffrement au repos, le réseau et le Wi-Fi sur machine réelle n'y ont pas encore été essayés.</li>
           <li><strong>Noyau et chargeur</strong> : Basalte 0.33.0 (« Comptes rendus », 121 scénarios QEMU ; Silex 0.42.0 épingle encore 0.29.0) ajoute aux cœurs multiples, à l'IOMMU Intel VT-d, aux piles de 256 Kio avec page de garde et à l'audit ABI les appels <code>call</code> à échéance, la lecture non bloquante du journal (<code>log_read</code>), les statistiques processeur, mémoire et processus en lecture seule (<code>stats_read</code>, <code>process_name</code>), ainsi que les tables IOMMU débitées et rendues au compte payeur et une génération sur les portes d'interruption. Galet 0.8.1 choisit la résolution native jusqu'à 3 840×2 400 sans jamais réduire le mode du micrologiciel, essaie un autre mode sur refus, affiche le menu habillé « Galet · Amorceur », explique les erreurs en français et transmet SMBIOS (54 scénarios QEMU).</li>
           <li><strong>Chaîne Rust et bibliothèque standard</strong> (Pyrite 0.19.1, « Le noyau de Cranelift sur quatre cœurs », sous QEMU uniquement) : <code>std</code> pour <code>x86_64-unknown-silex</code>, <code>rustc</code> avec Cranelift, <code>wild</code>, <code>silex-as</code> et <code>sbuild</code> construisent sous Silex un noyau Basalte <strong>reproductible octet pour octet</strong> avec celui construit sur l'hôte par la même chaîne, vérifié par <code>check-codegen</code> (aucune écriture de registre flottant ou vectoriel ni accès sous <code>rsp</code>) et désormais <strong>démarré sur quatre cœurs</strong> sous QEMU avec KVM (et sur un cœur sans KVM) ; les versions livrées restent construites par LLVM.</li>
-          <li><strong>Les autres pierres</strong> : Ardoise 0.21.0 (« Les noms sous clé » : chiffrement au repos XChaCha20-Poly1305 par domaine dont <code>home</code> et noms scellés, gros fichiers par blocs avec installation atomique, copie côté service, dates UTC, suppression d'arbre et version de dossier, sous QEMU et sur l'hôte ; Silex 0.42.0 épingle encore 0.18.0), Jaspe 0.69.0 (« Le moniteur » : crate de graphes <code>jaspe-charts</code> et application Moniteur sur l'hôte ; Silex 0.42.0 épingle encore 0.68.0), Quartz 0.34.0 (adopté dans Silex 0.42.0), Onyx 0.17.0 (primitives WPA2 et TLS 1.3, fournisseur <code>onyx-rustls</code> sans code C et scellement AEAD sur place sans allocation ; aucun audit publié), Géode 0.5.1 et Obsidienne 0.2.12.</li>
+          <li><strong>Les autres pierres</strong> : Ardoise 0.21.0 (« Les noms sous clé » : chiffrement au repos XChaCha20-Poly1305 par domaine dont <code>home</code> et noms scellés, gros fichiers par blocs avec installation atomique, copie côté service, dates UTC, suppression d'arbre et version de dossier, sous QEMU et sur l'hôte ; Silex 0.42.0 épingle encore 0.18.0), Jaspe 0.69.0 (« Le moniteur » : crate de graphes <code>jaspe-charts</code> et application Moniteur sur l'hôte ; Silex 0.42.0 épingle encore 0.68.0), Quartz 0.34.0 (adopté dans Silex 0.42.0), Tourmaline 0.8.0 (« Révoqué, donc refusé » : pile réseau, WPA2-Personnel, client TLS 1.3 sur <code>onyx-rustls</code> avec révocation par listes CRL fournies par l'appelant ; TLS non encore branché dans l'image livrée de Silex 0.42.0), Grès 0.4.1 (« Une intégration continue qui se lit » : briques partagées <code>no_std</code> sans <code>unsafe</code> pour GPT, CRC-32 et lecture hostile, banc QEMU et porte de qualité communs), Onyx 0.17.0 (primitives WPA2 et TLS 1.3, fournisseur <code>onyx-rustls</code> sans code C et scellement AEAD sur place sans allocation ; aucun audit publié), Géode 0.5.1 et Obsidienne 0.2.12.</li>
         </ul>
       </div></div></div>
       <div class="bilan bilan-non"><div class="contour taille"><div class="dedans taille">
@@ -284,6 +284,28 @@
         <p class="nom">L'onyx est la pierre dans laquelle on gravait les sceaux : Onyx scelle, dérive et vérifie pour tout le système.</p>
         <p class="etat">En 0.17.0 : ajoute les primitives anciennes nommées par protocole (WPA2), les primitives de <strong>TLS 1.3</strong> (X25519, AES-GCM et ChaCha20-Poly1305 à nonce compté, HKDF, vérification ECDSA/Ed25519/RSA), le fournisseur <code>onyx-rustls</code> pour <code>rustls</code> sans code C (employé dans Silex pour la sonde HTTPS sous QEMU), ainsi que le scellement AEAD sur place sans allocation (<code>seal_detached</code> / <code>open_detached</code> avec remise à zéro sur refus) et un balayage de pile deux fois plus rapide. <strong>Aucun audit publié</strong> : ni d'Onyx, ni des crates qu'il enveloppe, à leurs versions employées. Un audit est exigé avant toute version 1.0 ; ce n'est pas une bibliothèque prête pour la production.</p>
         <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.17.0, « Sceller sur place »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/onyx">Dépôt</a><a href="https://github.com/silex-forge/onyx/releases/tag/v0.17.0">Release v0.17.0</a></p></div>
+      </div></div></li>
+
+      <li id="tourmaline" class="fiche t-tourmaline strate"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete">
+          <span class="pierre-tuile"><svg class="pierre-dessin" viewBox="0 0 48 48" aria-hidden="true"><polygon class="b" points="24,5 39,14 39,34 24,43 9,34 9,14"/><polygon class="c" points="24,13 32,18 32,30 24,35 16,30 16,18"/></svg></span>
+          <div><h3>Tourmaline <span class="genre">Réseau</span></h3><p class="role">La pile réseau</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Sous QEMU et sur l'hôte, version 0.8.0</span></p></div>
+        </div>
+        <p>Le gestionnaire de réseau (interfaces Ethernet et Wi-Fi, profils, machine à états), l'authentification WPA2-Personnel, la couche IP (<code>smoltcp</code> : DHCPv4, DNS, client TCP) et le client TLS 1.3 (<code>tourmaline-tls</code>, <code>rustls</code> sur <code>onyx-rustls</code>). Toutes les crates sont <code>no_std</code> + <code>alloc</code> et sans <code>unsafe</code> ; le service <code>reseau</code> vit dans Silex, les pilotes de cartes dans Quartz.</p>
+        <p class="nom">La tourmaline est la pierre réseau de Silex (logo de la charte encore à dessiner).</p>
+        <p class="etat">En 0.8.0 (sur l'hôte, et sous QEMU via <code>reseau</code> sur <code>virtio-net</code> pour DHCP, DNS et TCP ; TLS non encore branché dans l'image livrée de Silex 0.42.0) : ajoute la <strong>révocation des certificats par listes CRL</strong> fournies par l'appelant (<code>RevocationLists</code>, <code>client_config_with_revocation</code>), avec politique explicite (<code>Accept</code> ou <code>Refuse</code>) quand aucune liste ne couvre un certificat, entrées bornées et alertes fatales TLS au refus. WPA2-Personnel vérifie le MIC sur les octets reçus et ne retient le compteur de rejeu qu'après MIC vérifié. Jamais essayé sur matériel réel démarré directement sur Silex.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.8.0, « Révoqué, donc refusé »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/tourmaline">Dépôt</a><a href="https://github.com/silex-forge/tourmaline/releases/tag/v0.8.0">Release v0.8.0</a></p></div>
+      </div></div></li>
+
+      <li id="gres" class="fiche t-gres strate"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete">
+          <span class="pierre-tuile"><svg class="pierre-dessin" viewBox="0 0 48 48" aria-hidden="true"><polygon class="b" points="6,12 22,12 24,14 24,22 22,24 6,24 4,22 4,14"/><polygon class="c" points="28,12 42,12 44,14 44,22 42,24 28,24 26,22 26,14"/><polygon class="c" points="6,27 18,27 20,29 20,37 18,39 6,39 4,37 4,29"/><polygon class="b" points="24,27 42,27 44,29 44,37 42,39 24,39 22,37 22,29"/></svg></span>
+          <div><h3>Grès <span class="genre">Briques</span></h3><p class="role">Les petites briques partagées</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Sur l'hôte et cible nue, version 0.4.1</span></p></div>
+        </div>
+        <p>Une crate par sujet, tout en bas de la pile : aucune dépendance tierce ni vers un autre projet de Silex, aucun code C, <code>no_std</code>, sans allocation par défaut et sans <code>unsafe</code>. Chaque octet lu (disque, fil, micrologiciel) est tenu pour hostile.</p>
+        <p class="nom">Le grès est fait de grains cimentés : de petites pièces simples qui tiennent ensemble (logo de la charte encore à dessiner).</p>
+        <p class="etat">En 0.4.1 : réunit <code>gres-crc32</code> (CRC-32 IEEE 802.3), <code>gres-gpt</code> (lecteur de tables de partitions GPT sans allocation) et <code>gres-secu</code> (lecture sûre de données hostiles), plus côté hôte — jamais livrés — <code>gres-essai</code>, le banc QEMU commun <code>gres-banc</code> et la porte de qualité et les mutants communs (<code>outils/porte.py</code>, <code>outils/mutants.py</code>). La 0.4.1 corrige le fichier YAML de l'intégration continue pour que les mutants s'exécutent.</p>
+        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.4.1, « Une intégration continue qui se lit »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/gres">Dépôt</a><a href="https://github.com/silex-forge/gres/releases/tag/v0.4.1">Release v0.4.1</a></p></div>
       </div></div></li>
 
       <li id="rustty" class="fiche fiche-annexe t-rustty"><div class="contour taille"><div class="dedans taille">
@@ -510,7 +532,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <div class="schema-defile" tabindex="0" role="group" aria-label="Architecture de Silex, du démarrage au bureau">
 <svg class="schema" viewBox="0 0 440 774" role="img" aria-labelledby="schema-fr-t schema-fr-d" xmlns="http://www.w3.org/2000/svg">
 <title id="schema-fr-t">Architecture de Silex, du démarrage au bureau</title>
-<desc id="schema-fr-d">Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. Basalte lance init et lui confie des capacités. En espace utilisateur, chaque élément est un processus isolé : pilotes (Quartz, dont PS/2, USB xHCI, NVMe, réseau et virtio-gpu sous QEMU), puis fichiers (Ardoise, partition d&#x27;essai, dossiers privés, quotas et chiffrement au repos sous QEMU) et terminal (fenêtre d&#x27;écho sans shell), puis le bureau (dessiné avec Jaspe, sur tampon du micrologiciel ou virtio-gpu sous QEMU) et les applications (installées par Géode), puis réseau (virtio-net, TLS 1.3 d&#x27;essai et Wi-Fi sous QEMU), avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur, qui construit un noyau reproductible démarré sur 4 cœurs sous QEMU.</desc>
+<desc id="schema-fr-d">Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. Basalte lance init et lui confie des capacités. En espace utilisateur, chaque élément est un processus isolé : pilotes (Quartz, dont PS/2, USB xHCI, NVMe, réseau et virtio-gpu sous QEMU), puis fichiers (Ardoise, partition d&#x27;essai, dossiers privés, quotas et chiffrement au repos sous QEMU) et terminal (fenêtre d&#x27;écho sans shell), puis le bureau (dessiné avec Jaspe, sur tampon du micrologiciel ou virtio-gpu sous QEMU) et les applications (installées par Géode), puis réseau (Tourmaline : virtio-net, TLS 1.3 d&#x27;essai et Wi-Fi sous QEMU), avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur, qui construit un noyau reproductible démarré sur 4 cœurs sous QEMU.</desc>
 <polygon class="zone-fond" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <polygon class="zone" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <text class="zone-titre" x="16" y="189">Espace noyau</text>
@@ -596,12 +618,12 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <text class="petit" x="240" y="512">installées par Géode</text>
 <g class="signe-moitie"><polygon class="m" points="395,480 395,494 388,487"/><polygon points="395,480 402,487 395,494 388,487"/></g>
 </g>
-<g class="t-silex">
+<g class="t-tourmaline">
 <polygon class="strate-s" points="32,547 408,547 412,551 412,597 408,601 32,601 28,597 28,551"/>
 <polygon class="boite" points="32,544 408,544 412,548 412,594 408,598 32,598 28,594 28,548"/>
 <rect class="t-fill" x="28" y="548" width="5" height="46"/>
-<text class="titre" x="44" y="567">Réseau</text>
-<text class="petit" x="44" y="586">DHCP, DNS, TCP, TLS, Wi-Fi (QEMU) ; SSH à faire</text>
+<text class="titre" x="44" y="567">Tourmaline</text>
+<text class="petit" x="44" y="586">Réseau : DHCP, DNS, TCP, TLS, Wi-Fi (QEMU) ; SSH à faire</text>
 <g class="signe-moitie"><polygon class="m" points="395,554 395,568 388,561"/><polygon points="395,554 402,561 395,568 388,561"/></g>
 </g>
 <g class="t-obsidienne">
@@ -648,8 +670,9 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
           <li><strong>Jaspe → Pyrite, Silex</strong><span class="qui">Aujourd'hui le premier bureau s'en sert sur Basalte (en tenant l'écran directement) ; demain la bibliothèque standard et les protocoles des applications isolées.</span></li>
           <li><strong>Géode → Silex, Basalte, Jaspe, Pyrite</strong><span class="qui">Fichiers, autorisations, lanceur, compositeur, réseau, widgets et construction reproductible.</span></li>
           <li><strong>Obsidienne → Silex, Jaspe, Ardoise</strong><span class="qui">Elle attend du système l'identité infalsifiable des applications, de Jaspe un chemin de confiance et des surfaces non capturables, d'Ardoise un domaine chiffré.</span></li>
-          <li><strong>Obsidienne, Pyrite, Géode, Ardoise, réseau, comptes → Onyx</strong><span class="qui">Onyx est la seule couche cryptographique prévue pour le coffre, les comptes, Géode, Ardoise, TLS et SSH. Aujourd'hui, Obsidienne, Pyrite (<code>sbuild</code>), Ardoise (chiffrement au repos) et la couche réseau/TLS l'emploient ; Géode vérifie encore ses signatures directement avec <code>ed25519-dalek</code>.</span></li>
+          <li><strong>Obsidienne, Pyrite, Géode, Ardoise, Tourmaline, comptes → Onyx</strong><span class="qui">Onyx est la seule couche cryptographique prévue pour le coffre, les comptes, Géode, Ardoise, Tourmaline (WPA2, TLS 1.3) et SSH. Aujourd'hui, Obsidienne, Pyrite (<code>sbuild</code>), Ardoise (chiffrement au repos) et Tourmaline l'emploient ; Géode vérifie encore ses signatures directement avec <code>ed25519-dalek</code>.</span></li>
           <li><strong>Ardoise et Silex</strong><span class="qui">Ardoise fournit le mécanisme (poignées de dossier, domaines de quota) ; c'est Silex qui décide qui reçoit quel dossier.</span></li>
+          <li><strong>Grès</strong><span class="qui">Tout en bas, sans dépendance vers aucun autre projet de Silex : briques <code>no_std</code> (GPT, CRC-32, lecture hostile), banc QEMU et porte de qualité partagés par les dépôts qui les adoptent.</span></li>
         </ul>
       </div>
     </div>
@@ -702,8 +725,8 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Réseau, pare-feu, SSH</h3>
         <p class="preuve">Réseau, pare-feu par application, DNS, SSH. Preuve : on se connecte en SSH depuis l'hôte.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours sous QEMU (Silex 0.42.0 et Onyx 0.17.0) : bail DHCP, résolution DNS, TCP, sonde HTTPS/TLS 1.3 (sur l'image d'essai via <code>onyx-rustls</code>) et panneau Réseau sur <code>virtio-net</code>, plus Wi-Fi WPA2-Personnel éprouvé en version antérieure avec une carte réelle prêtée à QEMU par VFIO (aucune carte essayée sur la 0.42.0 ; aucune application hors Réglages ne s'en sert encore). Restent : cartes Ethernet réelles, Wi-Fi direct sur machine réelle, pare-feu par application, HTTPS dans l'image livrée et SSH.</span></p>
-        <p class="projets">Silex <span class="genre-court">(Système)</span>, Obsidienne <span class="genre-court">(Coffre)</span>, Onyx <span class="genre-court">(Cryptographie)</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours sous QEMU (Silex 0.42.0, Tourmaline 0.8.0 et Onyx 0.17.0) : bail DHCP, résolution DNS, TCP, sonde HTTPS/TLS 1.3 (sur l'image d'essai via <code>onyx-rustls</code>) et panneau Réseau sur <code>virtio-net</code>, plus Wi-Fi WPA2-Personnel éprouvé en version antérieure avec une carte réelle prêtée à QEMU par VFIO (aucune carte essayée sur la 0.42.0 ; aucune application hors Réglages ne s'en sert encore). Tourmaline 0.8.0 ajoute sur l'hôte la révocation des certificats par listes CRL fournies par l'appelant (TLS non encore branché dans l'image livrée de Silex 0.42.0). Restent : cartes Ethernet réelles, Wi-Fi direct sur machine réelle, pare-feu par application, HTTPS dans l'image livrée et SSH.</span></p>
+        <p class="projets">Silex <span class="genre-court">(Système)</span>, Tourmaline <span class="genre-court">(Réseau)</span>, Obsidienne <span class="genre-court">(Coffre)</span>, Onyx <span class="genre-court">(Cryptographie)</span></p>
       </div></li>
     </ol>
   </div>
@@ -784,7 +807,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>Ce site</h2>
-      <p>HTML et CSS écrits à la main, sans cadriciel, sans traceur, sans ressource externe. Les logos sont les fichiers SVG des pierres, servis tels quels. Version <span class="chiffres">1.11.0</span>.</p>
+      <p>HTML et CSS écrits à la main, sans cadriciel, sans traceur, sans ressource externe. Les logos sont les fichiers SVG des pierres, servis tels quels. Version <span class="chiffres">1.12.0</span>.</p>
     </div>
   </div>
 </footer>

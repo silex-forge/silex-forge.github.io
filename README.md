@@ -1,6 +1,6 @@
 # silex-forge.github.io
 
-Le site vitrine de [Silex](https://github.com/silex-forge/silex), système d'exploitation écrit en Rust, et de ses projets à noms de pierres : Basalte, Galet, Quartz, Jaspe, Pyrite, Géode, Ardoise, Obsidienne et Onyx. Il est publié par GitHub Pages à l'adresse **https://silex-forge.github.io/** (français) et **https://silex-forge.github.io/en/** (anglais).
+Le site vitrine de [Silex](https://github.com/silex-forge/silex), système d'exploitation écrit en Rust, et de ses projets à noms de pierres : Basalte, Galet, Quartz, Jaspe, Pyrite, Géode, Ardoise, Obsidienne, Onyx, Tourmaline et Grès. Il est publié par GitHub Pages à l'adresse **https://silex-forge.github.io/** (français) et **https://silex-forge.github.io/en/** (anglais).
 
 Le site est fait de HTML et de CSS écrits à la main, sans JavaScript. Il n'utilise ni cadriciel, ni étape de construction, ni ressource externe, ni traceur.
 

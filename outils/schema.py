@@ -24,7 +24,7 @@ TEXTES = {
                 "chaque élément est un processus isolé : pilotes (Quartz, dont PS/2, USB xHCI, NVMe, réseau et virtio-gpu sous QEMU), "
                 "puis fichiers (Ardoise, partition d'essai, dossiers privés, quotas et chiffrement au repos sous QEMU) et terminal (fenêtre d'écho sans shell), "
                 "puis le bureau (dessiné avec Jaspe, sur tampon du micrologiciel ou virtio-gpu sous QEMU) et les applications (installées par Géode), "
-                "puis réseau (virtio-net, TLS 1.3 d'essai et Wi-Fi sous QEMU), avec "
+                "puis réseau (Tourmaline : virtio-net, TLS 1.3 d'essai et Wi-Fi sous QEMU), avec "
                 "le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). "
                 "Pyrite fournit la bibliothèque standard et le compilateur, qui construit un noyau reproductible démarré sur 4 cœurs sous QEMU.",
         "noyau": "Espace noyau",
@@ -42,7 +42,7 @@ TEXTES = {
             "terminal": ("Terminal", "écho (Jaspe) ; shell à faire"),
             "bureau": ("Bureau", "Jaspe, écran ou virtio-gpu"),
             "apps": ("Applications", "installées par Géode"),
-            "reseau": ("Réseau", "DHCP, DNS, TCP, TLS, Wi-Fi (QEMU) ; SSH à faire"),
+            "reseau": ("Tourmaline", "Réseau : DHCP, DNS, TCP, TLS, Wi-Fi (QEMU) ; SSH à faire"),
             "coffre": ("Obsidienne", "Coffre de mots de passe"),
             "onyx": ("Onyx", "Cryptographie, sans C"),
             "pyrite": ("Pyrite", "std, rustc, wild, sbuild : noyau repro (QEMU)"),
@@ -55,7 +55,7 @@ TEXTES = {
                 "element is an isolated process: drivers (Quartz, with PS/2, USB xHCI, NVMe, network and virtio-gpu under QEMU), "
                 "then files (Ardoise, test partition, private folders, quotas and encryption at rest under QEMU) and the terminal (echo window, no shell yet), "
                 "then the desktop (drawn with Jaspe, on the firmware screen or virtio-gpu under QEMU) and applications (installed by Géode), then "
-                "networking (virtio-net, test TLS 1.3 and Wi-Fi under QEMU), with the password vault (Obsidienne) and the shared cryptography "
+                "networking (Tourmaline: virtio-net, test TLS 1.3 and Wi-Fi under QEMU), with the password vault (Obsidienne) and the shared cryptography "
                 "layer (Onyx). Pyrite provides the standard library and the compiler, which builds a reproducible kernel booted on 4 cores under QEMU.",
         "noyau": "Kernel space",
         "user": "User space",
@@ -72,7 +72,7 @@ TEXTES = {
             "terminal": ("Terminal", "echo (Jaspe); shell to build"),
             "bureau": ("Desktop", "Jaspe, screen or virtio-gpu"),
             "apps": ("Applications", "installed by Géode"),
-            "reseau": ("Networking", "DHCP, DNS, TCP, TLS, Wi-Fi (QEMU); SSH to build"),
+            "reseau": ("Tourmaline", "Networking: DHCP, DNS, TCP, TLS, Wi-Fi (QEMU); SSH to build"),
             "coffre": ("Obsidienne", "Vault for passwords"),
             "onyx": ("Onyx", "Cryptography, no C"),
             "pyrite": ("Pyrite", "std, rustc, wild, sbuild: repro kernel (QEMU)"),
@@ -90,7 +90,7 @@ BOITES = [
     ("terminal", 224, 396, 188, 54, "rustty", "moitie"),
     ("bureau", 28, 470, 188, 54, "jaspe", "moitie"),
     ("apps", 224, 470, 188, 54, "geode", "moitie"),
-    ("reseau", 28, 544, 384, 54, "silex", "moitie"),
+    ("reseau", 28, 544, 384, 54, "tourmaline", "moitie"),
     ("coffre", 28, 618, 188, 54, "obsidienne", "moitie"),
     ("onyx", 224, 618, 188, 54, "onyx", "moitie"),
     ("pyrite", 28, 692, 384, 54, "pyrite", "moitie"),

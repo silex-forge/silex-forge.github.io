@@ -83,6 +83,8 @@
 .t-obsidienne { --t: #272E38; --t-voile: #DFE9F5; }
 .t-onyx { --t: #484848; --t-voile: #E8E8E8; }
 .t-quartz { --t: #337344; --t-voile: #D2E8D5; }
+.t-tourmaline { --t: #1A6B62; --t-voile: #D3EFEA; }
+.t-gres { --t: #8A5420; --t-voile: #F5E5D0; }
 .t-rustty { --t: #007346; --t-voile: #D3F1DE; }
 @media screen and (prefers-color-scheme: dark) {
   .t-silex { --t: #C7B3A0; --t-voile: #3A2A1B; }
@@ -95,6 +97,8 @@
   .t-obsidienne { --t: #9DA5B1; --t-voile: #272E38; }
   .t-onyx { --t: #D7D7D7; --t-voile: #2E2E2E; }
   .t-quartz { --t: #8ED09C; --t-voile: #2B3D2E; }
+  .t-tourmaline { --t: #6AD4C5; --t-voile: #163632; }
+  .t-gres { --t: #E0A86C; --t-voile: #3A2A18; }
   .t-rustty { --t: #6CD79D; --t-voile: #153524; }
 }
 
