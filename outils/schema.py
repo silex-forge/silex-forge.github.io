@@ -22,7 +22,7 @@ TEXTES = {
         "desc": "Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. "
                 "Basalte lance init et lui confie des capacités. En espace utilisateur, "
                 "chaque élément est un processus isolé : pilotes (Quartz, dont PS/2, USB xHCI, NVMe, réseau et virtio-gpu sous QEMU), "
-                "puis fichiers (Ardoise, partition d'essai, dossiers privés, quotas et chiffrement au repos sous QEMU) et terminal (fenêtre d'écho sans shell), "
+                "puis fichiers (Ardoise, partition d'essai, dossiers privés, quotas et chiffrement au repos sous QEMU) et terminal (journal du noyau en lecture seule, sans shell), "
                 "puis le bureau (dessiné avec Jaspe, sur tampon du micrologiciel ou virtio-gpu sous QEMU) et les applications (installées par Géode), "
                 "puis réseau (Tourmaline : virtio-net, TLS 1.3 d'essai et Wi-Fi sous QEMU), avec "
                 "le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). "
@@ -39,7 +39,7 @@ TEXTES = {
             "basalte": ("Basalte", "Kernel : mémoire, ordonnancement, messages, capacités"),
             "pilotes": ("Quartz", "Pilotes : PS/2, USB, NVMe, réseau, virtio-gpu"),
             "ardoise": ("Ardoise", "Fichiers : quotas, chiffré"),
-            "terminal": ("Terminal", "écho (Jaspe) ; shell à faire"),
+            "terminal": ("Terminal", "journal noyau (Jaspe) ; shell à faire"),
             "bureau": ("Bureau", "Jaspe, écran ou virtio-gpu"),
             "apps": ("Applications", "installées par Géode"),
             "reseau": ("Tourmaline", "Réseau : DHCP, DNS, TCP, TLS, Wi-Fi (QEMU) ; SSH à faire"),
@@ -53,7 +53,7 @@ TEXTES = {
         "desc": "The UEFI firmware starts Galet, which loads Basalte, the kernel. "
                 "Basalte starts init and hands it capabilities. In user space every "
                 "element is an isolated process: drivers (Quartz, with PS/2, USB xHCI, NVMe, network and virtio-gpu under QEMU), "
-                "then files (Ardoise, test partition, private folders, quotas and encryption at rest under QEMU) and the terminal (echo window, no shell yet), "
+                "then files (Ardoise, test partition, private folders, quotas and encryption at rest under QEMU) and the terminal (read-only kernel log, no shell yet), "
                 "then the desktop (drawn with Jaspe, on the firmware screen or virtio-gpu under QEMU) and applications (installed by Géode), then "
                 "networking (Tourmaline: virtio-net, test TLS 1.3 and Wi-Fi under QEMU), with the password vault (Obsidienne) and the shared cryptography "
                 "layer (Onyx). Pyrite provides the standard library and the compiler, which builds a reproducible kernel booted on 4 cores under QEMU.",
@@ -69,7 +69,7 @@ TEXTES = {
             "basalte": ("Basalte", "Kernel: memory, scheduling, messages, capabilities"),
             "pilotes": ("Quartz", "Drivers: PS/2, USB, NVMe, network, virtio-gpu"),
             "ardoise": ("Ardoise", "Files: quotas, encrypted"),
-            "terminal": ("Terminal", "echo (Jaspe); shell to build"),
+            "terminal": ("Terminal", "kernel log (Jaspe); shell to build"),
             "bureau": ("Desktop", "Jaspe, screen or virtio-gpu"),
             "apps": ("Applications", "installed by Géode"),
             "reseau": ("Tourmaline", "Networking: DHCP, DNS, TCP, TLS, Wi-Fi (QEMU); SSH to build"),
