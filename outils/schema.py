@@ -36,11 +36,11 @@ TEXTES = {
         "boites": {
             "uefi": ("Micrologiciel UEFI de la machine", ""),
             "galet": ("Galet", "Amorceur : menu, chaînage, tables de pages"),
-            "basalte": ("Basalte", "Kernel : mémoire, ordonnancement, IPC, capacités"),
+            "basalte": ("Basalte", "Noyau : mémoire, ordonnancement, IPC, capacités"),
             "pilotes": ("Quartz", "Pilotes : PS/2, USB, NVMe, réseau, affichage"),
             "ardoise": ("Ardoise", "Fichiers : quotas, chiffré"),
             "terminal": ("Terminal", "journal noyau ; shell à venir"),
-            "bureau": ("Bureau", "Jaspe (CPU) et Opale (GPU)"),
+            "bureau": ("Bureau", "Jaspe (processeur) et Opale (graphique)"),
             "apps": ("Applications", "empaquetées par Géode"),
             "reseau": ("Tourmaline", "Réseau : DHCP, DNS, TCP, TLS 1.3, Wi-Fi"),
             "coffre": ("Obsidienne", "Coffre de mots de passe"),

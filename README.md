@@ -13,7 +13,7 @@ Ses couleurs suivent la palette harmonisée de la charte de Jaspe : thème sombr
 | `index.html` | La page française, qui fait foi. |
 | `en/index.html` | La page anglaise : même structure, mêmes images. |
 | `404.html` | La page d'erreur, servie par GitHub Pages. |
-| `style.css` | Toute la mise en forme : jetons des deux thèmes, teintes des treize pierres, pans à 45°, strate, barre collante, gisement des pierres, fiches avec détails repliables, apparition douce au défilement (`prefers-reduced-motion` respecté), feuille d'impression. |
+| `style.css` | Toute la mise en forme fluide (360 px à 2 560 px) : jetons des deux thèmes, teintes des treize pierres, décor minéral (strates, éclats facettés, horizon), pans à 45°, barre collante (52 px sur mobile), gisement des pierres, fiches avec détails repliables, apparition douce au défilement (`prefers-reduced-motion` respecté), feuille d'impression. |
 | `logos/` | Les logos des treize pierres, copiés à l'octet près de la charte. Jamais redessinés, recolorés ni déclinés ; `logos/silex.svg` sert aussi d'icône de l'onglet. |
 | `fonts/` | Atkinson Hyperlegible Next et JetBrains Mono, en sous-ensembles WOFF2, avec leur licence OFL. |
 | `img/` | Captures du premier bureau et du menu de Galet (WebP sans perte), rendus réels et maquettes de Jaspe (WebP), image de partage (`partage.png`, faite des treize logos). |
@@ -42,7 +42,7 @@ python3 -I outils/typographie.py   # espaces insécables (idempotent)
 python3 -I outils/verifier.py      # doit finir par « site vérifié »
 ```
 
-Regarder la page à 390, 768 et 1440 px de large, en thème clair et en thème sombre.
+Regarder la page à 390, 768, 1440 et 2560 px de large, en thème clair et en thème sombre.
 
 ## Mettre à jour une fiche
 
