@@ -29,14 +29,53 @@
 </head>
 <body id="haut">
 <div class="decor-mineral" aria-hidden="true">
-  <div class="strates-fond"></div>
-  <div class="eclat eclat-1"></div>
-  <div class="eclat eclat-2"></div>
-  <div class="eclat eclat-3"></div>
-  <div class="eclat eclat-4"></div>
-  <div class="eclat eclat-5"></div>
-  <div class="eclat eclat-6"></div>
-  <div class="scintillements"></div>
+  <div class="strates-plan strates-plan-1"></div>
+  <div class="strates-plan strates-plan-2"></div>
+  <div class="strates-plan strates-plan-3"></div>
+  <div class="poussiere poussiere-1"></div>
+  <div class="poussiere poussiere-2"></div>
+  <div class="poussiere poussiere-3"></div>
+  <svg class="amas-cristal amas-1 t-galet" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+    <polygon class="facette-ombre" points="28,210 12,112 52,22 92,102 74,210"/>
+    <polygon class="facette-clair" points="52,22 92,102 60,126 30,92"/>
+    <polygon class="facette-moyen" points="92,102 74,210 52,210 60,126"/>
+    <polygon class="facette-clair" points="98,205 112,72 146,104 128,205"/>
+    <polygon class="facette-ombre" points="146,104 166,142 140,205 128,205"/>
+    <polyline class="arete" points="52,22 60,126 52,210"/>
+    <polyline class="arete" points="112,72 128,136 128,205"/>
+    <line class="veine-reflet" x1="56" y1="36" x2="62" y2="96"/>
+    <line class="veine-reflet" x1="116" y1="84" x2="124" y2="128"/>
+  </svg>
+  <svg class="amas-cristal amas-2 t-opale" viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg">
+    <polygon class="facette-ombre" points="140,192 160,90 112,16 74,88 94,192"/>
+    <polygon class="facette-clair" points="112,16 74,88 108,112 136,78"/>
+    <polygon class="facette-moyen" points="74,88 94,192 114,192 108,112"/>
+    <polygon class="facette-clair" points="58,188 38,88 68,108 78,188"/>
+    <polyline class="arete" points="112,16 108,112 114,192"/>
+    <line class="veine-reflet" x1="108" y1="32" x2="96" y2="86"/>
+  </svg>
+  <svg class="amas-cristal amas-3 t-geode" viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg">
+    <polygon class="facette-ombre" points="122,182 148,96 96,18 58,86 78,182"/>
+    <polygon class="facette-clair" points="96,18 58,86 94,114 126,84"/>
+    <polygon class="facette-moyen" points="58,86 78,182 102,182 94,114"/>
+    <polyline class="arete" points="96,18 94,114 102,182"/>
+    <line class="veine-reflet" x1="94" y1="34" x2="88" y2="94"/>
+  </svg>
+  <svg class="amas-cristal amas-4 t-quartz" viewBox="0 0 165 200" xmlns="http://www.w3.org/2000/svg">
+    <polygon class="facette-ombre" points="34,192 14,104 66,16 108,92 84,192"/>
+    <polygon class="facette-clair" points="66,16 108,92 72,118 36,90"/>
+    <polygon class="facette-moyen" points="108,92 84,192 62,192 72,118"/>
+    <polygon class="facette-clair" points="104,188 128,88 152,120 130,188"/>
+    <polyline class="arete" points="66,16 72,118 62,192"/>
+    <line class="veine-reflet" x1="68" y1="32" x2="74" y2="96"/>
+  </svg>
+  <svg class="amas-cristal amas-5 t-ardoise" viewBox="0 0 175 180" xmlns="http://www.w3.org/2000/svg">
+    <polygon class="facette-ombre" points="126,172 156,88 104,14 64,84 86,172"/>
+    <polygon class="facette-clair" points="104,14 64,84 102,108 134,76"/>
+    <polygon class="facette-moyen" points="64,84 86,172 110,172 102,108"/>
+    <polyline class="arete" points="104,14 102,108 110,172"/>
+    <line class="veine-reflet" x1="100" y1="28" x2="96" y2="88"/>
+  </svg>
 </div>
 <a class="evitement" href="#contenu">Skip to content</a>
 
@@ -63,7 +102,7 @@
 
 <main id="contenu">
 
-<section class="heros" aria-labelledby="titre">
+<section class="heros t-silex" aria-labelledby="titre">
   <div class="cadre">
     <div class="heros-titre">
       <p class="heros-badge">🪨 Thirteen stones · Pure Rust · Silex 0.48.0</p>
@@ -95,7 +134,7 @@
       <p class="qualites">A capability microkernel for x86_64, booted by UEFI. Every driver, service and application runs as an isolated process with explicit permissions and clear quotas.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>Under active construction (Silex 0.48.0).</strong> The first desktop, encryption at rest, strict-revocation networking and self-hosting Rust toolchain are coming together fast. No ready-to-install image is published yet.</p>
+        <p><strong>24 December 2026 milestone (Silex 0.48.0).</strong> First boot to the desktop with WPA2 Wi-Fi connected on a real laptop, with System Monitor and Settings usable. No ready-to-install image is published yet.</p>
       </div>
       <div class="actions">
         <a class="bouton bouton-principal" href="#pierres">✨ Explore the thirteen stones</a>
@@ -105,13 +144,42 @@
   </div>
 </section>
 
-<section id="etat" class="section-bande" aria-labelledby="etat-titre">
+<section id="etat" class="section-bande t-galet" aria-labelledby="etat-titre">
   <div class="cadre">
     <div class="entete-section">
       <p class="surtitre">✨ Overview</p>
       <h2 id="etat-titre">Where Silex stands</h2>
       <p class="intro">Snapshot as of 24 December 2026 with <strong>Silex 0.48.0</strong> and its thirteen stones (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">details in the documentation</a>).</p>
     </div>
+
+    <div class="jalon-materiel strate">
+      <div class="contour taille">
+        <div class="dedans taille">
+          <div class="jalon-tete">
+            <span class="jalon-etiquette">💻 Real hardware · 24 December 2026</span>
+          </div>
+          <h3>First desktop connected over Wi-Fi on a real laptop</h3>
+          <p class="jalon-resume">Silex booted on a real laptop (Intel Core Ultra 9 285H processor, 16 logical cores, 32 GB of RAM) all the way to the graphical desktop and connected to Wi-Fi.</p>
+          <div class="jalon-grille">
+            <div class="jalon-col jalon-ok">
+              <h4><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>What works on it</h4>
+              <ul>
+                <li><strong>WPA2 Wi-Fi connected:</strong> wireless association established and network address obtained.</li>
+                <li><strong>Usable desktop:</strong> System Monitor and Settings open and respond on the machine.</li>
+              </ul>
+            </div>
+            <div class="jalon-col jalon-limites">
+              <h4><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>What does not work there yet</h4>
+              <ul>
+                <li><strong>Display resolution:</strong> the screen is not yet running at the panel's native resolution.</li>
+                <li><strong>Terminal and audio:</strong> no interactive shell in Terminal yet, and no sound yet.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="deux-colonnes">
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>What Silex already does</h3>
@@ -128,7 +196,7 @@
         <ul>
           <li><strong>Shell and isolated applications:</strong> Terminal reads the kernel log without launching programs yet, and desktop apps still share one process.</li>
           <li><strong>Full screen lock:</strong> locking closes the encrypted volume and wipes keys, but does not yet close already open windows.</li>
-          <li><strong>Broader everyday hardware:</strong> dedicated graphics and Ethernet card drivers, touchpads, USB hubs and full Wi-Fi association.</li>
+          <li><strong>Broader everyday hardware:</strong> native laptop panel resolution, audio, dedicated graphics and Ethernet card drivers, touchpads and USB hubs.</li>
           <li><strong>Installer and signing:</strong> no ready-to-install binary is published yet, and the UEFI bootloader is not signed for Secure Boot.</li>
           <li><strong>Cryptography maturity:</strong> Onyx is still maturing and is not ready for production use yet.</li>
         </ul>
@@ -137,7 +205,7 @@
   </div>
 </section>
 
-<section id="bureau" aria-labelledby="bureau-titre">
+<section id="bureau" class="t-jaspe" aria-labelledby="bureau-titre">
   <div class="cadre">
     <div class="entete-section">
       <p class="surtitre">🖥️ Graphical session</p>
@@ -181,7 +249,7 @@
   </div>
 </section>
 
-<section id="pierres" class="section-separee" aria-labelledby="pierres-titre">
+<section id="pierres" class="section-separee t-geode" aria-labelledby="pierres-titre">
   <div class="cadre">
     <div class="entete-section">
       <p class="surtitre">💎 The mineral ecosystem</p>
@@ -561,7 +629,7 @@
   </div>
 </section>
 
-<section id="voir" class="section-bande" aria-labelledby="voir-titre">
+<section id="voir" class="section-bande t-quartz" aria-labelledby="voir-titre">
   <div class="cadre">
     <div class="entete-section">
       <p class="surtitre">🔎 In action</p>
@@ -569,7 +637,7 @@
       <p class="intro">Real renders, boot menu screens and volume tool output produced directly by the system components.</p>
     </div>
 
-    <figure class="vitrine-bloc">
+    <figure class="vitrine-bloc vitrine-jaspe">
       <div class="strate"><div class="planche taille">
         <div class="paire">
           <img src="/img/jaspe-vitrine-clair.webp" width="820" height="420" alt="File manager window rendered by Jaspe in light theme: toolbar, file list and settings panel with teal accent.">
@@ -579,7 +647,7 @@
       <figcaption><strong>CPU rendering by Jaspe.</strong> A one-billion-file list reading only visible rows, shown in light theme and in right-to-left dark theme.</figcaption>
     </figure>
 
-    <figure class="vitrine-bloc">
+    <figure class="vitrine-bloc vitrine-galet">
       <div class="strate"><div class="planche taille">
         <div class="paire">
           <img src="/img/galet-menu-2560.webp" width="760" height="530" alt="Galet boot menu listing Silex entries, showing the 2560×1600 resolution selected and key hints at the bottom." loading="lazy">
@@ -591,7 +659,7 @@
 
     <div class="vitrine-grille">
       <figure>
-        <div class="strate"><div class="planche taille">
+        <div class="strate"><div class="planche taille planche-widgets">
           <picture>
             <source srcset="/img/jaspe-widgets-sombre.webp" media="(prefers-color-scheme: dark)">
             <img src="/img/jaspe-widgets-clair.webp" width="682" height="304" alt="Jaspe buttons, checkboxes and segmented controls across all states: rest, hover, pressed, focus and disabled." loading="lazy">
@@ -645,7 +713,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
   </div>
 </section>
 
-<section id="galet-grub" aria-labelledby="galet-grub-titre">
+<section id="galet-grub" class="t-galet" aria-labelledby="galet-grub-titre">
   <div class="cadre">
     <div class="entete-section">
       <p class="surtitre">⚡ Booting</p>
@@ -714,7 +782,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
   </div>
 </section>
 
-<section id="architecture" class="section-separee" aria-labelledby="archi-titre">
+<section id="architecture" class="section-separee t-basalte" aria-labelledby="archi-titre">
   <div class="cadre">
     <div class="entete-section">
       <p class="surtitre">🧭 Under the hood</p>
@@ -871,7 +939,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
   </div>
 </section>
 
-<section id="route" class="section-bande" aria-labelledby="route-titre">
+<section id="route" class="section-bande t-pyrite" aria-labelledby="route-titre">
   <div class="cadre">
     <div class="entete-section">
       <p class="surtitre">🗺️ Heading</p>
@@ -925,7 +993,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
   </div>
 </section>
 
-<section id="principes" aria-labelledby="principes-titre">
+<section id="principes" class="t-tourmaline" aria-labelledby="principes-titre">
   <div class="cadre">
     <div class="entete-section">
       <p class="surtitre">🛡️ Philosophy</p>
@@ -964,13 +1032,45 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 
 </main>
 
-<div class="horizon-mineral" aria-hidden="true">
-  <svg viewBox="0 0 1440 84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <polygon class="horizon-couche-1" points="0,84 0,48 160,22 340,46 540,14 740,42 960,18 1180,44 1340,26 1440,38 1440,84"/>
-    <polygon class="horizon-couche-2" points="0,84 0,60 220,38 440,58 680,30 880,54 1120,34 1300,56 1440,46 1440,84"/>
-    <polygon class="horizon-couche-3" points="0,84 0,70 190,54 410,70 640,52 920,68 1160,54 1440,66 1440,84"/>
+<div class="horizon-mineral">
+  <svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <polygon class="horizon-couche-1" points="0,140 0,88 150,48 310,76 490,34 650,68 790,64 950,30 1140,72 1310,44 1440,62 1440,140"/>
+    <polygon class="horizon-cristal-a" points="142,56 152,22 165,54"/>
+    <polygon class="horizon-cristal-b" points="482,42 494,10 508,42"/>
+    <polygon class="horizon-cristal-c" points="942,38 954,8 968,38"/>
+    <polygon class="horizon-cristal-d" points="1302,52 1314,22 1326,52"/>
+    <polygon class="horizon-couche-2" points="0,140 0,104 220,70 430,96 660,56 880,92 1110,60 1300,92 1440,78 1440,140"/>
+    <polyline class="horizon-veine" points="0,104 220,70 430,96 660,56 880,92 1110,60 1300,92 1440,78"/>
+    <polygon class="horizon-couche-3" points="0,140 0,116 190,92 420,114 660,86 920,112 1180,90 1440,108 1440,140"/>
+    <polygon class="horizon-couche-4" points="0,140 0,128 320,118 720,126 1120,116 1440,126 1440,140"/>
   </svg>
+  <button type="button" class="geode-btn" aria-label="Open the mineral geode" aria-pressed="false" data-toast-open="💎 Geode opened — thirteen stones carved in pure Rust" data-toast-close="🪨 Geode closed">
+    <svg viewBox="0 0 110 92" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <g class="geode-etincelles">
+        <polygon points="55,4 58,12 66,15 58,18 55,26 52,18 44,15 52,12" fill="#65D0DC"/>
+        <polygon points="22,18 24,23 29,25 24,27 22,32 20,27 15,25 20,23" fill="#FFA64D"/>
+        <polygon points="88,16 90,21 95,23 90,25 88,30 86,25 81,23 86,21" fill="#D1A8FF"/>
+      </g>
+      <g class="geode-coeur">
+        <ellipse cx="55" cy="52" rx="34" ry="18" fill="#2A1D3D"/>
+        <polygon points="34,54 42,32 50,52" fill="#D1A8FF"/>
+        <polygon points="46,54 55,26 64,54" fill="#65D0DC"/>
+        <polygon points="58,54 68,34 76,54" fill="#FFA64D"/>
+        <polygon points="40,56 50,40 58,56" fill="#8ED09C" opacity="0.9"/>
+        <polygon points="52,56 62,42 70,56" fill="#DCBB50" opacity="0.9"/>
+      </g>
+      <g class="geode-coque-bas">
+        <polygon points="14,56 32,78 78,78 96,56 80,62 55,58 30,62" fill="#2B333E" stroke="#65D0DC" stroke-width="1.4"/>
+        <polygon points="32,78 55,66 78,78" fill="#1C2129"/>
+      </g>
+      <g class="geode-coque-haut">
+        <polygon points="14,52 28,28 55,20 82,28 96,52 78,46 55,50 32,46" fill="#3B4554" stroke="#9DBDFF" stroke-width="1.4"/>
+        <polygon points="28,28 55,20 55,44 32,46" fill="#4D596B"/>
+      </g>
+    </svg>
+  </button>
 </div>
+<div class="geode-toast" role="status" aria-live="polite"></div>
 
 <footer class="pied">
   <div class="cadre">
@@ -995,10 +1095,11 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>This site</h2>
-      <p>Hand-written HTML and CSS, no JavaScript, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.16.0</span>.</p>
+      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.17.0</span>.</p>
     </div>
   </div>
 </footer>
 
+<script src="/decor.js" defer></script>
 </body>
 </html>

@@ -1,9 +1,10 @@
 /* Site vitrine de Silex — feuille de style écrite à la main.
    Univers minéral fluide de bord à bord (360 px à 2560 px) :
    couleurs, typographie, pans à 45° et strates dérivés de la charte de Jaspe,
-   décor de facettes, d'éclats et de strates en CSS pur.
+   décor géologique en parallaxe (strates, poussière minérale, cristaux SVG,
+   veines par section et géode interactive).
    Les logos sont des fichiers SVG servis tels quels (/logos/).
-   Sans JavaScript, sans bibliothèque externe, sans traceur. */
+   Sans bibliothèque externe, sans traceur ; prefers-reduced-motion respecté. */
 
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
@@ -51,6 +52,12 @@
   --cible: 2.75rem;
   --duree: 200ms;
   --sortie: cubic-bezier(.16, 1, .3, 1);
+  --scroll-y: 0px;
+  --scroll-p: 0;
+  --px: 0;
+  --py: 0;
+  --sec-t: var(--encre);
+  --sec-voile: #CAF0F5;
 }
 
 @media screen and (prefers-color-scheme: dark) {
@@ -66,6 +73,7 @@
     --encre: #65D0DC;
     --accent-survol: #85E2ED;
     --accent-bord: #65D0DC;
+    --sec-voile: #02353A;
   }
 }
 
@@ -134,24 +142,26 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 75% 50% at 14% 8%, rgba(0, 113, 122, .10), transparent 62%),
-    radial-gradient(ellipse 65% 45% at 86% 18%, rgba(156, 71, 0, .08), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 75% 84%, rgba(67, 97, 162, .08), transparent 64%),
-    radial-gradient(ellipse 55% 40% at 22% 68%, rgba(117, 77, 158, .06), transparent 62%),
-    linear-gradient(180deg, #F8F4EE 0%, #F4EFE8 48%, #EFE9E0 100%);
+    radial-gradient(ellipse 75% 50% at 12% 8%, rgba(0, 113, 122, .14), transparent 60%),
+    radial-gradient(ellipse 68% 46% at 88% 16%, rgba(156, 71, 0, .11), transparent 58%),
+    radial-gradient(ellipse 72% 52% at 78% 82%, rgba(67, 97, 162, .11), transparent 62%),
+    radial-gradient(ellipse 58% 42% at 20% 66%, rgba(117, 77, 158, .09), transparent 60%),
+    linear-gradient(180deg, #F8F3EB 0%, #F2ECE2 48%, #EBE3D7 100%);
 }
 @media screen and (prefers-color-scheme: dark) {
   body::before {
     background:
-      radial-gradient(ellipse 80% 55% at 16% 6%, rgba(101, 208, 220, .14), transparent 60%),
-      radial-gradient(ellipse 70% 48% at 85% 20%, rgba(255, 166, 77, .09), transparent 58%),
-      radial-gradient(ellipse 68% 52% at 78% 82%, rgba(157, 189, 255, .10), transparent 62%),
-      radial-gradient(ellipse 58% 42% at 24% 66%, rgba(209, 168, 255, .08), transparent 62%),
-      linear-gradient(180deg, #10141A 0%, #151A22 50%, #11161D 100%);
+      radial-gradient(ellipse 80% 55% at 14% 6%, rgba(101, 208, 220, .18), transparent 58%),
+      radial-gradient(ellipse 72% 48% at 86% 18%, rgba(255, 166, 77, .12), transparent 56%),
+      radial-gradient(ellipse 70% 52% at 80% 80%, rgba(157, 189, 255, .13), transparent 60%),
+      radial-gradient(ellipse 60% 44% at 20% 64%, rgba(209, 168, 255, .11), transparent 60%),
+      linear-gradient(180deg, #0D1117 0%, #131820 48%, #0E131A 100%);
   }
 }
 
-/* Décor minéral fixe : strates de clivage, éclats facettés et scintillements */
+/* ═══════════════════════════════════════════════════════════════════════════
+   DÉCOR MINÉRAL VIVANT : STRATES EN PARALLAXE, POUSSIÈRE MINÉRALE, CRISTAUX SVG
+   ═══════════════════════════════════════════════════════════════════════════ */
 .decor-mineral {
   position: fixed;
   inset: 0;
@@ -160,109 +170,190 @@ body::before {
   overflow: hidden;
   contain: strict;
 }
-.strates-fond {
+
+/* 3 plans de strates géologiques et failles cristallines en parallaxe */
+.strates-plan {
   position: absolute;
-  inset: 0;
-  opacity: 0.42;
+  inset: -420px -120px;
+  will-change: transform;
+}
+.strates-plan-1 {
+  opacity: 0.62;
   background-image:
     repeating-linear-gradient(
-      -32deg,
-      transparent 0 118px,
-      color-mix(in oklab, var(--bordure) 30%, transparent) 118px 119px
-    ),
-    repeating-linear-gradient(
-      58deg,
-      transparent 0 230px,
-      color-mix(in oklab, var(--encre) 11%, transparent) 230px 231px
+      -26deg,
+      transparent 0 132px,
+      color-mix(in oklab, var(--bordure-forte) 22%, transparent) 132px 134px,
+      transparent 134px 210px,
+      color-mix(in oklab, var(--encre) 14%, transparent) 210px 211.5px
     );
+  transform: translate3d(0, calc(var(--scroll-y) * -0.05), 0);
 }
-.eclat {
-  position: absolute;
-  clip-path: polygon(50% 0%, 92% 28%, 100% 70%, 50% 100%, 8% 72%, 0% 30%);
-  opacity: 0.16;
-  will-change: transform, opacity;
+.strates-plan-2 {
+  opacity: 0.55;
+  background-image:
+    repeating-linear-gradient(
+      62deg,
+      transparent 0 260px,
+      color-mix(in oklab, var(--encre) 16%, transparent) 260px 261.5px,
+      transparent 261.5px 410px,
+      rgba(220, 187, 80, .14) 410px 411.5px
+    );
+  transform: translate3d(0, calc(var(--scroll-y) * -0.11), 0);
+}
+.strates-plan-3 {
+  opacity: 0.34;
+  background-image:
+    linear-gradient(118deg, transparent 0 46%, color-mix(in oklab, var(--encre) 28%, transparent) 46.5%, transparent 47.4%),
+    linear-gradient(-42deg, transparent 0 68%, rgba(209, 168, 255, .24) 68.4%, transparent 69.2%);
+  transform: translate3d(calc(var(--px) * -10px), calc(var(--scroll-y) * -0.17), 0);
 }
 @media screen and (prefers-color-scheme: dark) {
-  .eclat { opacity: 0.22; }
+  .strates-plan-1 { opacity: 0.72; }
+  .strates-plan-2 { opacity: 0.68; }
+  .strates-plan-3 { opacity: 0.48; }
 }
-.eclat-1 {
-  width: clamp(90px, 10vw, 170px);
-  height: clamp(110px, 12vw, 200px);
-  top: 7%;
-  left: -2%;
-  background: linear-gradient(145deg, var(--encre), transparent 82%);
-  transform: rotate(-14deg);
-}
-.eclat-2 {
-  width: clamp(70px, 8vw, 140px);
-  height: clamp(86px, 9.5vw, 165px);
-  top: 14%;
-  right: 3%;
-  background: linear-gradient(160deg, #FFA64D, transparent 84%);
-  clip-path: polygon(50% 0%, 100% 38%, 78% 100%, 18% 92%, 0% 34%);
-  transform: rotate(18deg);
-}
-.eclat-3 {
-  width: clamp(56px, 6vw, 110px);
-  height: clamp(64px, 7vw, 128px);
-  top: 42%;
-  right: -1%;
-  background: linear-gradient(135deg, #D1A8FF, transparent 80%);
-  transform: rotate(-22deg);
-}
-.eclat-4 {
-  width: clamp(64px, 7vw, 125px);
-  height: clamp(80px, 8.5vw, 150px);
-  top: 56%;
-  left: 1.5%;
-  background: linear-gradient(155deg, #8ED09C, transparent 82%);
-  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-  transform: rotate(11deg);
-}
-.eclat-5 {
-  width: clamp(80px, 9vw, 160px);
-  height: clamp(92px, 10vw, 180px);
-  bottom: 16%;
-  right: 4%;
-  background: linear-gradient(140deg, #9DBDFF, transparent 82%);
-  transform: rotate(-8deg);
-}
-.eclat-6 {
-  width: clamp(46px, 5vw, 90px);
-  height: clamp(54px, 6vw, 106px);
-  bottom: 24%;
-  left: 5%;
-  background: linear-gradient(145deg, #DCBB50, transparent 84%);
-  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-  transform: rotate(24deg);
-}
-.scintillements {
+
+/* 3 plans de poussière minérale (mica, pyrite, quartz, améthyste, galet) */
+.poussiere {
   position: absolute;
-  inset: 0;
+  inset: -640px -100px;
+  background-repeat: repeat;
+  will-change: transform, opacity;
+}
+.poussiere-1 {
   background-image:
-    radial-gradient(2px 2px at 12% 18%, color-mix(in oklab, var(--encre) 65%, transparent), transparent),
-    radial-gradient(2px 2px at 84% 28%, rgba(255, 166, 77, .55), transparent),
-    radial-gradient(1.8px 1.8px at 66% 12%, rgba(209, 168, 255, .52), transparent),
-    radial-gradient(2px 2px at 26% 74%, rgba(142, 208, 156, .5), transparent),
-    radial-gradient(2.2px 2.2px at 91% 66%, rgba(157, 189, 255, .55), transparent),
-    radial-gradient(1.8px 1.8px at 44% 88%, rgba(220, 187, 80, .48), transparent);
+    radial-gradient(1.8px 1.8px at 48px 92px, rgba(0, 110, 119, .58), transparent),
+    radial-gradient(1.6px 1.6px at 176px 240px, rgba(156, 71, 0, .52), transparent),
+    radial-gradient(2px 2px at 312px 74px, rgba(117, 77, 158, .50), transparent),
+    radial-gradient(1.6px 1.6px at 430px 210px, rgba(51, 115, 68, .52), transparent),
+    radial-gradient(2px 2px at 560px 360px, rgba(120, 97, 0, .58), transparent),
+    radial-gradient(1.7px 1.7px at 120px 410px, rgba(67, 97, 162, .52), transparent),
+    radial-gradient(2.2px 2.2px at 620px 135px, rgba(0, 110, 119, .62), transparent),
+    radial-gradient(1.6px 1.6px at 265px 465px, rgba(168, 55, 42, .48), transparent);
+  background-size: 680px 500px;
+  transform: translate3d(0, calc(var(--scroll-y) * -0.07), 0);
 }
+.poussiere-2 {
+  background-image:
+    radial-gradient(2.8px 2.8px at 115px 175px, rgba(0, 110, 119, .62), rgba(0, 110, 119, .14) 55%, transparent),
+    radial-gradient(2.6px 2.6px at 380px 64px, rgba(156, 71, 0, .56), rgba(156, 71, 0, .12) 55%, transparent),
+    radial-gradient(3px 3px at 540px 330px, rgba(117, 77, 158, .56), rgba(117, 77, 158, .12) 55%, transparent),
+    radial-gradient(2.6px 2.6px at 720px 150px, rgba(51, 115, 68, .56), rgba(51, 115, 68, .12) 55%, transparent),
+    radial-gradient(2.8px 2.8px at 230px 435px, rgba(120, 97, 0, .60), rgba(120, 97, 0, .14) 55%, transparent),
+    radial-gradient(2.6px 2.6px at 810px 420px, rgba(67, 97, 162, .56), rgba(67, 97, 162, .12) 55%, transparent);
+  background-size: 880px 540px;
+  transform: translate3d(calc(var(--px) * -6px), calc(var(--scroll-y) * -0.15), 0);
+}
+.poussiere-3 {
+  background-image:
+    radial-gradient(4px 4px at 210px 140px, rgba(255, 255, 255, .95), rgba(0, 110, 119, .32) 45%, transparent 72%),
+    radial-gradient(3.6px 3.6px at 780px 310px, rgba(255, 255, 255, .92), rgba(156, 71, 0, .28) 45%, transparent 72%),
+    radial-gradient(3.8px 3.8px at 490px 490px, rgba(255, 255, 255, .92), rgba(117, 77, 158, .28) 45%, transparent 72%);
+  background-size: 1040px 600px;
+  transform: translate3d(calc(var(--px) * -12px), calc(var(--scroll-y) * -0.24), 0);
+}
+@media screen and (prefers-color-scheme: dark) {
+  .poussiere-1 {
+    background-image:
+      radial-gradient(1.8px 1.8px at 48px 92px, rgba(101, 208, 220, .84), transparent),
+      radial-gradient(1.6px 1.6px at 176px 240px, rgba(255, 166, 77, .76), transparent),
+      radial-gradient(2px 2px at 312px 74px, rgba(209, 168, 255, .78), transparent),
+      radial-gradient(1.6px 1.6px at 430px 210px, rgba(142, 208, 156, .76), transparent),
+      radial-gradient(2px 2px at 560px 360px, rgba(220, 187, 80, .82), transparent),
+      radial-gradient(1.7px 1.7px at 120px 410px, rgba(157, 189, 255, .76), transparent),
+      radial-gradient(2.2px 2.2px at 620px 135px, rgba(255, 255, 255, .86), transparent),
+      radial-gradient(1.6px 1.6px at 265px 465px, rgba(255, 161, 145, .72), transparent);
+  }
+  .poussiere-2 {
+    background-image:
+      radial-gradient(3px 3px at 115px 175px, rgba(101, 208, 220, .92), rgba(101, 208, 220, .22) 55%, transparent),
+      radial-gradient(2.8px 2.8px at 380px 64px, rgba(255, 166, 77, .86), rgba(255, 166, 77, .20) 55%, transparent),
+      radial-gradient(3.2px 3.2px at 540px 330px, rgba(209, 168, 255, .88), rgba(209, 168, 255, .20) 55%, transparent),
+      radial-gradient(2.8px 2.8px at 720px 150px, rgba(142, 208, 156, .86), rgba(142, 208, 156, .20) 55%, transparent),
+      radial-gradient(3px 3px at 230px 435px, rgba(220, 187, 80, .88), rgba(220, 187, 80, .20) 55%, transparent),
+      radial-gradient(2.8px 2.8px at 810px 420px, rgba(157, 189, 255, .86), rgba(157, 189, 255, .20) 55%, transparent);
+  }
+  .poussiere-3 {
+    background-image:
+      radial-gradient(4.4px 4.4px at 210px 140px, rgba(255, 255, 255, .96), rgba(101, 208, 220, .38) 45%, transparent 72%),
+      radial-gradient(4px 4px at 780px 310px, rgba(255, 255, 255, .92), rgba(255, 166, 77, .34) 45%, transparent 72%),
+      radial-gradient(4.2px 4.2px at 490px 490px, rgba(255, 255, 255, .94), rgba(209, 168, 255, .36) 45%, transparent 72%);
+  }
+}
+
+/* Grappes de cristaux SVG multi-facettes sur les bords (réagissent au défilement et au pointeur) */
+.amas-cristal {
+  position: absolute;
+  will-change: transform, opacity;
+  opacity: 0.46;
+  filter: drop-shadow(0 12px 24px color-mix(in oklab, var(--t, var(--encre)) 26%, transparent));
+}
+@media screen and (prefers-color-scheme: dark) {
+  .amas-cristal {
+    opacity: 0.62;
+    filter: drop-shadow(0 12px 28px color-mix(in oklab, var(--t, var(--encre)) 34%, transparent));
+  }
+}
+.amas-1 {
+  width: clamp(110px, 12vw, 220px);
+  top: 6%;
+  left: -46px;
+  transform: translate3d(calc(var(--px) * 10px), calc(var(--scroll-y) * -0.09 + var(--py) * 8px), 0);
+}
+.amas-2 {
+  width: clamp(100px, 11vw, 200px);
+  top: 12%;
+  right: -32px;
+  transform: translate3d(calc(var(--px) * -12px), calc(var(--scroll-y) * -0.13 + var(--py) * -7px), 0);
+}
+.amas-3 {
+  width: clamp(92px, 10vw, 185px);
+  top: 46%;
+  right: -20px;
+  transform: translate3d(calc(var(--px) * -9px), calc(var(--scroll-y) * -0.08 + var(--py) * 9px), 0);
+}
+.amas-4 {
+  width: clamp(96px, 10.5vw, 195px);
+  top: 58%;
+  left: -22px;
+  transform: translate3d(calc(var(--px) * 11px), calc(var(--scroll-y) * -0.12 + var(--py) * -8px), 0);
+}
+.amas-5 {
+  width: clamp(96px, 11vw, 205px);
+  bottom: 10%;
+  right: 1%;
+  transform: translate3d(calc(var(--px) * -10px), calc(var(--scroll-y) * -0.06 + var(--py) * 6px), 0);
+}
+.amas-cristal .facette-clair { fill: color-mix(in oklab, var(--t) 58%, #fff); opacity: 0.82; }
+.amas-cristal .facette-moyen { fill: var(--t); opacity: 0.62; }
+.amas-cristal .facette-ombre { fill: color-mix(in oklab, var(--t) 55%, #090C11); opacity: 0.72; }
+.amas-cristal .arete { stroke: color-mix(in oklab, var(--t) 30%, #fff); stroke-width: 1.25; fill: none; opacity: 0.85; }
+.amas-cristal .veine-reflet { stroke: #fff; stroke-width: 1.4; stroke-linecap: round; opacity: 0.7; }
+
+@media (max-width: 68rem) {
+  .amas-cristal { opacity: 0.24; }
+  .amas-3, .amas-5 { display: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .eclat-1 { animation: derive-pierre 22s ease-in-out infinite alternate; }
-  .eclat-2 { animation: derive-pierre 26s ease-in-out -4s infinite alternate-reverse; }
-  .eclat-3 { animation: derive-pierre 20s ease-in-out -7s infinite alternate; }
-  .eclat-4 { animation: derive-pierre 24s ease-in-out -2s infinite alternate-reverse; }
-  .eclat-5 { animation: derive-pierre 28s ease-in-out -9s infinite alternate; }
-  .eclat-6 { animation: derive-pierre 19s ease-in-out -5s infinite alternate-reverse; }
-  .scintillements { animation: lueur-cristal 8s ease-in-out infinite alternate; }
+  .poussiere-1 { animation: mica-scintille 7.5s ease-in-out infinite; }
+  .poussiere-2 { animation: mica-scintille-alt 10.5s ease-in-out infinite; }
+  .poussiere-3 { animation: mica-scintille 6.2s ease-in-out infinite reverse; }
+  .amas-cristal .veine-reflet { animation: reflet-cristal 5.5s ease-in-out infinite alternate; }
 }
-@keyframes derive-pierre {
-  from { transform: translate3d(0, 0, 0) rotate(-10deg); }
-  to { transform: translate3d(12px, -16px, 0) rotate(6deg); }
+@keyframes mica-scintille {
+  0%, 100% { opacity: 0.68; }
+  50%      { opacity: 1; }
 }
-@keyframes lueur-cristal {
-  from { opacity: 0.45; }
-  to { opacity: 0.95; }
+@keyframes mica-scintille-alt {
+  0%, 100% { opacity: 0.96; }
+  45%      { opacity: 0.58; }
+  78%      { opacity: 1; }
+}
+@keyframes reflet-cristal {
+  from { opacity: 0.25; }
+  to   { opacity: 0.95; }
 }
 
 header, main, footer { position: relative; z-index: 1; }
@@ -339,10 +430,49 @@ pre code { padding: 0; background: none; }
 }
 
 section {
+  position: relative;
   padding-block: clamp(3rem, 5.5vw, 5.5rem);
+  overflow-x: clip;
+}
+/* Couleur de pierre par section : veine cristalline supérieure + lueur ambiante */
+section[class*="t-"] {
+  --sec-t: var(--t);
+  --sec-voile: var(--t-voile);
+}
+section[class*="t-"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--sec-t) 42%, transparent) 18%,
+    var(--sec-t) 50%,
+    color-mix(in oklab, var(--sec-t) 42%, transparent) 82%,
+    transparent 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+}
+section[class*="t-"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 46% 36% at 88% 8%, color-mix(in oklab, var(--sec-t) 11%, transparent), transparent 70%),
+    radial-gradient(ellipse 38% 32% at 8% 92%, color-mix(in oklab, var(--sec-t) 8%, transparent), transparent 72%);
+}
+section > .cadre {
+  position: relative;
+  z-index: 1;
 }
 .section-bande {
-  background: color-mix(in oklab, var(--bande) 82%, transparent);
+  background: color-mix(in oklab, var(--bande) 80%, transparent);
   border-block: 1px solid color-mix(in oklab, var(--bordure) 75%, transparent);
 }
 .section-separee {
@@ -357,11 +487,14 @@ section {
   gap: 0.45rem;
   font-family: var(--mono);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 660;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--encre);
-  margin-bottom: 0.55rem;
+  color: var(--sec-t);
+  background: color-mix(in oklab, var(--sec-voile) 72%, var(--carte));
+  border: 1px solid color-mix(in oklab, var(--sec-t) 36%, var(--bordure));
+  padding: 0.22rem 0.68rem;
+  margin-bottom: 0.65rem;
 }
 .intro {
   color: var(--texte-doux);
@@ -650,6 +783,7 @@ body:has(#principes:target) .menu a[href="#principes"] {
 }
 .gisement a {
   --taille: clamp(66px, 4.8vw, 88px);
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -660,12 +794,23 @@ body:has(#principes:target) .menu a[href="#principes"] {
   text-decoration: none;
   font-size: clamp(0.84rem, 0.8rem + 0.15vw, 0.96rem);
   font-weight: 640;
-  transition: color var(--duree) var(--sortie), background var(--duree) var(--sortie);
+  overflow: hidden;
+  transition: color var(--duree) var(--sortie), background var(--duree) var(--sortie), transform var(--duree) var(--sortie);
+}
+.gisement a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle 90px at var(--mx, 50%) var(--my, 35%), color-mix(in oklab, var(--t) 32%, transparent), transparent 72%);
+  transition: opacity var(--duree) var(--sortie);
 }
 .gisement a:hover {
   color: var(--texte);
-  background: color-mix(in oklab, var(--t-voile) 42%, transparent);
+  background: color-mix(in oklab, var(--t-voile) 46%, transparent);
 }
+.gisement a:hover::before { opacity: 1; }
 .gisement .coeur {
   grid-column: 1 / -1;
   justify-self: center;
@@ -723,8 +868,8 @@ body:has(#principes:target) .menu a[href="#principes"] {
 
 @media (prefers-reduced-motion: no-preference) {
   .gisement li {
-    animation: poser 0.42s var(--sortie) both;
-    animation-delay: calc(var(--i) * 32ms + 30ms);
+    animation: poser 0.3s var(--sortie) both;
+    animation-delay: calc(var(--i) * 18ms);
   }
   .socle img, .socle::after {
     transition: transform 220ms var(--sortie), scale 220ms var(--sortie), opacity 220ms var(--sortie), filter 220ms var(--sortie);
@@ -741,7 +886,7 @@ body:has(#principes:target) .menu a[href="#principes"] {
   }
 }
 @keyframes poser {
-  0% { opacity: 0; transform: translateY(-10px); }
+  0% { opacity: 0.72; transform: translateY(-6px); }
   100% { opacity: 1; transform: none; }
 }
 
@@ -768,7 +913,98 @@ body:has(#principes:target) .menu a[href="#principes"] {
   .gisement .genre { font-size: 0.68rem; }
 }
 
-/* ------------------------------------------------------------ état */
+/* ------------------------------------------------------------ jalon matériel réel & état */
+.jalon-materiel {
+  margin-bottom: clamp(1.35rem, 2.5vw, 2.25rem);
+}
+.jalon-materiel > .contour {
+  background: color-mix(in oklab, var(--sec-t) 62%, var(--bordure));
+}
+.jalon-materiel .dedans {
+  position: relative;
+  padding: clamp(1.35rem, 2.4vw, 2rem);
+  border-top: 4px solid var(--sec-t);
+  background:
+    radial-gradient(circle 340px at var(--mx, 85%) var(--my, 20%), color-mix(in oklab, var(--sec-t) 13%, transparent), transparent 70%),
+    var(--carte);
+}
+.jalon-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.jalon-etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 680;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sec-t);
+  background: color-mix(in oklab, var(--sec-voile) 82%, var(--carte));
+  border: 1px solid color-mix(in oklab, var(--sec-t) 42%, var(--bordure));
+  padding: 0.2rem 0.65rem;
+}
+.jalon-materiel h3 {
+  font-size: clamp(1.22rem, 1.08rem + 0.55vw, 1.55rem);
+  margin: 0.25rem 0 0.55rem;
+}
+.jalon-resume {
+  color: var(--texte-doux);
+  max-width: 74ch;
+  margin-bottom: 1.15rem;
+}
+.jalon-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem clamp(1.25rem, 2.5vw, 2.5rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--bordure);
+}
+@media (max-width: 48rem) {
+  .jalon-grille { grid-template-columns: minmax(0, 1fr); }
+}
+.jalon-col h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.65rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--texte);
+}
+.jalon-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jalon-col li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--texte);
+}
+.jalon-col li:last-child { margin-bottom: 0; }
+.jalon-col li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  rotate: 45deg;
+}
+.jalon-ok li::before { background: var(--sec-t); }
+.jalon-limites li { color: var(--texte-doux); }
+.jalon-limites li::before { border: 1.5px solid var(--texte-doux); }
+
 .deux-colonnes {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -838,12 +1074,18 @@ body:has(#principes:target) .menu a[href="#principes"] {
   background: var(--t);
 }
 .fiche .dedans {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: clamp(1.25rem, 2vw, 1.6rem);
   border-top: 3px solid var(--t);
   width: 100%;
   transition: background var(--duree) var(--sortie);
+}
+.fiche:hover .dedans {
+  background:
+    radial-gradient(circle 220px at var(--mx, 50%) var(--my, 20%), color-mix(in oklab, var(--t) 14%, transparent), transparent 72%),
+    var(--carte);
 }
 .fiche-tete {
   display: grid;
@@ -1034,9 +1276,9 @@ svg.pierre-dessin { width: 50px; height: 50px; }
   padding: 0;
 }
 .bureau-points li {
-  background: color-mix(in oklab, var(--carte) 78%, transparent);
+  background: color-mix(in oklab, var(--carte) 82%, transparent);
   border: 1px solid var(--bordure);
-  border-top: 2px solid var(--encre);
+  border-top: 2px solid var(--sec-t);
   padding: 1.15rem 1.25rem;
 }
 .bureau-points h3 { font-size: 1.08rem; margin-bottom: 0.4rem; }
@@ -1074,6 +1316,36 @@ figure:hover .planche { background: var(--encre); }
   .paire { grid-template-columns: 1fr; }
 }
 .vitrine-bloc { margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+/* Plafonnement à la taille réelle pour éviter tout flou en grand écran */
+.vitrine-jaspe .strate {
+  max-width: 1640px;
+}
+.vitrine-galet {
+  display: grid;
+  grid-template-columns: minmax(0, 960px) minmax(16rem, 1fr);
+  gap: 1rem clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+}
+.vitrine-galet figcaption {
+  margin-top: 0;
+}
+.vitrine-galet .planche img {
+  image-rendering: -webkit-optimize-contrast;
+}
+@media (max-width: 68rem) {
+  .vitrine-galet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vitrine-galet .strate {
+    max-width: 960px;
+  }
+  .vitrine-galet figcaption {
+    margin-top: 0.75rem;
+  }
+}
+.planche-widgets {
+  max-width: 682px;
+}
 
 .terminal { background: var(--term-fond); color: var(--term-texte); }
 .terminal-barre {
@@ -1279,13 +1551,16 @@ figure:hover .planche { background: var(--encre); }
   transition: border-color var(--duree) var(--sortie), transform var(--duree) var(--sortie);
 }
 .route > li:hover {
-  border-color: var(--encre);
+  border-color: var(--sec-t);
+  background:
+    radial-gradient(circle 220px at var(--mx, 50%) var(--my, 20%), color-mix(in oklab, var(--sec-t) 12%, transparent), transparent 72%),
+    var(--carte);
 }
 @media (prefers-reduced-motion: no-preference) {
   .route > li:hover { transform: translateY(-2px); }
 }
 .route > li.en-cours {
-  border-top: 3px solid var(--encre);
+  border-top: 3px solid var(--sec-t);
 }
 .route > li::before {
   content: counter(etape);
@@ -1340,10 +1615,16 @@ figure:hover .planche { background: var(--encre); }
 }
 .principes > li {
   padding: 1.35rem;
-  background: color-mix(in oklab, var(--carte) 82%, transparent);
+  background: color-mix(in oklab, var(--carte) 84%, transparent);
   border: 1px solid var(--bordure);
-  border-top: 2px solid var(--encre);
-  transition: border-color var(--duree) var(--sortie), transform var(--duree) var(--sortie);
+  border-top: 2px solid var(--sec-t);
+  transition: border-color var(--duree) var(--sortie), transform var(--duree) var(--sortie), background var(--duree) var(--sortie);
+}
+.principes > li:hover {
+  border-color: var(--sec-t);
+  background:
+    radial-gradient(circle 220px at var(--mx, 50%) var(--my, 20%), color-mix(in oklab, var(--sec-t) 12%, transparent), transparent 72%),
+    var(--carte);
 }
 @media (prefers-reduced-motion: no-preference) {
   .principes > li:hover { transform: translateY(-2px); }
@@ -1351,22 +1632,149 @@ figure:hover .planche { background: var(--encre); }
 .principes h3 { font-size: 1.1rem; margin-bottom: 0.45rem; }
 .principes p { font-size: 0.94rem; color: var(--texte-doux); margin: 0; }
 
-/* ------------------------------------------------------------ horizon minéral & pied */
+/* ------------------------------------------------------------ horizon minéral, géode interactive & pied */
 .horizon-mineral {
   position: relative;
-  height: clamp(44px, 5vw, 84px);
-  overflow: hidden;
-  pointer-events: none;
+  height: clamp(86px, 9.5vw, 152px);
+  overflow: visible;
+  margin-top: clamp(1rem, 2.5vw, 2rem);
   margin-bottom: -1px;
+  z-index: 2;
 }
-.horizon-mineral svg {
+.horizon-mineral > svg {
   width: 100%;
   height: 100%;
   display: block;
+  pointer-events: none;
 }
-.horizon-couche-1 { fill: color-mix(in oklab, var(--encre) 16%, var(--bande)); }
-.horizon-couche-2 { fill: color-mix(in oklab, var(--bordure) 55%, var(--bande)); }
-.horizon-couche-3 { fill: var(--bande); }
+.horizon-couche-1 { fill: color-mix(in oklab, var(--encre) 20%, var(--bande)); }
+.horizon-couche-2 { fill: color-mix(in oklab, var(--bordure-forte) 38%, var(--bande)); }
+.horizon-couche-3 { fill: color-mix(in oklab, var(--bordure) 65%, var(--bande)); }
+.horizon-couche-4 { fill: var(--bande); }
+.horizon-veine {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 1.8;
+  opacity: 0.65;
+}
+.horizon-cristal-a { fill: color-mix(in oklab, #65D0DC 70%, var(--encre)); opacity: 0.8; }
+.horizon-cristal-b { fill: #D1A8FF; opacity: 0.78; }
+.horizon-cristal-c { fill: #FFA64D; opacity: 0.76; }
+.horizon-cristal-d { fill: #8ED09C; opacity: 0.76; }
+
+/* Géode interactive posée sur la crête : s'ouvre au survol, au clic ou en bas de page */
+.geode-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  width: clamp(78px, 7.5vw, 114px);
+  height: clamp(66px, 6.2vw, 94px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 240ms var(--sortie);
+}
+.geode-btn:hover {
+  transform: translateX(-50%) scale(1.08);
+}
+.geode-btn svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.geode-coque-haut,
+.geode-coque-bas {
+  transition: transform 420ms var(--sortie);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.geode-coeur {
+  opacity: 0.25;
+  transform: scale(0.75);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 380ms var(--sortie), transform 420ms var(--sortie), filter 380ms var(--sortie);
+}
+.geode-etincelles {
+  opacity: 0;
+  transform: scale(0.5);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 360ms var(--sortie), transform 460ms var(--sortie);
+}
+.geode-btn:hover .geode-coque-haut,
+.geode-btn:focus-visible .geode-coque-haut {
+  transform: translateY(-6px) rotate(-6deg);
+}
+.geode-btn:hover .geode-coque-bas,
+.geode-btn:focus-visible .geode-coque-bas {
+  transform: translateY(3px) rotate(4deg);
+}
+.geode-btn:hover .geode-coeur,
+.geode-btn:focus-visible .geode-coeur {
+  opacity: 0.85;
+  transform: scale(0.96);
+}
+.geode-btn.est-ouverte .geode-coque-haut {
+  transform: translateY(-16px) rotate(-14deg);
+}
+.geode-btn.est-ouverte .geode-coque-bas {
+  transform: translateY(6px) rotate(7deg);
+}
+.geode-btn.est-ouverte .geode-coeur {
+  opacity: 1;
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 12px rgba(209, 168, 255, .75));
+}
+.geode-btn.est-ouverte .geode-etincelles {
+  opacity: 1;
+  transform: scale(1.18);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .geode-btn.eclat-burst .geode-etincelles {
+    animation: geode-jaillir 650ms var(--sortie);
+  }
+}
+@keyframes geode-jaillir {
+  0%   { opacity: 0; transform: scale(0.4); }
+  45%  { opacity: 1; transform: scale(1.38); }
+  100% { opacity: 1; transform: scale(1.18); }
+}
+
+.geode-toast {
+  position: fixed;
+  right: clamp(0.85rem, 2vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vh, 1.75rem);
+  z-index: 60;
+  padding: 0.65rem 1.05rem;
+  background: color-mix(in oklab, var(--carte) 92%, var(--bande));
+  border: 1px solid var(--encre);
+  color: var(--texte);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .45);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  pointer-events: none;
+  transition: opacity 220ms var(--sortie), transform 220ms var(--sortie);
+}
+.geode-toast.is-shown {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strates-plan-1, .strates-plan-2, .strates-plan-3,
+  .poussiere-1, .poussiere-2, .poussiere-3,
+  .amas-1, .amas-2, .amas-3, .amas-4, .amas-5 {
+    transform: none !important;
+    animation: none !important;
+  }
+}
 
 .pied {
   background: var(--bande);
@@ -1459,7 +1867,7 @@ figure:hover .planche { background: var(--encre); }
 @media print {
   html { background: #fff; scroll-padding-top: 0; }
   body { font-size: 10.5pt; }
-  body::before, .decor-mineral, .horizon-mineral, .barre, .evitement, .actions, .legende-gisement, .pied-haut { display: none; }
+  body::before, .decor-mineral, .horizon-mineral, .geode-toast, .barre, .evitement, .actions, .legende-gisement, .pied-haut { display: none; }
   section { padding-block: 1.25rem; }
   .section-bande, .bilan-non .dedans, .dessine, .fiche-annexe .dedans, .etat-honnete, .gisement, .pied { background: none; }
   .strate { filter: none; }
