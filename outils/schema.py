@@ -15,18 +15,18 @@ from html import escape
 RACINE = Path(__file__).resolve().parent.parent
 LARGEUR = 440
 
-# états : "plein" = fonctionne sous QEMU, "moitie" = commencé, "vide" = conçu
+# états : "plein" = disponible, "moitie" = en cours, "vide" = conçu
 TEXTES = {
     "fr": {
         "titre": "Architecture de Silex, du démarrage au bureau",
         "desc": "Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. "
                 "Basalte lance init et lui confie des capacités. En espace utilisateur, "
-                "chaque élément est un processus isolé : pilotes (Quartz, dont PS/2, USB xHCI, NVMe, réseau et virtio-gpu sous QEMU), "
-                "puis fichiers (Ardoise, partition d'essai, dossiers privés, quotas et chiffrement au repos sous QEMU) et terminal (journal du noyau en lecture seule, sans shell), "
-                "puis le bureau (dessiné avec Jaspe, sur tampon du micrologiciel ou virtio-gpu sous QEMU) et les applications (installées par Géode), "
-                "puis réseau (Tourmaline : virtio-net, TLS 1.3 d'essai et Wi-Fi sous QEMU), avec "
+                "chaque élément est un processus isolé : pilotes (Quartz : PS/2, USB, NVMe, réseau et affichage), "
+                "puis fichiers (Ardoise : dossiers privés, quotas et chiffrement au repos) et terminal (journal du noyau en lecture seule, shell à venir), "
+                "puis le bureau (Jaspe, et futur rendu accéléré par Opale) et les applications (empaquetées par Géode), "
+                "puis réseau (Tourmaline : Ethernet, Wi-Fi, IP et TLS 1.3), avec "
                 "le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). "
-                "Pyrite fournit la bibliothèque standard et le compilateur, qui construit un noyau reproductible démarré sur 4 cœurs sous QEMU.",
+                "Pyrite fournit la bibliothèque standard et le compilateur Rust, capables de construire un noyau reproductible.",
         "noyau": "Espace noyau",
         "user": "Espace utilisateur",
         "user2": "un processus isolé par boîte",
@@ -36,27 +36,27 @@ TEXTES = {
         "boites": {
             "uefi": ("Micrologiciel UEFI de la machine", ""),
             "galet": ("Galet", "Amorceur : menu, chaînage, tables de pages"),
-            "basalte": ("Basalte", "Kernel : mémoire, ordonnancement, messages, capacités"),
-            "pilotes": ("Quartz", "Pilotes : PS/2, USB, NVMe, réseau, virtio-gpu"),
+            "basalte": ("Basalte", "Kernel : mémoire, ordonnancement, IPC, capacités"),
+            "pilotes": ("Quartz", "Pilotes : PS/2, USB, NVMe, réseau, affichage"),
             "ardoise": ("Ardoise", "Fichiers : quotas, chiffré"),
-            "terminal": ("Terminal", "journal noyau (Jaspe) ; shell à faire"),
-            "bureau": ("Bureau", "Jaspe, écran ou virtio-gpu"),
-            "apps": ("Applications", "installées par Géode"),
-            "reseau": ("Tourmaline", "Réseau : DHCP, DNS, TCP, TLS, Wi-Fi (QEMU) ; SSH à faire"),
+            "terminal": ("Terminal", "journal noyau ; shell à venir"),
+            "bureau": ("Bureau", "Jaspe (CPU) et Opale (GPU)"),
+            "apps": ("Applications", "empaquetées par Géode"),
+            "reseau": ("Tourmaline", "Réseau : DHCP, DNS, TCP, TLS 1.3, Wi-Fi"),
             "coffre": ("Obsidienne", "Coffre de mots de passe"),
             "onyx": ("Onyx", "Cryptographie, sans C"),
-            "pyrite": ("Pyrite", "std, rustc, wild, sbuild : noyau repro (QEMU)"),
+            "pyrite": ("Pyrite", "std, rustc, wild, sbuild : noyau reproductible"),
         },
     },
     "en": {
         "titre": "Silex architecture, from boot to desktop",
         "desc": "The UEFI firmware starts Galet, which loads Basalte, the kernel. "
                 "Basalte starts init and hands it capabilities. In user space every "
-                "element is an isolated process: drivers (Quartz, with PS/2, USB xHCI, NVMe, network and virtio-gpu under QEMU), "
-                "then files (Ardoise, test partition, private folders, quotas and encryption at rest under QEMU) and the terminal (read-only kernel log, no shell yet), "
-                "then the desktop (drawn with Jaspe, on the firmware screen or virtio-gpu under QEMU) and applications (installed by Géode), then "
-                "networking (Tourmaline: virtio-net, test TLS 1.3 and Wi-Fi under QEMU), with the password vault (Obsidienne) and the shared cryptography "
-                "layer (Onyx). Pyrite provides the standard library and the compiler, which builds a reproducible kernel booted on 4 cores under QEMU.",
+                "element is an isolated process: drivers (Quartz: PS/2, USB, NVMe, network and display), "
+                "then files (Ardoise: private folders, quotas and encryption at rest) and the terminal (read-only kernel log, shell to come), "
+                "then the desktop (Jaspe, and future accelerated rendering with Opale) and applications (packaged by Géode), then "
+                "networking (Tourmaline: Ethernet, Wi-Fi, IP and TLS 1.3), with the password vault (Obsidienne) and the shared cryptography "
+                "layer (Onyx). Pyrite provides the standard library and Rust compiler, able to build a reproducible kernel.",
         "noyau": "Kernel space",
         "user": "User space",
         "user2": "one isolated process per box",
@@ -66,16 +66,16 @@ TEXTES = {
         "boites": {
             "uefi": ("The machine's UEFI firmware", ""),
             "galet": ("Galet", "Bootloader: menu, chainloading, page tables"),
-            "basalte": ("Basalte", "Kernel: memory, scheduling, messages, capabilities"),
-            "pilotes": ("Quartz", "Drivers: PS/2, USB, NVMe, network, virtio-gpu"),
+            "basalte": ("Basalte", "Kernel: memory, scheduling, IPC, capabilities"),
+            "pilotes": ("Quartz", "Drivers: PS/2, USB, NVMe, network, display"),
             "ardoise": ("Ardoise", "Files: quotas, encrypted"),
-            "terminal": ("Terminal", "kernel log (Jaspe); shell to build"),
-            "bureau": ("Desktop", "Jaspe, screen or virtio-gpu"),
-            "apps": ("Applications", "installed by Géode"),
-            "reseau": ("Tourmaline", "Networking: DHCP, DNS, TCP, TLS, Wi-Fi (QEMU); SSH to build"),
-            "coffre": ("Obsidienne", "Vault for passwords"),
+            "terminal": ("Terminal", "kernel log; shell to come"),
+            "bureau": ("Desktop", "Jaspe (CPU) and Opale (GPU)"),
+            "apps": ("Applications", "packaged by Géode"),
+            "reseau": ("Tourmaline", "Networking: DHCP, DNS, TCP, TLS 1.3, Wi-Fi"),
+            "coffre": ("Obsidienne", "Password vault"),
             "onyx": ("Onyx", "Cryptography, no C"),
-            "pyrite": ("Pyrite", "std, rustc, wild, sbuild: repro kernel (QEMU)"),
+            "pyrite": ("Pyrite", "std, rustc, wild, sbuild: reproducible kernel"),
         },
     },
 }
@@ -132,7 +132,6 @@ def dessiner(langue):
          f'aria-labelledby="{ident}-t {ident}-d" xmlns="http://www.w3.org/2000/svg">',
          f'<title id="{ident}-t">{escape(t["titre"])}</title>',
          f'<desc id="{ident}-d">{escape(t["desc"])}</desc>']
-    # zones
     o.append(f'<polygon class="zone-fond" points="{pans(4, 170, 432, 92, 6)}"/>')
     o.append(f'<polygon class="zone" points="{pans(4, 170, 432, 92, 6)}"/>')
     o.append(f'<text class="zone-titre" x="16" y="189">{escape(t["noyau"])}</text>')
@@ -140,7 +139,6 @@ def dessiner(langue):
     o.append(f'<polygon class="zone" points="{pans(4, 290, 432, 474, 6)}"/>')
     o.append(f'<text class="zone-titre" x="16" y="310">{escape(t["user"])}</text>')
     o.append(f'<text class="petit" x="232" y="310">{escape(t["user2"])}</text>')
-    # flèches entre les étages
     o.append(fleche(220, 48, 78, t["fl1"], 67))
     o.append(fleche(220, 132, 196, t["fl2"], 156))
     o.append(fleche(220, 250, 322, t["fl3"], 280))

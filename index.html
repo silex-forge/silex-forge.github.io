@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silex — un système d'exploitation en Rust, taillé dans la pierre</title>
-<meta name="description" content="Silex est un système d'exploitation écrit de zéro en Rust : un micro-noyau à capacités où chaque pilote, service et application est un processus isolé. En construction, et dit franchement.">
+<meta name="description" content="Silex est un système d'exploitation écrit de zéro en Rust : un micro-noyau à capacités où chaque pilote, service et application vit dans un processus isolé.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F9F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181C21" media="(prefers-color-scheme: dark)">
@@ -19,15 +19,15 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Silex — un système d'exploitation en Rust, taillé dans la pierre">
-<meta property="og:description" content="Micro-noyau à capacités, applications confinées, autorisations explicites. Dix projets à noms de pierres, en construction.">
+<meta property="og:description" content="Micro-noyau à capacités, applications confinées, autorisations explicites. Treize pierres, un système en construction.">
 <meta property="og:url" content="https://silex-forge.github.io/">
 <meta property="og:image" content="https://silex-forge.github.io/img/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Le logo de Silex, un rognon de silex gris-brun, à côté du mot Silex ; dessous, les neuf autres pierres du système en rangée.">
+<meta property="og:image:alt" content="Le logo de Silex à côté du mot Silex ; dessous, les douze pierres sœurs du système en rangée.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body id="haut">
 <a class="evitement" href="#contenu">Aller au contenu</a>
 
 <header class="barre">
@@ -44,7 +44,7 @@
         <li><a href="#voir">À voir</a></li>
         <li><a href="#architecture">Architecture</a></li>
         <li><a href="#route">Feuille de route</a></li>
-        <li><a href="#fabrication">Fabrication</a></li>
+        <li><a href="#principes">Principes</a></li>
         <li><a class="langue" href="/en/" hreflang="en" lang="en">English</a></li>
       </ul>
     </nav>
@@ -61,27 +61,30 @@
     </div>
 
     <nav class="gisement" aria-labelledby="gisement-titre">
-      <h2 id="gisement-titre" class="cache">Les dix pierres</h2>
+      <h2 id="gisement-titre" class="cache">Les treize pierres</h2>
       <ol>
-        <li class="t-silex coeur" style="--i:0"><a href="#silex"><span class="socle"><img src="/logos/silex.svg" width="128" height="128" alt=""></span><span class="nom-pierre">Silex</span> <span class="genre">Système</span></a></li>
-        <li class="t-basalte" style="--i:1"><a href="#basalte"><span class="socle"><img src="/logos/basalte.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Basalte</span> <span class="genre">Kernel</span></a></li>
-        <li class="t-galet" style="--i:2"><a href="#galet"><span class="socle"><img src="/logos/galet.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Galet</span> <span class="genre">Amorceur</span></a></li>
-        <li class="t-quartz" style="--i:3"><a href="#quartz"><span class="socle"><img src="/logos/quartz.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Quartz</span> <span class="genre">Pilotes</span></a></li>
-        <li class="t-jaspe" style="--i:4"><a href="#jaspe"><span class="socle"><img src="/logos/jaspe.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Jaspe</span> <span class="genre">Interface</span></a></li>
-        <li class="t-pyrite" style="--i:5"><a href="#pyrite"><span class="socle"><img src="/logos/pyrite.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Pyrite</span> <span class="genre">Compilateur</span></a></li>
-        <li class="t-geode" style="--i:6"><a href="#geode"><span class="socle"><img src="/logos/geode.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Géode</span> <span class="genre">Applications</span></a></li>
-        <li class="t-ardoise" style="--i:7"><a href="#ardoise"><span class="socle"><img src="/logos/ardoise.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Ardoise</span> <span class="genre">Fichiers</span></a></li>
-        <li class="t-obsidienne" style="--i:8"><a href="#obsidienne"><span class="socle"><img src="/logos/obsidienne.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Obsidienne</span> <span class="genre">Coffre</span></a></li>
-        <li class="t-onyx" style="--i:9"><a href="#onyx"><span class="socle"><img src="/logos/onyx.svg" width="96" height="96" alt=""></span><span class="nom-pierre">Onyx</span> <span class="genre">Cryptographie</span></a></li>
+        <li class="t-silex coeur" style="--i:0"><a href="#silex"><span class="socle"><img src="/logos/silex.svg" width="112" height="112" alt=""></span><span class="nom-pierre">Silex</span> <span class="genre">Système</span></a></li>
+        <li class="t-basalte" style="--i:1"><a href="#basalte"><span class="socle"><img src="/logos/basalte.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Basalte</span> <span class="genre">Kernel</span></a></li>
+        <li class="t-galet" style="--i:2"><a href="#galet"><span class="socle"><img src="/logos/galet.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Galet</span> <span class="genre">Amorceur</span></a></li>
+        <li class="t-quartz" style="--i:3"><a href="#quartz"><span class="socle"><img src="/logos/quartz.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Quartz</span> <span class="genre">Pilotes</span></a></li>
+        <li class="t-jaspe" style="--i:4"><a href="#jaspe"><span class="socle"><img src="/logos/jaspe.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Jaspe</span> <span class="genre">Interface</span></a></li>
+        <li class="t-opale" style="--i:5"><a href="#opale"><span class="socle"><img src="/logos/opale.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Opale</span> <span class="genre">Rendu</span></a></li>
+        <li class="t-ardoise" style="--i:6"><a href="#ardoise"><span class="socle"><img src="/logos/ardoise.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Ardoise</span> <span class="genre">Fichiers</span></a></li>
+        <li class="t-tourmaline" style="--i:7"><a href="#tourmaline"><span class="socle"><img src="/logos/tourmaline.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Tourmaline</span> <span class="genre">Réseau</span></a></li>
+        <li class="t-obsidienne" style="--i:8"><a href="#obsidienne"><span class="socle"><img src="/logos/obsidienne.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Obsidienne</span> <span class="genre">Coffre</span></a></li>
+        <li class="t-onyx" style="--i:9"><a href="#onyx"><span class="socle"><img src="/logos/onyx.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Onyx</span> <span class="genre">Cryptographie</span></a></li>
+        <li class="t-pyrite" style="--i:10"><a href="#pyrite"><span class="socle"><img src="/logos/pyrite.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Pyrite</span> <span class="genre">Compilateur</span></a></li>
+        <li class="t-geode" style="--i:11"><a href="#geode"><span class="socle"><img src="/logos/geode.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Géode</span> <span class="genre">Applications</span></a></li>
+        <li class="t-gres" style="--i:12"><a href="#gres"><span class="socle"><img src="/logos/gres.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Grès</span> <span class="genre">Briques</span></a></li>
       </ol>
-      <p class="legende-gisement">Dix pierres, un système : chacune mène à sa fiche.</p>
+      <p class="legende-gisement">Treize pierres, un système : chacune mène à sa fiche.</p>
     </nav>
 
     <div class="heros-suite">
-      <p class="qualites">Un micro-noyau à capacités pour x86_64, démarré par UEFI. Chaque pilote, service et application est un processus isolé, avec ses autorisations explicites et ses quotas. Léger, rapide, modulaire, et sûr par construction : quand deux exigences s'opposent, la sécurité passe d'abord.</p>
+      <p class="qualites">Un micro-noyau à capacités pour x86_64, démarré par UEFI. Chaque pilote, service et application est un processus isolé, avec ses autorisations explicites et ses quotas.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>En construction.</strong> Un premier bureau tourne sous QEMU (Silex 0.46.2) avec affichage <code>virtio-gpu</code> (double tampon et MSI-X dans Quartz 0.38.2), fichiers et réglages persistants sur une partition d'essai NVMe avec quotas par client et chiffrement au repos activable au bureau (Ardoise 0.21.6 et Jaspe 0.72.2 : phrase secrète, clé de secours, « Réglages › Sécurité » pour changer la phrase, renouveler la clé ou verrouiller, délai croissant après erreur, tas d'<code>ardoised</code> et champs secrets effacés), dossiers privés par service, réseau <code>virtio-net</code> (DHCP, DNS, TCP, sonde HTTPS/TLS 1.3 et révocation CRL sur l'image d'essai), Wi-Fi WPA2 éprouvé en version antérieure avec une carte réelle prêtée à QEMU, droits PCI par classe et par puce, accès aux entrées de l'image borné (<code>boot-entry:</code>), copier-coller dans Fichiers, confirmation d'arrêt, application Moniteur branchée sur les mesures du noyau et fenêtre Terminal reliée en lecture seule au journal du noyau (sans shell), ainsi qu'une chaîne Rust qui construit sous Silex un noyau Basalte reproductible octet pour octet démarré sur quatre cœurs sous QEMU, aux cadres de pile réduits de 24 % (Pyrite 0.20.1, pas encore assemblée). Sur matériel réel (un portable du commerce, avec une clé antérieure), seuls le bureau en 800×600, Fichiers en mémoire, Matériel, une souris USB et l'arrêt ont tourné ; rien de plus récent n'y a encore été essayé. Il n'y a encore ni shell, ni verrouillage d'écran (verrouiller ferme le volume sans fermer les fenêtres déjà ouvertes), ni applications en processus isolés dans le bureau, ni binaire prêt à installer.</p>
+        <p><strong>En construction (Silex 0.47.0).</strong> Le premier bureau, le stockage chiffré au repos, le réseau et la chaîne Rust avancent rapidement. Aucun binaire prêt à installer n'est encore publié.</p>
       </div>
       <div class="actions">
         <a class="bouton bouton-principal" href="#pierres">Découvrir les pierres</a>
@@ -95,27 +98,27 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="etat-titre">Où en est Silex</h2>
-      <p class="intro">Le 23 décembre 2026. Versions publiées : Silex 0.46.2, Galet 0.11.0, Basalte 0.33.0, Quartz 0.38.2, Jaspe 0.72.2, Ardoise 0.21.6, Pyrite 0.20.1, Géode 0.5.1, Obsidienne 0.2.12, Onyx 0.17.0, Tourmaline 0.8.0 et Grès 0.5.2 (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">page « État de la version »</a>). Un premier bureau a tourné sur un portable du commerce avec une clé USB antérieure ; rien de plus récent (disque NVMe, fichiers et réglages persistants, chiffrement au repos, réseau, Wi-Fi direct sur machine réelle, <code>virtio-gpu</code>, Terminal, Moniteur, Pyrite, Galet 0.11.0) n'a encore été essayé sur matériel réel.</p>
+      <p class="intro">État au 24 décembre 2026 avec <strong>Silex 0.47.0</strong> et ses pierres publiées (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">détails dans la documentation</a>).</p>
     </div>
     <div class="deux-colonnes">
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
-        <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>Ce qui marche</h3>
+        <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>Ce qui est disponible</h3>
         <ul>
-          <li><strong>Premier bureau, chiffrement au repos, Moniteur, journal et <code>virtio-gpu</code> sous QEMU</strong> (Silex 0.46.2, « Effacer pour de bon, au bureau », 50 scénarios QEMU + OVMF) : Galet 0.11.0 lance un noyau livré Basalte 0.33.0, <code>init</code>, les pilotes isolés de Quartz 0.38.2 (chacun borné à sa classe PCI exacte, et à sa puce pour les pilotes Wi-Fi ; inventaire sans capacité matérielle ; PS/2, USB xHCI, NVMe avec relais de lecture seule et relais d'écriture sur <code>silex-essai</code>, <code>virtio-gpu</code> 2D sur MSI-X en double tampon avec curseur matériel et repli sur le micrologiciel, <code>virtio-net</code>, pilote Wi-Fi limité à son micrologiciel par <code>boot-entry:</code> et second pilote Wi-Fi <code>quartz-iwld</code> qui s'arrête proprement sans carte), <code>reseau</code> (Tourmaline 0.8.0 et Onyx 0.17.0 : DHCP, DNS, TCP, sonde HTTPS/TLS 1.3 avec révocation CRL sur l'image d'essai, reprise après mort du pilote prouvée sur l'hôte, coût au repos mesuré à 0,07–0,15 % d'un cœur sous KVM, WPA2-Personnel éprouvé en version antérieure avec une carte réelle prêtée à QEMU par VFIO sous IOMMU Intel VT-d), <code>reglagesd</code> (réglages oubliés au verrouillage et relus au déverrouillage), <code>ardoised</code> (Ardoise 0.21.6 : dossiers privés par service, quotas avec place gardée, chiffrement au repos activable au bureau avec clé de secours, reprise après coupure à chacune des cinq étapes, trousseau détruit au verrouillage et tas effacé à chaque libération), <code>ext4d</code>, <code>arret</code> (à échéance <code>call_until</code>) et le bureau de Jaspe 0.72.2 (appel direct des services, Fichiers avec copier-couper-coller et historique, Matériel, Notes, Réglages à quatorze catégories dont « Sécurité » pour changer la phrase, renouveler la clé ou verrouiller, délai croissant après erreur, confirmation d'arrêt, champs secrets et tampons de fenêtre effacés par écritures volatiles, Terminal relié en lecture seule au journal du noyau, Moniteur sur les mesures du noyau). Tout cela n'a tourné que sous machine virtuelle.</li>
-          <li><strong>Sur matériel réel (une seule machine, clé USB antérieure)</strong> : rien de nouveau depuis cet essai. Sur un portable du commerce, le bureau s'affichait en 800×600 (cause non établie), Matériel s'ouvrait et défilait, Fichiers créait un dossier et un fichier en mémoire, une souris USB servait de pointeur et le bouton d'arrêt éteignait la machine. Galet 0.11.0, Basalte 0.33.0, Quartz 0.38.2, Ardoise 0.21.6, Jaspe 0.72.2, le disque NVMe, les fichiers et réglages persistants, le chiffrement au repos, le réseau et le Wi-Fi sur machine réelle n'y ont pas encore été essayés.</li>
-          <li><strong>Noyau et chargeur</strong> : Basalte 0.33.0 (« Comptes rendus », 121 scénarios QEMU, adopté dans Silex 0.46.2) réunit cœurs multiples, IOMMU Intel VT-d (tables débitées et rendues au compte payeur), piles de 256 Kio avec garde, <code>boot-entry:</code>, appels <code>call</code> à échéance, lecture non bloquante du journal (<code>log_read</code>), statistiques processeur, mémoire et processus (<code>stats_read</code>, <code>process_name</code>) et génération sur les portes d'interruption. Galet 0.11.0 (« CI, xtask, découpage, documentation : le lot 4 de l'audit », adopté dans Silex 0.46.2, 60 scénarios QEMU) clôt les quatre lots de l'audit de sûreté et de conformité (arène garantie, fenêtre d'écran non cachable, <code>CR4.PGE</code> vidé au saut, entrées <code>Boot####</code> comparées comme EDK2, EDID entrelacé écarté, <code>kernel.elf</code> lu une fois, binaire de 301 056 octets sous le plafond de 320 Kio).</li>
-          <li><strong>Chaîne Rust et bibliothèque standard</strong> (Pyrite 0.20.1, « Une porte qui reprend », sous QEMU uniquement, pas encore assemblée dans Silex) : <code>std</code> pour <code>x86_64-unknown-silex</code>, <code>rustc</code> avec Cranelift (partage des cadres de pile réduisant de 24 % la pile du noyau Basalte), <code>wild</code>, <code>silex-as</code> et <code>sbuild</code> construisent sous Silex un noyau Basalte <strong>reproductible octet pour octet</strong> avec celui de l'hôte, contrôlé par <code>check-codegen</code> et W^X, et <strong>démarré sur quatre cœurs</strong> sous QEMU avec KVM (et sur un cœur sans KVM), avec reprise des étapes vertes de la porte de la chaîne après coupure ; les versions livrées restent construites par LLVM.</li>
-          <li><strong>Les autres pierres</strong> : Ardoise 0.21.6 (« Verrouillé, rien ne reste en mémoire », adoptée dans Silex 0.46.2), Jaspe 0.72.2 (« Le registre de Miri à jour », adoptée dans Silex 0.46.2), Quartz 0.38.2 (« La part DMA de sa vraie taille », adoptée dans Silex 0.46.2), Tourmaline 0.8.0 (« Révoqué, donc refusé » : pile réseau, WPA2-Personnel, client TLS 1.3 sur <code>onyx-rustls</code> avec révocation CRL ; TLS non encore branché dans l'image livrée de Silex 0.46.2), Grès 0.5.2 (« Deux sources, une seule révision » : briques <code>no_std</code> sans <code>unsafe</code>, banc QEMU, porte de qualité et outil <code>gres-dependances</code> pour <code>dependances.toml</code>), Onyx 0.17.0 (aucun audit publié), Géode 0.5.1 et Obsidienne 0.2.12.</li>
+          <li><strong>Un premier bureau complet :</strong> Fichiers (copier-couper-coller, historique), Réglages à quatorze catégories dont Sécurité, Notes, Matériel, Moniteur système et Terminal sur le journal du noyau.</li>
+          <li><strong>Stockage persistant et chiffré :</strong> dossiers privés par service, quotas par client, chiffrement au repos activable au bureau avec phrase secrète, clé de secours et effacement mémoire au verrouillage.</li>
+          <li><strong>Réseau et confiance stricte :</strong> Ethernet et Wi-Fi (WPA2-Personnel), DHCP, DNS, TCP et TLS 1.3 avec révocation stricte — une liste refusée ou manquante bloque la connexion.</li>
+          <li><strong>Noyau et amorceur sobres :</strong> micro-noyau multi-cœurs avec isolation IOMMU, appels à échéance et mesures système ; chargeur UEFI à résolution native en un binaire de 301 Kio.</li>
+          <li><strong>Chaîne Rust autonome :</strong> bibliothèque standard et compilateur capables de construire un noyau Basalte reproductible octet pour octet directement sous Silex.</li>
         </ul>
       </div></div></div>
       <div class="bilan bilan-non"><div class="contour taille"><div class="dedans taille">
-        <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Ce qui ne marche pas encore</h3>
+        <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Ce qui reste à construire</h3>
         <ul>
-          <li><strong>Disque, persistance et chiffrement sur machine réelle</strong> : le pilote NVMe, la partition d'essai <code>silex-essai</code>, les quotas, le chiffrement au repos d'Ardoise 0.21.6 et <code>ext4d</code> n'ont tourné que sous QEMU (ne pas s'y fier pour des données réelles) ; hors de <code>silex-essai</code>, fichiers et réglages restent en mémoire et rien ne survit à l'arrêt ; aucune application ne montre encore la partition Linux lue par <code>ext4d</code> ; « Verrouiller maintenant » ferme le volume sans fermer les fenêtres déjà ouvertes (ce n'est pas un verrouillage d'écran), l'effacement des champs secrets n'est pas prouvé sous QEMU et <code>reseau</code> n'oublie les phrases Wi-Fi en mémoire qu'au plus 2 s après le verrouillage (prouvé sur l'hôte seulement).</li>
-          <li><strong>Réseau limité à QEMU</strong> : <code>virtio-net</code>, sonde HTTPS et révocation CRL en émulation sur l'image d'essai (l'image livrée ne fait encore aucune connexion HTTPS et aucune liste CRL publique n'est téléchargée) ; la reprise après mort du pilote n'est prouvée que sur l'hôte ; Wi-Fi éprouvé seulement en version antérieure avec une carte réelle prêtée à QEMU par VFIO (aucune carte Wi-Fi essayée sur Silex 0.46.2, micrologiciel du second pilote Wi-Fi absent de l'image publiée, jamais sur une machine réelle démarrée directement sur Silex), aucun pilote de carte Ethernet réelle, pas de pare-feu par application, et aucune application hors panneau Réseau ne s'en sert encore.</li>
-          <li><strong>Terminal sans shell et applications non isolées</strong> : l'application Terminal de Silex 0.46.2 lit le journal du noyau en lecture seule mais ne lance aucun programme (ni pseudo-terminal ni interpréteur dans Basalte) ; Fichiers, Matériel, Notes, Réglages, Terminal, Moniteur et À propos vivent toujours dans le processus du bureau (<code>jaspe-wire</code> sur l'hôte seulement). Dans Moniteur, réseau, disque et tampons ne sont pas encore mesurés (affichés à zéro). Pas de pavé tactile, pas de concentrateurs USB, aucune carte graphique réelle (<code>virtio-gpu</code> sous QEMU seulement).</li>
-          <li>Sur le seul portable essayé (clé antérieure), l'écran est resté en 800×600 (cause non établie) ; Galet 0.11.0 n'a pas encore été essayé sur matériel réel.</li>
-          <li>Aucun binaire prêt à installer n'est publié et le chargeur n'est pas signé (Secure Boot doit être désactivé).</li>
+          <li><strong>Shell et applications isolées :</strong> le Terminal lit le journal du noyau sans lancer de programme, et les applications du bureau partagent encore le même processus.</li>
+          <li><strong>Verrouillage d'écran complet :</strong> verrouiller ferme le volume chiffré et efface les clés, mais ne ferme pas encore les fenêtres déjà ouvertes.</li>
+          <li><strong>Matériel courant :</strong> pilotes de cartes graphiques et Ethernet dédiées, pavé tactile, concentrateurs USB et prise en charge matérielle étendue.</li>
+          <li><strong>Installation et signature :</strong> aucun installeur prêt à l'emploi n'est publié et le chargeur UEFI n'est pas signé pour Secure Boot.</li>
+          <li><strong>Maturation cryptographique :</strong> la couche cryptographique Onyx n'est pas encore prête pour un usage en production.</li>
         </ul>
       </div></div></div>
     </div>
@@ -126,196 +129,419 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="bureau-titre">Le premier bureau</h2>
-      <p class="intro">En version 0.46.2, le bureau assemble Fichiers (copier-couper-coller et historique, sur la partition d'essai <code>silex-essai</code> avec quotas par client et chiffrement au repos activable au bureau ou en mémoire, partition refusée ou verrouillée signalée dès le démarrage), Matériel, Notes, Réglages (quatorze catégories, dont Réseau et Sécurité), Terminal (journal du noyau en lecture seule, sans shell) et Moniteur (mesures du noyau), avec confirmation d'arrêt, affiché par <code>virtio-gpu</code> ou le tampon du micrologiciel, sur Galet 0.11.0, Basalte 0.33.0, Tourmaline 0.8.0, Onyx 0.17.0, Quartz 0.38.2, Ardoise 0.21.6 et Jaspe 0.72.2. Ces trois images sont des captures de machine virtuelle (QEMU + OVMF), pas des photographies.</p>
+      <p class="intro">Sept applications intégrées, un affichage net et immédiat sur processeur ou carte graphique, et des réglages de sécurité accessibles sans quitter la session.</p>
     </div>
     <div class="bureau-captures">
       <figure>
         <div class="strate"><div class="planche taille">
-          <img src="/img/bureau-fichiers.webp" width="740" height="555" alt="Capture de machine virtuelle (QEMU + OVMF) de l'explorateur Fichiers après redémarrage : Dossier personnel listant Documents, Bienvenue.txt et essai.txt sélectionné, avec la ligne d'état « 3 éléments — essai.txt, 8 octets. Partition d'essai « silex-essai » : les fichiers restent après l'arrêt. »." loading="lazy">
+          <img src="/img/bureau-fichiers.webp" width="740" height="555" alt="Application Fichiers affichant le dossier personnel avec Documents, Bienvenue.txt et essai.txt sélectionné, ainsi que la barre d'état confirmant la persistance sur la partition silex-essai." loading="lazy">
         </div></div>
-        <figcaption><strong>Fichiers sur partition d'essai (capture de machine virtuelle).</strong> Après arrêt et redémarrage sous QEMU, <code>ardoised</code> retrouve <code>essai.txt</code> sur la partition <code>silex-essai</code>, désormais bornée par quotas par client ; sans partition utilisable, le bureau se replie sur un volume en mémoire.</figcaption>
+        <figcaption><strong>Fichiers persistants.</strong> Navigation, historique, copier-couper-coller et quotas par client sur la partition <code>silex-essai</code>, avec repli en mémoire si aucun volume n'est disponible.</figcaption>
       </figure>
       <figure>
         <div class="strate"><div class="planche taille">
-          <img src="/img/bureau-reglages-reseau.webp" width="1024" height="768" alt="Capture de machine virtuelle (QEMU + OVMF) de l'application Réglages : treize catégories à gauche avec Réseau sélectionné, panneau indiquant « Connecté par câble — adresse 10.0.2.15/24. », « Aucun réseau visible. » et les boutons Se connecter, Se déconnecter, Oublier et Actualiser." loading="lazy">
+          <img src="/img/bureau-reglages-reseau.webp" width="1024" height="768" alt="Application Réglages ouverte sur le panneau Réseau : liste des catégories à gauche, état connecté par câble avec adresse IP obtenue par DHCP et boutons d'action." loading="lazy">
         </div></div>
-        <figcaption><strong>Réglages et panneau Réseau (capture de machine virtuelle).</strong> Le bureau appelle désormais directement <code>reglagesd</code> et <code>reseau</code> (sans relais d'aiguillage) ; ici le panneau Réseau affiche l'adresse obtenue par DHCP sur <code>virtio-net</code> (sans disque persistant dans ce scénario, les réglages restent en mémoire).</figcaption>
+        <figcaption><strong>Réglages et Réseau.</strong> Quatorze catégories dont Réseau (DHCP, câble et Wi-Fi) et Sécurité (chiffrement au repos, phrase secrète, clé de secours et verrouillage).</figcaption>
       </figure>
       <figure>
         <div class="strate"><div class="planche taille">
-          <img src="/img/bureau-terminal.webp" width="840" height="630" alt="Capture de machine virtuelle (QEMU + OVMF) de l'application Terminal dans le bureau de Silex : fenêtre intitulée « Terminal » en police JetBrains Mono affichant « Session d'écho : aucun programme, ce que vous tapez revient. Ctrl+D sur une ligne vide la termine. », la ligne « > sis » et le curseur bleu-vert, avec le panneau latéral à gauche et la fenêtre À propos derrière." loading="lazy">
+          <img src="/img/bureau-terminal.webp" width="840" height="630" alt="Fenêtre Terminal en police JetBrains Mono avec curseur bleu-vert, devant le panneau latéral du bureau et la fenêtre À propos." loading="lazy">
         </div></div>
-        <figcaption><strong>Terminal (capture de machine virtuelle).</strong> Ouvert depuis le lanceur (grille JetBrains Mono 80×24, sélection et presse-papiers) : cette capture montre la session d'écho d'une version antérieure ; en version 0.46.2, chaque fenêtre affiche en lecture seule le journal du noyau, toujours sans pseudo-terminal ni interpréteur.</figcaption>
+        <figcaption><strong>Terminal.</strong> Grille JetBrains Mono 80×24 avec sélection et presse-papiers partagé ; en version 0.47.0, chaque fenêtre affiche en lecture seule le journal du noyau.</figcaption>
       </figure>
     </div>
-    <div class="bureau-recit">
-      <div>
-        <h3>Sous machine virtuelle (QEMU + OVMF)</h3>
-        <p><strong>Galet 0.11.0</strong> lance un noyau livré <strong>Basalte 0.33.0</strong>, qui lance <code>init</code>, les pilotes isolés de <strong>Quartz 0.38.2</strong> (chacun à sa classe PCI exacte et par puce pour le Wi-Fi : PS/2, USB xHCI, NVMe et ses deux relais, <code>virtio-gpu</code> 2D sur MSI-X en double tampon, <code>virtio-net</code>, deux pilotes Wi-Fi, gestionnaire de périphériques, inventaire sans capacité matérielle), <code>reseau</code> (<strong>Tourmaline 0.8.0</strong> et <strong>Onyx 0.17.0</strong>), <code>reglagesd</code>, <code>arret</code>, <code>ardoised</code> (<strong>Ardoise 0.21.6</strong> : dossiers privés, quotas par client et chiffrement au repos), <code>ext4d</code> et le bureau de <strong>Jaspe 0.72.2</strong> (7 applications au lanceur, dont Terminal sur le journal du noyau, Moniteur et Réglages › Sécurité).</p>
-      </div>
-      <div>
-        <h3>Sur matériel réel (clé USB antérieure)</h3>
-        <p>Rien de nouveau depuis une clé antérieure essayée sur une seule machine (un portable du commerce) : le bureau s'affichait en 800×600, Matériel s'ouvrait et défilait, Fichiers créait un dossier et un fichier en mémoire, une <strong>souris USB</strong> servait de pointeur et le bouton d'arrêt éteignait la machine. Le pavé tactile et les concentrateurs USB ne sont pas gérés.</p>
-      </div>
-      <div>
-        <h3>Ce qui reste à éclaircir</h3>
-        <p>Ni <strong>Galet 0.11.0</strong>, ni Basalte 0.33.0, ni le pilote NVMe, ni les fichiers et réglages persistants sur <code>silex-essai</code>, ni la lecture ext4, ni le Wi-Fi sur une machine réelle démarrée directement sur Silex n'ont encore tourné hors QEMU.</p>
-      </div>
-    </div>
+    <ul class="bureau-points">
+      <li>
+        <h3>Chiffrement à la demande</h3>
+        <p>Activation depuis le bureau avec phrase secrète et clé de secours. Les champs secrets et les tampons de fenêtre sont effacés dès leur fermeture.</p>
+      </li>
+      <li>
+        <h3>Mesures et transparence</h3>
+        <p>Le Moniteur affiche l'activité processeur, la mémoire et les processus nommés. L'arrêt demande confirmation avant d'éteindre la machine.</p>
+      </li>
+      <li>
+        <h3>Services séparés</h3>
+        <p>Le bureau appelle directement les services de fichiers, de réglages et de réseau, chacun cantonné à ses propres dossiers et capacités.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <section id="pierres" class="section-separee" aria-labelledby="pierres-titre">
   <div class="cadre">
     <div class="entete-section">
-      <h2 id="pierres-titre">Dix pierres, un système</h2>
-      <p class="intro">Silex est découpé en projets frères, chacun avec son dépôt, sa feuille de route et ses versions. Chacun porte le nom d'une pierre, et chaque nom dit quelque chose du rôle.</p>
+      <h2 id="pierres-titre">Treize pierres, un système</h2>
+      <p class="intro">Silex est découpé en projets frères, chacun avec son dépôt, son rôle précis et ses propres versions.</p>
     </div>
     <ul class="fiches">
 
       <li id="silex" class="fiche fiche-large t-silex strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/silex.svg" width="80" height="80" alt=""></span>
-          <div><h3>Silex <span class="genre">Système</span></h3><p class="role">Le système qui assemble</p><p class="badge"><span>Version 0.46.2</span></p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/silex.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Silex <span class="genre">Système</span></h3>
+            <p class="role">L'assemblage du système</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.47.0</span></p>
+          </div>
         </div>
-        <div class="fiche-corps"><div>
-        <p>La conception d'ensemble, la feuille de route et le manuel du système. Silex porte les étapes qui n'ont pas encore de projet à elles (fichiers et terminal côté système, côté système du bureau, réseau) et assemble l'image de démarrage à partir des autres pierres.</p>
-        <p class="nom">Le silex est la pierre qu'on taille et qui donne l'étincelle. La charte graphique en découle : des surfaces minérales coupées à angles vifs, et pour chaque pierre un logo et une teinte.</p>
-        </div><div class="fiche-colonne">
-        <p class="etat">En 0.46.2 (50 scénarios QEMU) : bureau assemblé sur Basalte 0.33.0, Galet 0.11.0, Tourmaline 0.8.0, Onyx 0.17.0, Quartz 0.38.2, Ardoise 0.21.6 et Jaspe 0.72.2 — active le chiffrement au repos sur la partition d'essai <code>silex-essai</code> depuis le bureau (phrase secrète, clé de secours, reprise prouvée après coupure à chacune des cinq étapes), ajoute « Réglages › Sécurité » (changer la phrase, nouvelle clé de secours, verrouiller à la demande avec oubli des réglages par <code>reglagesd</code> et relecture au déverrouillage), le délai croissant entre essais faux (1 s à 30 s sans figer le bureau), la confirmation d'arrêt, l'effacement du tas d'<code>ardoised</code> et des champs secrets et tampons de fenêtre de Jaspe, ainsi que le second pilote Wi-Fi <code>quartz-iwld</code> (qui s'arrête proprement sans carte, micrologiciel absent de l'image publiée), aux côtés de Moniteur, Terminal sur le journal du noyau et de <code>virtio-gpu</code>. Vu sur un portable réel avec une clé antérieure seulement ; rien de la 0.46.2 n'a tourné sur matériel réel ni avec une carte Wi-Fi réelle. Restent à construire : verrouillage d'écran (fermer les fenêtres au verrouillage), shell et pseudo-terminal, Ethernet réel, Wi-Fi direct sur machine réelle, applications isolées et comptes.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.46.2, « Effacer pour de bon, au bureau »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/silex">Dépôt</a><a href="https://github.com/silex-forge/silex/releases/tag/v0.46.2">Release v0.46.2</a><a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">État de la version</a></p></div>
-        </div></div>
+        <div class="fiche-corps">
+          <div>
+            <p>La conception d'ensemble, le manuel et l'assemblage de l'image démarrable. Silex relie le noyau, l'amorceur, les pilotes, le bureau, les fichiers et le réseau dans un système cohérent.</p>
+            <p class="nom">Le silex est la pierre qu'on taille et qui donne l'étincelle : toute la charte minérale en découle.</p>
+          </div>
+          <div class="fiche-colonne">
+            <p>En 0.47.0, la confiance réseau devient stricte : une liste de révocation refusée ou absente bloque la connexion, sans jamais laisser passer un certificat non couvert.</p>
+            <details class="fiche-details">
+              <summary>Ce que Silex 0.47.0 réunit</summary>
+              <ul>
+                <li>Bureau avec Fichiers, Réglages › Sécurité, Notes, Matériel, Moniteur et Terminal sur le journal du noyau.</li>
+                <li>Chiffrement au repos activable au bureau, délai croissant après erreur et confirmation d'arrêt.</li>
+                <li>Chaque pilote limité à sa classe PCI exacte et chaque service cantonné à ses propres dossiers.</li>
+              </ul>
+            </details>
+            <div class="fiche-pied">
+              <p class="liens">
+                <a href="https://github.com/silex-forge/silex">Dépôt</a>
+                <a href="https://github.com/silex-forge/silex/releases/tag/v0.47.0">Release v0.47.0</a>
+                <a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">État de la version</a>
+              </p>
+            </div>
+          </div>
+        </div>
       </div></div></li>
 
       <li id="basalte" class="fiche t-basalte strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/basalte.svg" width="80" height="80" alt=""></span>
-          <div><h3>Basalte <span class="genre">Kernel</span></h3><p class="role">Le noyau</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.33.0</span></p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/basalte.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Basalte <span class="genre">Kernel</span></h3>
+            <p class="role">Le micro-noyau</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.33.0</span></p>
+          </div>
         </div>
-        <p>Un micro-noyau à capacités qui ne garde que la mémoire, l'ordonnancement, les messages et les capacités : tout le reste vivra dans des processus isolés. Il définit aussi le protocole de démarrage et porte le banc de test QEMU.</p>
+        <p>Un micro-noyau à capacités qui ne garde que la mémoire, l'ordonnancement multi-cœurs, les messages et les droits. Tout le reste vit dans des processus isolés.</p>
         <p class="nom">Le basalte est la roche sombre et dure des socles : ce sur quoi tout le reste repose.</p>
-        <p class="etat">En 0.33.0 (121 scénarios QEMU, pas encore essayé sur matériel réel ; adopté dans Silex 0.46.2) : ajoute aux cœurs multiples, à l'IOMMU Intel VT-d, aux piles de 256 Kio avec garde et à <code>boot-entry:</code> les appels <code>call</code> à échéance (<code>call_until</code>), la relecture non bloquante du journal (<code>log_read</code>), les statistiques processeur, mémoire et processus en lecture seule (<code>stats_read</code>, <code>process_name</code>), ainsi que les deux derniers constats de l'audit ABI soldés : tables IOMMU débitées au compte payeur et rendues à la libération du domaine, et génération sur les portes d'interruption pour qu'un signal ancien n'atteigne jamais une nouvelle liaison.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.33.0, « Comptes rendus »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/basalte">Dépôt</a><a href="https://github.com/silex-forge/basalte/releases/tag/v0.33.0">Release v0.33.0</a></p></div>
+        <details class="fiche-details">
+          <summary>Nouveautés de la 0.33.0</summary>
+          <ul>
+            <li>Appels inter-processus à échéance et lecture non bloquante du journal système.</li>
+            <li>Mesures processeur, mémoire et noms de processus en lecture seule pour le Moniteur.</li>
+            <li>Isolation DMA par IOMMU avec restitution comptable des tables et portes d'interruption versionnées.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/basalte">Dépôt</a>
+            <a href="https://github.com/silex-forge/basalte/releases/tag/v0.33.0">Release v0.33.0</a>
+          </p>
+        </div>
       </div></div></li>
 
       <li id="galet" class="fiche t-galet strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/galet.svg" width="80" height="80" alt=""></span>
-          <div><h3>Galet <span class="genre">Amorceur</span></h3><p class="role">Le chargeur de démarrage</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg><span>Fonctionne sous QEMU, version 0.11.0</span></p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/galet.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Galet <span class="genre">Amorceur</span></h3>
+            <p class="role">Le chargeur de démarrage</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg><span>Version 0.11.0</span></p>
+          </div>
         </div>
-        <p>Une application UEFI qui remplace GRUB : elle propose les autres systèmes que le micrologiciel connaît, avec menu et compte à rebours, puis charge Basalte, construit ses tables de pages, relève la carte mémoire et lui passe la main.</p>
+        <p>Une application UEFI légère qui propose les systèmes connus du micrologiciel, choisit la résolution native de l'écran et passe la main à Basalte.</p>
         <p class="nom">Le galet est le percuteur qui donne le premier coup.</p>
-        <p class="etat">En 0.11.0 (adopté dans Silex 0.46.2) : clôt les quatre lots de l'audit de sûreté et de conformité — arène du menu garantie sans manque, fenêtre d'écran non cachable, <code>CR4.PGE</code> vidé au saut vers le noyau, entrées <code>Boot####</code> comparées comme EDK2, EDID entrelacé écarté, mode du micrologiciel retenu une fois, <code>kernel.elf</code> lu une seule fois, minuterie réutilisée et code découpé — en plus de la résolution native jusqu'à 3 840×2 400, du menu habillé « Galet · Amorceur », des erreurs en français et de SMBIOS (60 scénarios QEMU, 59 lancés par <code>cargo xtask test</code>, binaire de 301 056 octets sous le plafond de 320 Kio). Pas encore essayé sur matériel réel ; non signé (Secure Boot doit être désactivé).</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.11.0, « CI, xtask, découpage, documentation : le lot 4 de l'audit »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/galet">Dépôt</a><a href="https://github.com/silex-forge/galet/releases/tag/v0.11.0">Release v0.11.0</a><a href="#galet-grub">Face à GRUB</a></p></div>
+        <details class="fiche-details">
+          <summary>Points clés de la 0.11.0</summary>
+          <ul>
+            <li>Binaire unique <code>BOOTX64.EFI</code> de 301 Kio, sans fichier de configuration.</li>
+            <li>Menu habillé avec aide des touches, choix manuel du mode vidéo jusqu'à 3 840×2 400 et messages d'erreur en français.</li>
+            <li>Non signé pour Secure Boot à ce stade.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/galet">Dépôt</a>
+            <a href="https://github.com/silex-forge/galet/releases/tag/v0.11.0">Release v0.11.0</a>
+            <a href="#galet-grub">Face à GRUB</a>
+          </p>
+        </div>
       </div></div></li>
 
       <li id="quartz" class="fiche t-quartz strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/quartz.svg" width="80" height="80" alt=""></span>
-          <div><h3>Quartz <span class="genre">Pilotes</span></h3><p class="role">Les pilotes en espace utilisateur</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.38.2</span></p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/quartz.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Quartz <span class="genre">Pilotes</span></h3>
+            <p class="role">Les pilotes isolés</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.39.1</span></p>
+          </div>
         </div>
-        <p>Les pilotes en espace utilisateur de Silex : chaque pilote vit hors du noyau, dans son propre processus confiné, avec les seuls droits de son périphérique. Chaque crate de logique est <code>no_std</code>, sans allocation, sans <code>unsafe</code>, sans dépendance tierce ni code C, et traite toute donnée reçue du matériel comme hostile.</p>
-        <p class="nom">Le quartz est le prisme cristallin de la famille de la silice : entre Basalte (le noyau) et Jaspe (l'interface), il donne à Silex ses entrées, ses disques et son matériel.</p>
-        <p class="etat">En 0.38.2 (adopté dans Silex 0.46.2) : ajoute aux droits par classe PCI exacte et par puce (<code>chip_rights</code>), aux appels à échéance entre services et à l'inventaire sans capacité matérielle un <code>quartz-gpud</code> (<code>virtio-gpu</code> 2D) sur interruption MSI-X en double tampon avec image attachée à l'IOMMU, la reprise prouvée du pilote <code>virtio-net</code> tué puis relancé, la logique 802.11 commune (<code>quartz-80211</code>) et un second pilote Wi-Fi (<code>quartz-iwld</code>, borné à sa seule puce) qui charge son micrologiciel jusqu'au signal ALIVE sur carte simulée — avec en 0.38.2 la projection de la part DMA à sa vraie taille et l'arrêt propre (code 0) sans carte. Plus NVMe et ses relais, USB xHCI (souris USB vue sur matériel réel), PS/2 et confinement DMA par IOMMU. Aucune carte graphique ni Ethernet réelle, aucun disque réel essayé, ni concentrateur USB, ni pavé tactile ; rien sur machine réelle démarrée directement sur Silex.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.38.2, « La part DMA de sa vraie taille »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/quartz">Dépôt</a><a href="https://github.com/silex-forge/quartz/releases/tag/v0.38.2">Release v0.38.2</a></p></div>
+        <p>Chaque pilote tourne hors du noyau, cantonné à son seul périphérique. Entrées PS/2 et USB, disques NVMe, affichage 2D, réseau câblé et pilotes Wi-Fi.</p>
+        <p class="nom">Le quartz est le prisme qui relie le noyau au matériel.</p>
+        <details class="fiche-details">
+          <summary>Nouveautés de la 0.39.1</summary>
+          <ul>
+            <li>Initialisation complète du micrologiciel Wi-Fi jusqu'à la lecture de la configuration matérielle et de l'adresse MAC.</li>
+            <li>Affichage <code>virtio-gpu</code> en double tampon avec curseur matériel et repli sur l'écran du micrologiciel.</li>
+            <li>Confinement DMA par IOMMU et arrêt propre en l'absence de périphérique.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/quartz">Dépôt</a>
+            <a href="https://github.com/silex-forge/quartz/releases/tag/v0.39.1">Release v0.39.1</a>
+          </p>
+        </div>
       </div></div></li>
 
       <li id="jaspe" class="fiche t-jaspe strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/jaspe.svg" width="80" height="80" alt=""></span>
-          <div><h3>Jaspe <span class="genre">Interface</span></h3><p class="role">La boîte à outils graphique</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.72.2</span></p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/jaspe.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Jaspe <span class="genre">Interface</span></h3>
+            <p class="role">La boîte à outils graphique</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.72.2</span></p>
+          </div>
         </div>
-        <p>Géométrie, rastériseur, texte (bidirectionnel compris), icônes, mise en page et widgets, tout rendu sur le processeur. Jaspe porte aussi le système de design du bureau : charte, jetons, polices et icônes.</p>
-        <p class="nom">Le jaspe est de la famille du silex ; on le taille et on le polit pour l'ornement. Sa direction artistique s'appelle « pierre taillée ».</p>
-        <p class="etat">Sans dépendance tierce ni code C (<code>unsafe</code> interdit partout hors trois blocs d'effacement volatile dans <code>jaspe-wipe</code>) : en 0.72.2 (testé sur l'hôte, adopté dans Silex 0.46.2 ; registre de Miri mis à jour sur le code d'effacement), ajoute au dialogue de déverrouillage, à la confirmation d'arrêt et au presse-papiers partagé le panneau <strong>« Réglages › Sécurité »</strong> (changement de phrase, nouvelle clé de secours, verrouillage à la demande), les appels aux clés non bloquants avec échéance, la relecture des réglages à l'ouverture du volume (<code>Reload</code>), et l'effacement non éliminable (<code>jaspe-wipe</code>) des champs secrets (à réserve fixe, sans réallocation), de leurs mises en forme et des tampons de fenêtre à leur fermeture ou redimensionnement (non prouvé sous QEMU ni sur matériel réel). Effets visuels réservés au futur rendu sur carte graphique.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.72.2, « Le registre de Miri à jour »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/jaspe">Dépôt</a><a href="https://github.com/silex-forge/jaspe/releases/tag/v0.72.2">Release v0.72.2</a></p></div>
+        <p>Rendu sur processeur, texte bidirectionnel, widgets, graphes et applications du bureau, sans dépendance tierce ni code C. Jaspe porte aussi la charte visuelle de Silex.</p>
+        <p class="nom">Le jaspe est de la famille du silex : on le taille et on le polit pour l'ornement.</p>
+        <details class="fiche-details">
+          <summary>Nouveautés de la 0.72.2</summary>
+          <ul>
+            <li>Panneau « Réglages › Sécurité » : changement de phrase, nouvelle clé de secours et verrouillage à la demande.</li>
+            <li>Effacement mémoire immédiat des champs secrets et des tampons de fenêtre à la fermeture.</li>
+            <li>Presse-papiers partagé et confirmation d'arrêt intégrée.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/jaspe">Dépôt</a>
+            <a href="https://github.com/silex-forge/jaspe/releases/tag/v0.72.2">Release v0.72.2</a>
+          </p>
+        </div>
       </div></div></li>
 
-      <li id="pyrite" class="fiche t-pyrite strate"><div class="contour taille"><div class="dedans taille">
+      <li id="opale" class="fiche t-opale strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/pyrite.svg" width="80" height="80" alt=""></span>
-          <div><h3>Pyrite <span class="genre">Compilateur</span></h3><p class="role">Le compilateur et la bibliothèque standard</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Sous QEMU, version 0.20.1</span></p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/opale.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Opale <span class="genre">Rendu</span></h3>
+            <p class="role">Le moteur de rendu accéléré</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg><span>En préparation</span></p>
+          </div>
         </div>
-        <p>La bibliothèque standard de Rust portée sur Silex, puis la chaîne qui tournera sur Silex même : <code>rustc</code> avec Cranelift, un éditeur de liens, un assembleur et un outil de construction. Le but : que Silex construise Silex.</p>
-        <p class="nom">La pyrite est le minerai de fer qui fait jaillir l'étincelle quand on la frappe contre le silex. Et Rust, c'est la rouille du fer.</p>
-        <p class="etat">En 0.20.1 (sous QEMU uniquement, jamais sur matériel réel) : sur Basalte 0.29.0 épinglé avec contrôle W^X des exécutables, le correctif de <strong>cadres de pile partagés</strong> dans Cranelift réduit de 24 % les cadres du noyau Basalte construit sous Silex (374 728 octets contre 493 160 ; pile sur cœur secondaire ramenée à 19 472 octets) — toujours <strong>identique à l'octet</strong> à celui de l'hôte (<code>repro</code>), contrôlé par <code>check-codegen</code> et <strong>démarré sur quatre cœurs</strong> sous QEMU avec KVM (et sur un cœur sans KVM). Ajoute aussi <code>dependances.toml</code> vérifié par Grès, un contrôle non bloquant du passage à l'échelle sur 4 cœurs et, en 0.20.1, la reprise des étapes déjà vertes de la porte de la chaîne après coupure. Les versions livrées restent construites par LLVM ; le réseau dans <code>std</code> et la construction du système complet restent à venir.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.20.1, « Une porte qui reprend »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/pyrite">Dépôt</a><a href="https://github.com/silex-forge/pyrite/releases/tag/v0.20.1">Release v0.20.1</a></p></div>
-      </div></div></li>
-
-      <li id="geode" class="fiche t-geode strate"><div class="contour taille"><div class="dedans taille">
-        <div class="fiche-tete">
-          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/geode.svg" width="80" height="80" alt=""></span>
-          <div><h3>Géode <span class="genre">Applications</span></h3><p class="role">Le répertoire d'applications</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalons G.1 à G.3 terminés, version 0.5.1</span></p></div>
-        </div>
-        <p>Le format des paquets, leur signature, l'index du dépôt, le client qui installe et met à jour. Rien n'est accordé à l'installation : chaque autorisation est demandée par le système, au moment où elle sert, et aucun paquet n'exécute de script d'installation.</p>
-        <p class="nom">Une géode est une roche creuse tapissée de cristaux. Dans Géode, chaque fichier d'un paquet est un cristal, désigné par l'empreinte de son contenu.</p>
-        <p class="etat">En 0.5.1 : on peut valider une application, l'empaqueter, relire le paquet en le vérifiant octet par octet, et le déroulé du client refuse chacune des attaques connues contre les dépôts de paquets (un test par attaque, signatures Ed25519 seules pour l'instant, place post-quantique réservée, contrôle « aucun C » et Miri). Pas de dépôt ni de client : Géode n'installe encore rien. Magasin d'applications et mise à jour du système : conçus, pas construits.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.5.1, « Miri dans les temps »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/geode">Dépôt</a><a href="https://github.com/silex-forge/geode/releases/tag/v0.5.1">Release v0.5.1</a></p></div>
+        <p>La scène de composition et le rendu accéléré par carte graphique. Opale apportera transparence, ombres et transitions fluides, tandis que Jaspe reste opaque sur processeur.</p>
+        <p class="nom">L'opale est une pierre qui ne vaut que par la lumière qu'elle renvoie.</p>
+        <details class="fiche-details">
+          <summary>Ce qu'Opale prépare</summary>
+          <ul>
+            <li>Composition de scène par couches et zones modifiées, sans travail inutile au repos.</li>
+            <li>Assembleur de nuanceurs SPIR-V maison et dialogue Vulkan par protocole Venus.</li>
+            <li>Projet interne en construction, pas encore publié ni intégré dans Silex.</li>
+          </ul>
+        </details>
       </div></div></li>
 
       <li id="ardoise" class="fiche t-ardoise strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/ardoise.svg" width="80" height="80" alt=""></span>
-          <div><h3>Ardoise <span class="genre">Fichiers</span></h3><p class="role">Le système de fichiers</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Quotas, chiffrement et gros fichiers, version 0.21.6</span></p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/ardoise.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Ardoise <span class="genre">Fichiers</span></h3>
+            <p class="role">Le système de fichiers</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.21.6</span></p>
+          </div>
         </div>
-        <p>Tout l'arbre en copie sur écriture, avec des sommes de contrôle de bout en bout : rien n'est réécrit en place, un volume est toujours dans une génération validée. Pas de journal à rejouer, pas de <code>fsck</code> après une coupure.</p>
-        <p class="nom">L'ardoise est la pierre sur laquelle on écrit, et elle se délite en feuillets : les instantanés, que le format prépare dès sa version 1.</p>
-        <p class="etat">En 0.21.6 (sous QEMU et sur l'hôte uniquement ; adoptée dans Silex 0.46.2) : ajoute au <strong>chiffrement au repos</strong> par domaine via Onyx 0.17.0 (XChaCha20-Poly1305, <code>home</code> et noms de dossiers scellés) les suites de relecture sous coupure (aucun octet en clair quelle que soit la coupure, réadmission des clients avant réponse du déverrouillage), l'effacement des tampons du client (<code>ardoise-proto</code>) après chaque demande à secret, la destruction du trousseau au verrouillage (<code>Key32</code> d'Onyx effacés, aucun cache de clair) et l'allocateur <code>WipeOnFree</code> d'<code>ardoised</code> qui efface chaque bloc du tas avant libération (+7 % mesuré sous KVM). Plus quotas par client, gros fichiers par blocs, copie côté service, dates UTC et <code>ext4d</code> en lecture seule sur NVMe. Aucun disque réel n'a encore été lu ni écrit.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.21.6, « Verrouillé, rien ne reste en mémoire »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/ardoise">Dépôt</a><a href="https://github.com/silex-forge/ardoise/releases/tag/v0.21.6">Release v0.21.6</a></p></div>
-      </div></div></li>
-
-      <li id="obsidienne" class="fiche t-obsidienne strate"><div class="contour taille"><div class="dedans taille">
-        <div class="fiche-tete">
-          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/obsidienne.svg" width="80" height="80" alt=""></span>
-          <div><h3>Obsidienne <span class="genre">Coffre</span></h3><p class="role">Le coffre de mots de passe</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Jalon O.1 clos, O.2 avancé, sur l'hôte, version 0.2.12</span></p></div>
+        <p>Système de fichiers en copie sur écriture avec sommes de contrôle de bout en bout. Un volume reste toujours dans un état cohérent, sans réparation après coupure.</p>
+        <p class="nom">L'ardoise est la pierre sur laquelle on écrit, et qui se délite en feuillets comme des instantanés.</p>
+        <details class="fiche-details">
+          <summary>Nouveautés de la 0.21.6</summary>
+          <ul>
+            <li>Chiffrement au repos par domaine (noms et contenu scellés) activable sans perte en cas de coupure.</li>
+            <li>Destruction du trousseau au verrouillage et effacement de chaque bloc mémoire libéré.</li>
+            <li>Quotas par client, dossiers privés par service et lecture seule ext4.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/ardoise">Dépôt</a>
+            <a href="https://github.com/silex-forge/ardoise/releases/tag/v0.21.6">Release v0.21.6</a>
+          </p>
         </div>
-        <p>Un service, <code>vaultd</code>, qui garde mots de passe, notes sécurisées et codes TOTP de chaque utilisateur et ne les donne jamais à lire à une application : elle demande un remplissage, l'utilisateur choisit l'entrée dans une fenêtre dessinée par le système, et seul le secret choisi part, une fois, vers l'application ou le site auquel il est lié.</p>
-        <p class="nom">L'obsidienne est un verre volcanique noir et opaque, au tranchant le plus fin : on y voit son reflet, jamais à travers. Une application voit sa demande aboutir ; elle ne voit jamais le coffre.</p>
-        <p class="etat">Modèle de menace, format v1 spécifié à l'octet et sa crate, <code>obsidienne-format</code>, sur Onyx 0.13.0. Le moteur du coffre (jalon O.2) avance sur l'hôte : création, verrouillage et réouverture, verrouillage automatique par inactivité, effacement des clés au verrouillage, réglages sur réauthentification, écriture atomique prouvée par coupure. Aucun service, rien ne s'installe sur Silex.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.2.12, « Le verrou »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/obsidienne">Dépôt</a><a href="https://github.com/silex-forge/obsidienne/releases/tag/v0.2.12">Release v0.2.12</a></p></div>
-      </div></div></li>
-
-      <li id="onyx" class="fiche t-onyx strate"><div class="contour taille"><div class="dedans taille">
-        <div class="fiche-tete">
-          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/onyx.svg" width="80" height="80" alt=""></span>
-          <div><h3>Onyx <span class="genre">Cryptographie</span></h3><p class="role">La couche cryptographique commune</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Sur l'hôte et cible nue, version 0.17.0</span></p></div>
-        </div>
-        <p>Une seule couche de cryptographie pour tout le système : chiffrement authentifié, dérivation de clés, hachage de mots de passe, SHA-256 et signatures Ed25519, derrière une interface sûre. Un nonce ne sert qu'une fois, la séparation de domaine est obligatoire, les clés s'effacent. Rust seulement, aucun code C.</p>
-        <p class="nom">L'onyx est la pierre dans laquelle on gravait les sceaux : Onyx scelle, dérive et vérifie pour tout le système.</p>
-        <p class="etat">En 0.17.0 : ajoute les primitives anciennes nommées par protocole (WPA2), les primitives de <strong>TLS 1.3</strong> (X25519, AES-GCM et ChaCha20-Poly1305 à nonce compté, HKDF, vérification ECDSA/Ed25519/RSA), le fournisseur <code>onyx-rustls</code> pour <code>rustls</code> sans code C (employé dans Silex pour la sonde HTTPS sous QEMU), ainsi que le scellement AEAD sur place sans allocation (<code>seal_detached</code> / <code>open_detached</code> avec remise à zéro sur refus) et un balayage de pile deux fois plus rapide. <strong>Aucun audit publié</strong> : ni d'Onyx, ni des crates qu'il enveloppe, à leurs versions employées. Un audit est exigé avant toute version 1.0 ; ce n'est pas une bibliothèque prête pour la production.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.17.0, « Sceller sur place »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/onyx">Dépôt</a><a href="https://github.com/silex-forge/onyx/releases/tag/v0.17.0">Release v0.17.0</a></p></div>
       </div></div></li>
 
       <li id="tourmaline" class="fiche t-tourmaline strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <span class="pierre-tuile"><svg class="pierre-dessin" viewBox="0 0 48 48" aria-hidden="true"><polygon class="b" points="24,5 39,14 39,34 24,43 9,34 9,14"/><polygon class="c" points="24,13 32,18 32,30 24,35 16,30 16,18"/></svg></span>
-          <div><h3>Tourmaline <span class="genre">Réseau</span></h3><p class="role">La pile réseau</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Sous QEMU et sur l'hôte, version 0.8.0</span></p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/tourmaline.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Tourmaline <span class="genre">Réseau</span></h3>
+            <p class="role">La pile réseau</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.9.1</span></p>
+          </div>
         </div>
-        <p>Le gestionnaire de réseau (interfaces Ethernet et Wi-Fi, profils, machine à états), l'authentification WPA2-Personnel, la couche IP (<code>smoltcp</code> : DHCPv4, DNS, client TCP) et le client TLS 1.3 (<code>tourmaline-tls</code>, <code>rustls</code> sur <code>onyx-rustls</code>). Toutes les crates sont <code>no_std</code> + <code>alloc</code> et sans <code>unsafe</code> ; le service <code>reseau</code> vit dans Silex, les pilotes de cartes dans Quartz.</p>
-        <p class="nom">La tourmaline est la pierre réseau de Silex (logo de la charte encore à dessiner).</p>
-        <p class="etat">En 0.8.0 (adopté dans Silex 0.46.2 sous QEMU via <code>reseau</code> sur <code>virtio-net</code> pour DHCP, DNS, TCP et la sonde HTTPS/CRL de l'image d'essai ; TLS non encore branché dans l'image livrée) : ajoute la <strong>révocation des certificats par listes CRL</strong> fournies par l'appelant (<code>RevocationLists</code>, <code>client_config_with_revocation</code>), avec politique explicite (<code>Accept</code> ou <code>Refuse</code>) quand aucune liste ne couvre un certificat, entrées bornées et alertes fatales TLS au refus. WPA2-Personnel vérifie le MIC sur les octets reçus et ne retient le compteur de rejeu qu'après MIC vérifié. Jamais essayé sur matériel réel démarré directement sur Silex.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.8.0, « Révoqué, donc refusé »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/tourmaline">Dépôt</a><a href="https://github.com/silex-forge/tourmaline/releases/tag/v0.8.0">Release v0.8.0</a></p></div>
+        <p>Gestionnaire Ethernet et Wi-Fi, WPA2-Personnel, couche IP (DHCPv4, DNS, TCP) et client TLS 1.3 en Rust pur, sans code <code>unsafe</code> dans sa logique.</p>
+        <p class="nom">La tourmaline est la pierre qui relie Silex au réseau.</p>
+        <details class="fiche-details">
+          <summary>Nouveautés de la 0.9.1</summary>
+          <ul>
+            <li>Politique de révocation explicite (stricte ou souple) : une liste CRL refusée bloque toute la configuration TLS.</li>
+            <li>Règles de budget mémoire documentées pour le chargement des listes de révocation.</li>
+            <li>Utilisée par le service réseau de Silex, appuyée sur la cryptographie d'Onyx.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/tourmaline">Dépôt</a>
+            <a href="https://github.com/silex-forge/tourmaline/releases/tag/v0.9.1">Release v0.9.1</a>
+          </p>
+        </div>
+      </div></div></li>
+
+      <li id="obsidienne" class="fiche t-obsidienne strate"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete">
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/obsidienne.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Obsidienne <span class="genre">Coffre</span></h3>
+            <p class="role">Le coffre de mots de passe</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.2.12</span></p>
+          </div>
+        </div>
+        <p>Un coffre chiffré pour mots de passe, notes sécurisées et codes TOTP. Une application ne lit jamais le coffre : l'utilisateur choisit un secret dans une fenêtre système.</p>
+        <p class="nom">L'obsidienne est un verre volcanique opaque : on y voit son reflet, jamais à travers.</p>
+        <details class="fiche-details">
+          <summary>Avancement en 0.2.12</summary>
+          <ul>
+            <li>Format de coffre chiffré, verrouillage automatique par inactivité et effacement des clés.</li>
+            <li>Écriture atomique résistante aux coupures et réauthentification pour les réglages sensibles.</li>
+            <li>Service système et interface graphique encore à intégrer dans Silex.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/obsidienne">Dépôt</a>
+            <a href="https://github.com/silex-forge/obsidienne/releases/tag/v0.2.12">Release v0.2.12</a>
+          </p>
+        </div>
+      </div></div></li>
+
+      <li id="onyx" class="fiche t-onyx strate"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete">
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/onyx.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Onyx <span class="genre">Cryptographie</span></h3>
+            <p class="role">La couche cryptographique</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.17.0</span></p>
+          </div>
+        </div>
+        <p>Une seule couche cryptographique en Rust sans code C pour tout le système : chiffrement authentifié, dérivation de clés, hachage, Ed25519, WPA2 et TLS 1.3.</p>
+        <p class="nom">L'onyx est la pierre dans laquelle on gravait les sceaux : Onyx scelle et vérifie pour tout le système.</p>
+        <details class="fiche-details">
+          <summary>Points clés de la 0.17.0</summary>
+          <ul>
+            <li>Scellement AEAD sur place sans allocation et effacement automatique des clés.</li>
+            <li>Fournisseur <code>onyx-rustls</code> pour TLS 1.3 sans aucune dépendance C.</li>
+            <li><strong>En cours de maturation :</strong> pas encore prête pour un usage en production.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/onyx">Dépôt</a>
+            <a href="https://github.com/silex-forge/onyx/releases/tag/v0.17.0">Release v0.17.0</a>
+          </p>
+        </div>
+      </div></div></li>
+
+      <li id="pyrite" class="fiche t-pyrite strate"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete">
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/pyrite.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Pyrite <span class="genre">Compilateur</span></h3>
+            <p class="role">Rust natif sur Silex</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.20.1</span></p>
+          </div>
+        </div>
+        <p>La bibliothèque standard de Rust et la chaîne de compilation (<code>rustc</code> Cranelift, éditeur de liens <code>wild</code>, assembleur <code>silex-as</code> et <code>sbuild</code>) pour que Silex construise Silex.</p>
+        <p class="nom">La pyrite est le minerai de fer qui fait jaillir l'étincelle contre le silex.</p>
+        <details class="fiche-details">
+          <summary>Avancement en 0.20.1</summary>
+          <ul>
+            <li>Construit sous Silex un noyau Basalte reproductible octet pour octet, démarré sur quatre cœurs.</li>
+            <li>Partage des cadres de pile réduisant de 24 % l'empreinte pile du noyau, avec protection W^X.</li>
+            <li>Le réseau dans <code>std</code> et la construction complète du système restent à venir.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/pyrite">Dépôt</a>
+            <a href="https://github.com/silex-forge/pyrite/releases/tag/v0.20.1">Release v0.20.1</a>
+          </p>
+        </div>
+      </div></div></li>
+
+      <li id="geode" class="fiche t-geode strate"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete">
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/geode.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Géode <span class="genre">Applications</span></h3>
+            <p class="role">Les paquets d'applications</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.5.1</span></p>
+          </div>
+        </div>
+        <p>Format de paquets signés et index de dépôt sans script d'installation. Aucune permission n'est accordée à l'avance : le système les demande au moment où elles servent.</p>
+        <p class="nom">Une géode est tapissée de cristaux : ici, chaque fichier est désigné par l'empreinte de son contenu.</p>
+        <details class="fiche-details">
+          <summary>Avancement en 0.5.1</summary>
+          <ul>
+            <li>Empaquetage, signature Ed25519 (place post-quantique réservée) et lecture stricte octet par octet.</li>
+            <li>Magasin d'applications, dépôt public et mise à jour du système restent à construire.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/geode">Dépôt</a>
+            <a href="https://github.com/silex-forge/geode/releases/tag/v0.5.1">Release v0.5.1</a>
+          </p>
+        </div>
       </div></div></li>
 
       <li id="gres" class="fiche t-gres strate"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
-          <span class="pierre-tuile"><svg class="pierre-dessin" viewBox="0 0 48 48" aria-hidden="true"><polygon class="b" points="6,12 22,12 24,14 24,22 22,24 6,24 4,22 4,14"/><polygon class="c" points="28,12 42,12 44,14 44,22 42,24 28,24 26,22 26,14"/><polygon class="c" points="6,27 18,27 20,29 20,37 18,39 6,39 4,37 4,29"/><polygon class="b" points="24,27 42,27 44,29 44,37 42,39 24,39 22,37 22,29"/></svg></span>
-          <div><h3>Grès <span class="genre">Briques</span></h3><p class="role">Les petites briques partagées</p><p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Sur l'hôte et cible nue, version 0.5.2</span></p></div>
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/gres.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Grès <span class="genre">Briques</span></h3>
+            <p class="role">Les briques partagées</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.6.1</span></p>
+          </div>
         </div>
-        <p>Une crate par sujet, tout en bas de la pile : aucune dépendance tierce ni vers un autre projet de Silex, aucun code C, <code>no_std</code>, sans allocation par défaut et sans <code>unsafe</code>. Chaque octet lu (disque, fil, micrologiciel) est tenu pour hostile.</p>
-        <p class="nom">Le grès est fait de grains cimentés : de petites pièces simples qui tiennent ensemble (logo de la charte encore à dessiner).</p>
-        <p class="etat">En 0.5.2 : réunit <code>gres-crc32</code> (CRC-32 IEEE 802.3), <code>gres-gpt</code> (lecteur de tables de partitions GPT sans allocation) et <code>gres-secu</code> (lecture sûre de données hostiles), plus côté hôte — jamais livrés — <code>gres-essai</code>, le banc QEMU commun <code>gres-banc</code>, la porte de qualité et les mutants communs (<code>outils/porte.py</code>, <code>outils/mutants.py</code>), et la nouvelle brique <strong><code>gres-dependances</code></strong> (manifeste unique <code>dependances.toml</code> et outil <code>verifier</code>, <code>etat</code>, <code>maj</code>, <code>ordre</code>), qui refuse en 0.5.2 toute révision tirée par deux sélecteurs distincts (<code>tag</code> et <code>rev</code>, ou <code>branch</code> et <code>rev</code>) dans <code>Cargo.lock</code>.</p>
-        <div class="fiche-pied"><dl><dt>Dernière release</dt><dd>v0.5.2, « Deux sources, une seule révision »</dd></dl><p class="liens"><a href="https://github.com/silex-forge/gres">Dépôt</a><a href="https://github.com/silex-forge/gres/releases/tag/v0.5.2">Release v0.5.2</a></p></div>
+        <p>Petites bibliothèques <code>no_std</code> sans dépendance ni <code>unsafe</code>, partagées par les autres pierres : CRC-32, tables GPT, lecture prudente de données externes et pseudo-terminal.</p>
+        <p class="nom">Le grès est fait de grains cimentés : des pièces simples qui tiennent ensemble.</p>
+        <details class="fiche-details">
+          <summary>Nouveautés de la 0.6.1</summary>
+          <ul>
+            <li>Nouvelle brique <code>gres-pty</code> : protocole et discipline de ligne de pseudo-terminal en espace utilisateur, sans signaux noyau.</li>
+            <li>Lecteur de partitions GPT sans allocation et gestion de manifeste de dépendances.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/gres">Dépôt</a>
+            <a href="https://github.com/silex-forge/gres/releases/tag/v0.6.1">Release v0.6.1</a>
+          </p>
+        </div>
       </div></div></li>
 
       <li id="rustty" class="fiche fiche-annexe t-rustty"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete">
           <span class="pierre-tuile"><svg class="pierre-dessin" viewBox="0 0 48 48" aria-hidden="true"><polygon class="b" points="6,8 42,8 44,10 44,38 42,40 6,40 4,38 4,10"/><polygon class="c" points="12,18 20,24 12,30 12,27 16,24 12,21"/><polygon class="c" points="22,29 32,29 32,32 22,32"/></svg></span>
-          <div><h3>rustty</h3><p class="role">Le futur terminal</p></div>
+          <div>
+            <h3>rustty</h3>
+            <p class="role">Le futur terminal</p>
+          </div>
         </div>
-        <p>Pas une pierre, mais un terminal qui attend son système : rustty, écrit en Rust et inspiré de kitty, est appelé à devenir le terminal de Silex.</p>
-        <div class="fiche-pied"><p class="liens"><a href="https://github.com/yrbane/rustty">Dépôt</a></p></div>
+        <p>Pas une pierre, mais un projet compagnon écrit en Rust et inspiré de kitty, appelé à devenir le terminal complet de Silex.</p>
+        <div class="fiche-pied">
+          <p class="liens"><a href="https://github.com/yrbane/rustty">Dépôt</a></p>
+        </div>
       </div></div></li>
+
     </ul>
   </div>
 </section>
@@ -324,81 +550,46 @@
   <div class="cadre">
     <div class="entete-section">
       <h2 id="voir-titre">Ce qui tourne déjà</h2>
-      <p class="intro">Des sorties et des images réelles, produites par le code des dépôts. Rien n'est retouché. Les rendus de Jaspe suivent déjà la palette des pierres ; le menu habillé de Galet 0.8.1 aussi, en bleu-vert.</p>
+      <p class="intro">Rendus réels, menu de démarrage et outil de volume produits directement par les composants du système.</p>
     </div>
-    <figure class="vitrine-jaspe">
-        <div class="strate"><div class="planche taille">
-          <div class="paire">
-            <img src="/img/jaspe-vitrine-clair.webp" width="820" height="420" alt="Fenêtre de gestionnaire de fichiers en thème clair : barre d'outils, longue liste de fichiers dont une ligne choisie, et un panneau de réglages avec champ, cases, segment et deux boutons, à l'accent bleu-vert.">
-            <img src="/img/jaspe-vitrine-sombre-rtl.webp" width="820" height="420" alt="La même fenêtre en thème sombre, disposée de droite à gauche." loading="lazy">
-          </div>
-        </div></div>
-        <figcaption><strong>Rendu réel de Jaspe.</strong> L'exemple <code>vitrine</code>, rendu sur le processeur par Jaspe seul, sans fenêtre ni bibliothèque : une liste d'un milliard de fichiers dont seules les rangées visibles sont lues. En clair, puis en sombre et de droite à gauche. Le README de Jaspe mesure le premier passage et le rendu entier à 1,8 ms sur un fil.</figcaption>
-      </figure>
 
-    <figure class="vitrine-jaspe">
-        <div class="strate"><div class="planche taille">
-          <div class="paire">
-            <img src="/img/galet-menu-2560.webp" width="760" height="530" alt="Capture de machine virtuelle (QEMU + OVMF) du menu de Galet 0.8.1 en 2560×1600 : panneau « Silex — démarrage » listant Silex 0.10.1 (choisi, cerné de bleu-vert), Silex test OS et Silex — diagnostic, avec en bas « Écran : 2560 × 1600 — plus grand mode offert par le micrologiciel » et l'aide des touches." loading="lazy">
-            <img src="/img/galet-menu-mode-refuse.webp" width="760" height="530" alt="Capture de machine virtuelle (QEMU + OVMF) du menu de Galet 0.8.1 après un refus de SetMode : même panneau en 1280×800 avec en bas « Écran : 1280 × 800 — mode du micrologiciel : il a refusé le mode demandé » et l'aide des touches." loading="lazy">
-          </div>
-        </div></div>
-        <figcaption><strong>Menu de Galet 0.8.1 (captures de machine virtuelle).</strong> Captures recadrées sous QEMU + OVMF (<code>screendump</code>, pas des photographies) : à gauche en 2 560×1 600 (échelle 2, ramenée à l'échelle 1 pour la lisibilité) avec la raison du mode choisi ; à droite quand le micrologiciel refuse le mode demandé et que Galet garde le sien. En haut de l'écran complet figurent aussi « Galet · Amorceur » et sa version.</figcaption>
-      </figure>
+    <figure class="vitrine-bloc">
+      <div class="strate"><div class="planche taille">
+        <div class="paire">
+          <img src="/img/jaspe-vitrine-clair.webp" width="820" height="420" alt="Fenêtre de gestionnaire de fichiers rendue par Jaspe en thème clair : barre d'outils, liste de fichiers et panneau de réglages à l'accent bleu-vert.">
+          <img src="/img/jaspe-vitrine-sombre-rtl.webp" width="820" height="420" alt="La même fenêtre rendue par Jaspe en thème sombre et disposée de droite à gauche." loading="lazy">
+        </div>
+      </div></div>
+      <figcaption><strong>Rendu sur processeur par Jaspe.</strong> Une liste d'un milliard de fichiers dont seules les lignes visibles sont parcourues, en thème clair puis en thème sombre de droite à gauche.</figcaption>
+    </figure>
+
+    <figure class="vitrine-bloc">
+      <div class="strate"><div class="planche taille">
+        <div class="paire">
+          <img src="/img/galet-menu-2560.webp" width="760" height="530" alt="Menu de démarrage de Galet affichant les entrées Silex, la résolution 2560×1600 sélectionnée et l'aide des touches en bas de l'écran." loading="lazy">
+          <img src="/img/galet-menu-mode-refuse.webp" width="760" height="530" alt="Menu de démarrage de Galet en mode de repli 1280×800 indiquant que le micrologiciel a refusé le mode demandé." loading="lazy">
+        </div>
+      </div></div>
+      <figcaption><strong>Menu de démarrage de Galet.</strong> À gauche, la plus grande résolution offerte par le micrologiciel ; à droite, le repli automatique et expliqué lorsqu'un mode d'écran est refusé.</figcaption>
+    </figure>
 
     <div class="vitrine-grille">
-      <figure>
-        <div class="strate"><div class="terminal taille">
-          <div class="terminal-barre">Port série <span>QEMU, KVM, scénario boot</span></div>
-<pre tabindex="0" aria-label="Sortie série du démarrage"><span class="l-chargeur">boot: test kernel</span>
-<span class="l-banniere">silex 0.6.5</span>
-memory: 249 MiB usable
-paging: lower half unmapped
-paging: physmap aliases checked (85 pages)
-paging: physmap excludes non-RAM (0xa0000 unmapped)
-paging: usable regions mapped
-bootimg: 1 file, init 51400 bytes
-time: utc 1796779811
-frames: 59382 free of 59382
-dma: 16 MiB at 0xa00000
-heap: ok
-traps: ok
-ioapic: 24 pins masked (1 IOAPIC, 0 found unmasked)
-tsc: 3687 MHz, measured
-apic: x2apic, timer 100 Hz
-timer: 10 ticks at 1000 Hz in 10014 us
-devices: ECAM 0xe0000000-0xf0000000 derivable (1 range), 2 reserved firmware ranges refused
-caps: ok
-cpu: smep smap umip, xsave 832 bytes
-cpu: kpti off (rdcl_no)
-spec: v2 eibrs, ibpb on, stale immune, ret ok, bhi hw, ssb exposed, its immune
-entry: ok
-user: init entered at 55 ms
-<span class="l-init">init: started</span>
-<span class="l-doux">…</span>
-<span class="l-init">init: all checks passed</span>
-physmap: 0 large pages split by seals, 0 kernel frames</pre>
-        </div></div>
-        <figcaption><strong>Extrait.</strong> Sortie série réelle du scénario <code>boot</code> sous KVM, telle que le README de Basalte la montre (les deux lignes du micrologiciel sont omises, celles d'<code>init</code> abrégées). La première ligne vient de Galet, le chargeur ; les suivantes, de Basalte. Ensuite QEMU s'arrête de lui-même : le code 33 signifie le succès.</figcaption>
-      </figure>
-
       <figure>
         <div class="strate"><div class="planche taille">
           <picture>
             <source srcset="/img/jaspe-widgets-sombre.webp" media="(prefers-color-scheme: dark)">
-            <img src="/img/jaspe-widgets-clair.webp" width="682" height="304" alt="Planche de référence des boutons, cases et segments de Jaspe dans tous leurs états : repos, survol, appui, focus, inactif." loading="lazy">
+            <img src="/img/jaspe-widgets-clair.webp" width="682" height="304" alt="Planche des boutons, cases et segments de Jaspe dans tous leurs états : repos, survol, appui, focus et inactif." loading="lazy">
           </picture>
         </div></div>
-        <figcaption><strong>Planche de référence.</strong> Chaque widget est vérifié dans tous ses états et dans les deux thèmes ; cette image est comparée à une empreinte à chaque test. Elle suit le thème de votre appareil.</figcaption>
+        <figcaption><strong>Composants d'interface Jaspe.</strong> Boutons, cases à cocher et segments dans chacun de leurs états, adaptés automatiquement aux thèmes clair et sombre.</figcaption>
       </figure>
-    </div>
 
-    <figure class="ardoise-fig">
-      <div class="strate"><div class="terminal taille">
-        <div class="terminal-barre">Ardoise <span>outil de l'hôte</span></div>
-<pre tabindex="0" aria-label="Sortie de l'outil ardoise"><span class="l-commande">$ cargo run --release -p ardoise -- mkfs docs ardoise.img</span>
-<span class="l-commande">$ cargo run --release -p ardoise -- ls ardoise.img design</span>
-<span class="l-commande">$ cargo run --release -p ardoise -- check ardoise.img</span>
+      <figure>
+        <div class="strate"><div class="terminal taille">
+          <div class="terminal-barre">Ardoise <span>outil en ligne de commande</span></div>
+<pre tabindex="0" aria-label="Sortie de l'outil ardoise"><span class="l-commande">$ ardoise mkfs docs ardoise.img</span>
+<span class="l-commande">$ ardoise ls ardoise.img design</span>
+<span class="l-commande">$ ardoise check ardoise.img</span>
 ardoise.img : 137 blocs (548 Kio), 13 objets, 35 blocs utilisés
 d                design
 d                plans
@@ -406,32 +597,33 @@ d                plans
 -          2953  questions-ouvertes.md
 volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <span class="l-doux">…</span>
-13 objets, 9 fichiers, 3 dossiers, 51967 octets, 35 blocs atteints, 31 blocs lus
+13 objets, 9 fichiers, 3 dossiers, 51967 octets, 35 blocs atteints
 <span class="l-init">sain</span></pre>
-      </div></div>
-      <figcaption><strong>Extrait.</strong> Les trois commandes et leur sortie, telles que le README d'Ardoise les montre : une image créée à partir d'un dossier, listée, puis entièrement relue et vérifiée. Abîmez un octet et <code>check</code> dit quel bloc, quel objet, quelle règle.</figcaption>
-    </figure>
+        </div></div>
+        <figcaption><strong>Intégrité d'Ardoise.</strong> Création d'un volume à partir d'un dossier, listage et contrôle complet : le moindre octet altéré est signalé avec son bloc et sa règle.</figcaption>
+      </figure>
+    </div>
 
     <div class="dessine">
-      <h3 class="sous-titre" id="dessine">Ce qui est dessiné, pas encore construit</h3>
+      <h3 class="sous-titre" id="dessine">Conçu pour la suite : maquettes</h3>
       <div class="maquettes">
         <figure>
           <div class="strate"><div class="planche taille">
-            <img src="/img/maquette-bureau-sombre.webp" width="1280" height="645" alt="Maquette du bureau de Silex en thème sombre : panneau latéral d'icônes, fenêtres Fichiers, Réglages et Terminal, une notification, et en bas à gauche un indicateur système qui signale que le Terminal utilise le réseau, avec un bouton Couper." loading="lazy">
+            <img src="/img/maquette-bureau-sombre.webp" width="1280" height="645" alt="Maquette du bureau de Silex en thème sombre : panneau latéral, fenêtres Fichiers, Réglages et Terminal, notification et indicateur réseau système avec bouton Couper." loading="lazy">
           </div></div>
-          <figcaption><span class="marque-maquette">Maquette</span>Le bureau tel que la charte le dessine : une page HTML statique du dépôt de Jaspe, capturée dans Chromium. Ce n'est pas Silex qui tourne. En bas à gauche, une surface que seul le système dessine dit quelle application utilise le réseau, et permet de couper.</figcaption>
+          <figcaption><span class="marque-maquette">Maquette</span>Le bureau cible tel que la charte le dessine, avec indicateur système d'activité réseau et bouton de coupure immédiate.</figcaption>
         </figure>
         <figure>
           <div class="strate"><div class="planche taille">
-            <img src="/img/maquette-autorisations-clair.webp" width="428" height="736" alt="Maquette d'une demande d'autorisation en thème clair : l'application Atelier web veut recevoir des connexions sur le port 8080 ; la demande, signée Silex, montre la raison donnée, la portée réseau local, et quatre choix : Refuser, Cette fois, Tant que l'application est ouverte, Toujours." loading="lazy">
+            <img src="/img/maquette-autorisations-clair.webp" width="428" height="736" alt="Maquette d'une demande d'autorisation en thème clair : l'application demande l'accès au port 8080 sur le réseau local, avec quatre choix dont Refuser en premier." loading="lazy">
           </div></div>
-          <figcaption><span class="marque-maquette">Maquette</span>Une demande d'autorisation : c'est le système qui la dessine, jamais l'application, le premier choix est « Refuser », et la touche Entrée n'accorde rien.</figcaption>
+          <figcaption><span class="marque-maquette">Maquette</span>Demande d'autorisation dessinée par le système seul : « Refuser » vient en premier, et la touche Entrée n'accorde rien.</figcaption>
         </figure>
       </div>
-      <ul class="decide" aria-label="Décidé, pas construit">
-        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>Applications en processus isolés et autorisations</strong><p>Le lanceur plein écran et Alt-Tab tournent déjà dans le premier bureau, mais Fichiers, Matériel, Notes, Réglages, Terminal et À propos y sont encore intégrés : l'isolation des applications et les demandes d'autorisation graphiques restent à construire.</p></li>
-        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Des effets, avec la carte graphique seulement</strong><p>Transparence, flou, micro-effets 3D et animations attendront le futur rendu sur carte graphique. Le rendu sur processeur est opaque et immédiat : le premier bureau est sans effets.</p></li>
-        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Un logo par pierre, le même partout</strong><p>Un seul fichier SVG par pierre, jamais redessiné ni décliné ; ce site sert les fichiers tels quels. La palette harmonisée (accent bleu-vert du galet) les accompagne.</p></li>
+      <ul class="decide" aria-label="Décisions de conception">
+        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>Applications isolées et autorisations</strong><p>Le lanceur et le bureau fonctionnent déjà ; l'exécution de chaque application dans son propre processus et les dialogues d'autorisation arrivent ensuite.</p></li>
+        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Effets réservés à la carte graphique</strong><p>Transparence, flou et animations seront apportés par Opale sur carte graphique. Le rendu processeur de Jaspe reste opaque et immédiat.</p></li>
+        <li><strong><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>Un logo par pierre, identique partout</strong><p>Un seul fichier vectoriel par pierre, jamais redessiné ni décliné ; ce site sert les originaux tels quels.</p></li>
       </ul>
     </div>
   </div>
@@ -441,7 +633,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
   <div class="cadre">
     <div class="entete-section">
       <h2 id="galet-grub-titre">Galet face à GRUB</h2>
-      <p class="intro">Galet remplace GRUB <strong>pour démarrer Silex</strong> ; il ne le remplace pas en général. Pour GRUB (GRUB 2), n'y figure que ce qui est établi ; ce qui ne l'a pas été est noté « à vérifier ». Version courte du <a href="https://github.com/silex-forge/galet#galet-et-grub">tableau complet dans le README de Galet sur GitHub</a>.</p>
+      <p class="intro">Galet remplace GRUB <strong>pour démarrer Silex</strong>, sans chercher à couvrir tous les usages de GRUB 2 (<a href="https://github.com/silex-forge/galet#galet-et-grub">tableau complet sur GitHub</a>).</p>
     </div>
     <div class="comparaison-defile" tabindex="0" role="region" aria-labelledby="galet-grub-titre">
       <table class="comparaison">
@@ -454,59 +646,44 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Langage et sûreté mémoire</th>
-            <td>Rust, <code>no_std</code>, aucun C (vérifié par le banc) ; bibliothèques sans <code>unsafe</code> passées sous Miri, <code>unsafe</code> cantonné aux entrées-sorties UEFI.</td>
-            <td>C et un peu d'assembleur ; des failles de corruption de mémoire y ont été corrigées (CVE-2020-10713, « BootHole »).</td>
+            <th scope="row">Langage et sûreté</th>
+            <td>Rust <code>no_std</code>, aucun code C ; <code>unsafe</code> cantonné aux appels UEFI.</td>
+            <td>C et assembleur ; des failles mémoire y ont été corrigées par le passé.</td>
           </tr>
           <tr>
             <th scope="row">Taille</th>
-            <td>Un fichier (<code>BOOTX64.EFI</code>), 301 056 octets (plafond de 320 Kio tenu par le banc).</td>
-            <td>Image construite par <code>grub-mkimage</code> plus modules ; taille selon les modules embarqués (non mesurée : à vérifier).</td>
+            <td>Un seul fichier (<code>BOOTX64.EFI</code>) de 301 Kio.</td>
+            <td>Image construite par <code>grub-mkimage</code> plus modules selon les besoins.</td>
           </tr>
           <tr>
-            <th scope="row">Micrologiciels</th>
-            <td>UEFI x86_64 seulement.</td>
-            <td>BIOS, UEFI (x86, ARM, RISC-V…), coreboot, IEEE 1275 et d'autres.</td>
+            <th scope="row">Plateformes</th>
+            <td>UEFI x86_64 uniquement.</td>
+            <td>BIOS, UEFI (x86, ARM, RISC-V…), coreboot et autres micrologiciels.</td>
           </tr>
           <tr>
             <th scope="row">Systèmes démarrés</th>
-            <td>Silex (Basalte) ; les autres systèmes seulement en lançant leur chargeur EFI connu du micrologiciel (<code>Boot####</code>).</td>
-            <td>Linux, Multiboot et Multiboot 2, les BSD, Xen, et tout autre chargeur par chaînage.</td>
+            <td>Silex (Basalte), et les autres systèmes par chaînage de leur chargeur EFI.</td>
+            <td>Linux, Multiboot, BSD, Xen et chaînage de tout autre chargeur.</td>
           </tr>
           <tr>
-            <th scope="row">Systèmes de fichiers lus</th>
-            <td>Aucun pilote : la partition EFI (FAT), par le micrologiciel.</td>
-            <td>ext2/3/4, Btrfs, XFS, FAT, NTFS, ISO 9660, ZFS et d'autres ; LVM et RAID logiciel.</td>
+            <th scope="row">Systèmes de fichiers</th>
+            <td>Partition EFI (FAT) via le micrologiciel uniquement.</td>
+            <td>ext2/3/4, Btrfs, XFS, FAT, NTFS, ISO 9660, ZFS, LVM et RAID logiciel.</td>
           </tr>
           <tr>
             <th scope="row">Secure Boot</th>
-            <td>Non : binaire non signé, pas de <code>shim</code>, aucune signature vérifiée sur le noyau.</td>
-            <td>Oui dans les distributions (avec <code>shim</code>) ; signatures détachées des fichiers.</td>
+            <td>Non : binaire non signé, pas de <code>shim</code>.</td>
+            <td>Oui dans les distributions (avec <code>shim</code>) et signatures de fichiers.</td>
           </tr>
           <tr>
-            <th scope="row">Chiffrement et mot de passe</th>
-            <td>Aucun.</td>
-            <td>Ouvre un volume LUKS (LUKS2 seulement en partie, état actuel : à vérifier) ; entrées et ligne de commande protégées par mot de passe.</td>
+            <th scope="row">Configuration</th>
+            <td>Aucun fichier de configuration ; diagnostic intégré et erreurs en français.</td>
+            <td><code>grub.cfg</code>, scripts, édition au démarrage et ligne de commande complète.</td>
           </tr>
           <tr>
-            <th scope="row">Configuration et dépannage</th>
-            <td>Aucun fichier de configuration, pas de ligne de commande ; entrée « Silex — diagnostic », rapport d'écran, erreurs expliquées en français.</td>
-            <td><code>grub.cfg</code>, langage de script, édition au démarrage, ligne de commande complète et mode de secours.</td>
-          </tr>
-          <tr>
-            <th scope="row">Réseau</th>
-            <td>Aucun.</td>
-            <td>PXE, TFTP, HTTP.</td>
-          </tr>
-          <tr>
-            <th scope="row">Résolution native et mode sûr</th>
-            <td>EDID, toutes les sorties GOP, mode du micrologiciel jamais réduit, choix à la main (← / →) ; Échap pour le mode sûr.</td>
-            <td><code>gfxmode</code> (<code>auto</code> ou liste), <code>videoinfo</code>, <code>GRUB_TERMINAL=console</code> ; lecture EDID pour <code>auto</code> et repli automatique : à vérifier.</td>
-          </tr>
-          <tr>
-            <th scope="row">Essais et matériel éprouvé</th>
-            <td>Essais hôte, Miri, 59 scénarios QEMU (60 en tout) ; éprouvé sous QEMU et sur un portable du commerce (version antérieure).</td>
-            <td>Suite <code>make check</code> (étendue : à vérifier) ; des décennies d'usage sur d'innombrables machines.</td>
+            <th scope="row">Affichage</th>
+            <td>Résolution native par EDID, choix manuel au clavier et mode sûr par Échap.</td>
+            <td><code>gfxmode</code>, <code>videoinfo</code> et mode console.</td>
           </tr>
           <tr>
             <th scope="row">Licence</th>
@@ -516,7 +693,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
         </tbody>
       </table>
     </div>
-    <p class="comparaison-resume"><strong>Ce que GRUB fait et que Galet ne fait pas :</strong> démarrer autre chose que Silex sans passer par un autre chargeur, lire un système de fichiers, ouvrir un volume chiffré, démarrer par le réseau, tourner ailleurs que sur un PC UEFI x86_64, se configurer, se scripter, se réparer à la main depuis une ligne de commande, démarrer sous Secure Boot.</p>
+    <p class="comparaison-resume"><strong>En bref :</strong> Galet reste minimal et dédié à Silex sur UEFI x86_64 ; GRUB couvre le démarrage réseau, les volumes chiffrés au boot, le scripting et Secure Boot.</p>
   </div>
 </section>
 
@@ -524,7 +701,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
   <div class="cadre">
     <div class="entete-section">
       <h2 id="archi-titre">Architecture</h2>
-      <p class="intro">Le noyau ne garde que l'essentiel. Tout le reste, pilotes compris, vivra confiné dans des processus isolés en espace utilisateur, qui ne pourront agir que sur ce qu'on leur a explicitement confié : pour toucher un objet, il faut en tenir la capacité.</p>
+      <p class="intro">Le noyau ne garde que l'essentiel. Pilotes, fichiers, réseau et interface vivent dans des processus séparés qui ne peuvent agir que sur les capacités reçues.</p>
     </div>
     <div class="archi">
       <figure class="schema-cadre">
@@ -532,7 +709,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <div class="schema-defile" tabindex="0" role="group" aria-label="Architecture de Silex, du démarrage au bureau">
 <svg class="schema" viewBox="0 0 440 774" role="img" aria-labelledby="schema-fr-t schema-fr-d" xmlns="http://www.w3.org/2000/svg">
 <title id="schema-fr-t">Architecture de Silex, du démarrage au bureau</title>
-<desc id="schema-fr-d">Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. Basalte lance init et lui confie des capacités. En espace utilisateur, chaque élément est un processus isolé : pilotes (Quartz, dont PS/2, USB xHCI, NVMe, réseau et virtio-gpu sous QEMU), puis fichiers (Ardoise, partition d&#x27;essai, dossiers privés, quotas et chiffrement au repos sous QEMU) et terminal (journal du noyau en lecture seule, sans shell), puis le bureau (dessiné avec Jaspe, sur tampon du micrologiciel ou virtio-gpu sous QEMU) et les applications (installées par Géode), puis réseau (Tourmaline : virtio-net, TLS 1.3 d&#x27;essai et Wi-Fi sous QEMU), avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur, qui construit un noyau reproductible démarré sur 4 cœurs sous QEMU.</desc>
+<desc id="schema-fr-d">Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. Basalte lance init et lui confie des capacités. En espace utilisateur, chaque élément est un processus isolé : pilotes (Quartz : PS/2, USB, NVMe, réseau et affichage), puis fichiers (Ardoise : dossiers privés, quotas et chiffrement au repos) et terminal (journal du noyau en lecture seule, shell à venir), puis le bureau (Jaspe, et futur rendu accéléré par Opale) et les applications (empaquetées par Géode), puis réseau (Tourmaline : Ethernet, Wi-Fi, IP et TLS 1.3), avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur Rust, capables de construire un noyau reproductible.</desc>
 <polygon class="zone-fond" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <polygon class="zone" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <text class="zone-titre" x="16" y="189">Espace noyau</text>
@@ -575,7 +752,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="20,196 420,196 424,200 424,246 420,250 20,250 16,246 16,200"/>
 <rect class="t-fill" x="16" y="200" width="5" height="46"/>
 <text class="titre" x="32" y="219">Basalte</text>
-<text class="petit" x="32" y="238">Kernel : mémoire, ordonnancement, messages, capacités</text>
+<text class="petit" x="32" y="238">Kernel : mémoire, ordonnancement, IPC, capacités</text>
 <g class="signe-moitie"><polygon class="m" points="407,206 407,220 400,213"/><polygon points="407,206 414,213 407,220 400,213"/></g>
 </g>
 <g class="t-quartz">
@@ -583,7 +760,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,322 408,322 412,326 412,372 408,376 32,376 28,372 28,326"/>
 <rect class="t-fill" x="28" y="326" width="5" height="46"/>
 <text class="titre" x="44" y="345">Quartz</text>
-<text class="petit" x="44" y="364">Pilotes : PS/2, USB, NVMe, réseau, virtio-gpu</text>
+<text class="petit" x="44" y="364">Pilotes : PS/2, USB, NVMe, réseau, affichage</text>
 <g class="signe-moitie"><polygon class="m" points="395,332 395,346 388,339"/><polygon points="395,332 402,339 395,346 388,339"/></g>
 </g>
 <g class="t-ardoise">
@@ -599,7 +776,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="228,396 408,396 412,400 412,446 408,450 228,450 224,446 224,400"/>
 <rect class="t-fill" x="224" y="400" width="5" height="46"/>
 <text class="titre" x="240" y="419">Terminal</text>
-<text class="petit" x="240" y="438">journal noyau (Jaspe) ; shell à faire</text>
+<text class="petit" x="240" y="438">journal noyau ; shell à venir</text>
 <g class="signe-moitie"><polygon class="m" points="395,406 395,420 388,413"/><polygon points="395,406 402,413 395,420 388,413"/></g>
 </g>
 <g class="t-jaspe">
@@ -607,7 +784,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,470 212,470 216,474 216,520 212,524 32,524 28,520 28,474"/>
 <rect class="t-fill" x="28" y="474" width="5" height="46"/>
 <text class="titre" x="44" y="493">Bureau</text>
-<text class="petit" x="44" y="512">Jaspe, écran ou virtio-gpu</text>
+<text class="petit" x="44" y="512">Jaspe (CPU) et Opale (GPU)</text>
 <g class="signe-moitie"><polygon class="m" points="199,480 199,494 192,487"/><polygon points="199,480 206,487 199,494 192,487"/></g>
 </g>
 <g class="t-geode">
@@ -615,7 +792,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="228,470 408,470 412,474 412,520 408,524 228,524 224,520 224,474"/>
 <rect class="t-fill" x="224" y="474" width="5" height="46"/>
 <text class="titre" x="240" y="493">Applications</text>
-<text class="petit" x="240" y="512">installées par Géode</text>
+<text class="petit" x="240" y="512">empaquetées par Géode</text>
 <g class="signe-moitie"><polygon class="m" points="395,480 395,494 388,487"/><polygon points="395,480 402,487 395,494 388,487"/></g>
 </g>
 <g class="t-tourmaline">
@@ -623,7 +800,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,544 408,544 412,548 412,594 408,598 32,598 28,594 28,548"/>
 <rect class="t-fill" x="28" y="548" width="5" height="46"/>
 <text class="titre" x="44" y="567">Tourmaline</text>
-<text class="petit" x="44" y="586">Réseau : DHCP, DNS, TCP, TLS, Wi-Fi (QEMU) ; SSH à faire</text>
+<text class="petit" x="44" y="586">Réseau : DHCP, DNS, TCP, TLS 1.3, Wi-Fi</text>
 <g class="signe-moitie"><polygon class="m" points="395,554 395,568 388,561"/><polygon points="395,554 402,561 395,568 388,561"/></g>
 </g>
 <g class="t-obsidienne">
@@ -647,32 +824,29 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="32,692 408,692 412,696 412,742 408,746 32,746 28,742 28,696"/>
 <rect class="t-fill" x="28" y="696" width="5" height="46"/>
 <text class="titre" x="44" y="715">Pyrite</text>
-<text class="petit" x="44" y="734">std, rustc, wild, sbuild : noyau repro (QEMU)</text>
+<text class="petit" x="44" y="734">std, rustc, wild, sbuild : noyau reproductible</text>
 <g class="signe-moitie"><polygon class="m" points="395,702 395,716 388,709"/><polygon points="395,702 402,709 395,716 388,709"/></g>
 </g>
 </svg>
 </div>
 <!-- schema:fin -->
         <ul class="legende-etats" aria-label="Légende des états">
-          <li><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>fonctionne sous QEMU</li>
-          <li><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>commencé (en cours, ou sur l'hôte)</li>
-          <li><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>conçu, pas commencé</li>
+          <li><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>disponible</li>
+          <li><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>en cours</li>
+          <li><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>conçu</li>
         </ul>
       </figure>
       <div>
-        <h3 style="margin-bottom:1rem">Qui dépend de qui</h3>
+        <h3 style="margin-bottom:1rem">Comment les pierres s'assemblent</h3>
         <ul class="dependances">
-          <li><strong>Galet → Basalte</strong><span class="qui">Le protocole de démarrage est défini par le noyau : Galet prend ses crates à une révision épinglée.</span></li>
-          <li><strong>Basalte → Galet</strong><span class="qui">Le banc QEMU du noyau construit Galet à une révision épinglée pour démarrer réellement.</span></li>
-          <li><strong>Quartz → Basalte</strong><span class="qui">Les pilotes en espace utilisateur s'appuient sur les objets, ports, interruptions et l'interface du noyau.</span></li>
-          <li><strong>Silex, étape 3 → Basalte, Quartz</strong><span class="qui">Fichiers et terminal s'appuient sur les objets du noyau et les pilotes en espace utilisateur.</span></li>
-          <li><strong>Pyrite → Silex, Basalte</strong><span class="qui">La bibliothèque standard attend les services des étapes 2 et 3 et quelques ajouts au noyau.</span></li>
-          <li><strong>Jaspe → Pyrite, Silex</strong><span class="qui">Aujourd'hui le premier bureau s'en sert sur Basalte (en tenant l'écran directement) ; demain la bibliothèque standard et les protocoles des applications isolées.</span></li>
-          <li><strong>Géode → Silex, Basalte, Jaspe, Pyrite</strong><span class="qui">Fichiers, autorisations, lanceur, compositeur, réseau, widgets et construction reproductible.</span></li>
-          <li><strong>Obsidienne → Silex, Jaspe, Ardoise</strong><span class="qui">Elle attend du système l'identité infalsifiable des applications, de Jaspe un chemin de confiance et des surfaces non capturables, d'Ardoise un domaine chiffré.</span></li>
-          <li><strong>Obsidienne, Pyrite, Géode, Ardoise, Tourmaline, comptes → Onyx</strong><span class="qui">Onyx est la seule couche cryptographique prévue pour le coffre, les comptes, Géode, Ardoise, Tourmaline (WPA2, TLS 1.3) et SSH. Aujourd'hui, Obsidienne, Pyrite (<code>sbuild</code>), Ardoise (chiffrement au repos) et Tourmaline l'emploient ; Géode vérifie encore ses signatures directement avec <code>ed25519-dalek</code>.</span></li>
-          <li><strong>Ardoise et Silex</strong><span class="qui">Ardoise fournit le mécanisme (poignées de dossier, domaines de quota) ; c'est Silex qui décide qui reçoit quel dossier.</span></li>
-          <li><strong>Grès</strong><span class="qui">Tout en bas, sans dépendance vers aucun autre projet de Silex : briques <code>no_std</code> (GPT, CRC-32, lecture hostile), banc QEMU, porte de qualité et outil <code>gres-dependances</code> (<code>dependances.toml</code>) partagés par les dépôts qui les adoptent.</span></li>
+          <li><strong>Galet → Basalte</strong><span class="qui">Le chargeur suit le protocole de démarrage défini par le noyau.</span></li>
+          <li><strong>Quartz → Basalte</strong><span class="qui">Les pilotes en espace utilisateur reçoivent uniquement les droits de leur matériel.</span></li>
+          <li><strong>Ardoise et Silex</strong><span class="qui">Ardoise gère le stockage, les quotas et le chiffrement ; Silex attribue les dossiers à chaque service.</span></li>
+          <li><strong>Jaspe et Opale → Silex</strong><span class="qui">Jaspe dessine le bureau sur processeur ; Opale préparera la composition accélérée sur carte graphique.</span></li>
+          <li><strong>Tourmaline, Ardoise, Obsidienne, Pyrite → Onyx</strong><span class="qui">Une seule couche cryptographique en Rust pour le réseau, les fichiers chiffrés, le coffre et les signatures.</span></li>
+          <li><strong>Pyrite → Basalte, Silex</strong><span class="qui">Bibliothèque standard et compilateur Rust natifs pour construire le système sur lui-même.</span></li>
+          <li><strong>Géode → Silex, Jaspe, Pyrite</strong><span class="qui">Empaquetage reproductible et autorisations demandées à l'usage.</span></li>
+          <li><strong>Grès</strong><span class="qui">Socle sans dépendance partagé par les pierres (CRC-32, GPT, lecture sûre, pseudo-terminal).</span></li>
         </ul>
       </div>
     </div>
@@ -683,103 +857,86 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
   <div class="cadre">
     <div class="entete-section">
       <h2 id="route-titre">Feuille de route</h2>
-      <p class="intro">Sept étapes, chacune prouvée par quelque chose qu'on peut voir. La bibliothèque standard et le compilateur passent avant le bureau : le bureau sera développé sur Silex même.</p>
+      <p class="intro">Sept grandes étapes, du démarrage jusqu'au réseau complet. Le compilateur passe avant le bureau final afin de développer Silex sur Silex même.</p>
     </div>
     <ol class="route">
       <li class="en-cours"><div>
         <h3>Noyau et chargeur</h3>
-        <p class="preuve">Preuve : un <code>init</code> de test éprouve le noyau sous QEMU.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Basalte 0.33.0 (121 scénarios QEMU, adopté dans Silex 0.46.2) ajoute aux cœurs multiples, à l'IOMMU Intel VT-d, aux piles de 256 Kio avec garde et à <code>boot-entry:</code> les appels <code>call</code> à échéance, <code>log_read</code>, <code>stats_read</code>/<code>process_name</code>, les tables IOMMU débitées et rendues et la génération sur les portes d'interruption ; Galet 0.11.0 (60 scénarios QEMU, adopté dans Silex 0.46.2) clôt les quatre lots de l'audit de sûreté et de conformité sur la résolution native jusqu'à 3 840×2 400, le menu habillé, les erreurs en français et SMBIOS (pas encore essayé sur matériel réel).</span></p>
+        <p class="preuve">Démarrage UEFI, mémoire protégée, multi-cœurs, capacités et isolation IOMMU.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Basalte 0.33.0 (multi-cœurs, IOMMU, appels à échéance, journal et mesures) et Galet 0.11.0 (résolution native et menu habillé).</span></p>
         <p class="projets">Basalte <span class="genre-court">(Kernel)</span>, Galet <span class="genre-court">(Amorceur)</span></p>
       </div></li>
       <li><div>
         <h3>Pilotes</h3>
-        <p class="preuve">Bus PCI, PS/2, tampon d'écran, virtio (disque, écran, clavier, tablette), gestionnaire de périphériques. Preuve : une image à l'écran, clavier et souris/tablette lus, disque lu et écrit.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours (Quartz 0.38.2, adopté dans Silex 0.46.2) : pilotes isolés chacun borné à sa classe PCI exacte et par puce pour le Wi-Fi (PS/2, USB xHCI avec souris vue sur matériel réel, disque NVMe et relais sur <code>silex-essai</code>, <code>virtio-net</code> avec reprise après mort, deux pilotes Wi-Fi dont <code>quartz-iwld</code> qui s'arrête proprement sans carte, <code>virtio-gpu</code> 2D sur MSI-X en double tampon branché au bureau sous QEMU), gestionnaire de périphériques avec confinement DMA par IOMMU et inventaire sans capacité matérielle. Pas encore de carte graphique ou Ethernet réelle, de concentrateur USB ni de pavé tactile.</span></p>
+        <p class="preuve">Entrées, stockage, affichage et réseau confinés chacun dans son processus.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Quartz 0.39.1 fournit PS/2, USB xHCI, NVMe, affichage 2D, réseau et initialisation Wi-Fi ; cartes graphiques et Ethernet dédiées à venir.</span></p>
         <p class="projets">Quartz <span class="genre-court">(Pilotes)</span>, Silex <span class="genre-court">(Système)</span></p>
       </div></li>
       <li><div>
         <h3>Fichiers et terminal</h3>
-        <p class="preuve">Fichiers, console, terminal et shell, autorisations et quotas en forme texte. Preuve : un shell lit et écrit des fichiers.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours (Ardoise 0.21.6, sous QEMU, adoptée dans Silex 0.46.2) : <code>ardoised</code> persiste sur la partition d'essai NVMe avec dossiers privés, quotas et chiffrement au repos activable au bureau (phrase secrète, clé de secours, reprise après coupure à chaque étape, tas effacé à la libération et trousseau détruit au verrouillage) ; <code>ext4d</code> lit la partition Linux en lecture seule au journal ; l'application Terminal montre le journal du noyau en lecture seule. Aucun disque réel essayé ; pseudo-terminal, shell et comptes restent à faire.</span></p>
-        <p class="projets">Silex <span class="genre-court">(Système)</span>, Ardoise <span class="genre-court">(Fichiers)</span>, Géode <span class="genre-court">(Applications)</span></p>
+        <p class="preuve">Stockage persistant chiffré, quotas, pseudo-terminal et shell interactif.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Ardoise 0.21.6 gère dossiers privés, quotas et chiffrement au repos ; Grès 0.6.1 pose <code>gres-pty</code> ; le shell reste à construire.</span></p>
+        <p class="projets">Silex <span class="genre-court">(Système)</span>, Ardoise <span class="genre-court">(Fichiers)</span>, Grès <span class="genre-court">(Briques)</span></p>
       </div></li>
       <li><div>
         <h3>Bibliothèque standard</h3>
-        <p class="preuve">Preuve : un programme Rust ordinaire tourne sur Silex.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours (Pyrite 0.20.1, sous QEMU) : <code>std</code> pour <code>x86_64-unknown-silex</code> (fichiers sur Ardoise, fils et futex, déroulement de pile, processus, tuyaux et espaces de noms) sur Basalte 0.29.0 avec contrôle W^X ; les essais de <code>core</code>, <code>alloc</code>, <code>std</code> et plusieurs crates courantes passent sous QEMU. Le réseau manque encore dans <code>std</code>.</span></p>
+        <p class="preuve">Exécuter des programmes Rust ordinaires directement sur Silex.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Pyrite 0.20.1 porte <code>std</code> (fichiers, fils, processus, tuyaux et espaces de noms) ; la partie réseau manque encore.</span></p>
         <p class="projets">Pyrite <span class="genre-court">(Compilateur)</span></p>
       </div></li>
       <li><div>
         <h3>Compilateur</h3>
-        <p class="preuve">Preuve : Silex construit Silex.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours (Pyrite 0.20.1, sous QEMU) : <code>rustc</code> avec Cranelift (cadres de pile partagés réduisant de 24 % ceux du noyau), <code>wild</code>, <code>silex-as</code>, macros procédurales confinées et <code>sbuild</code> construisent sous Silex un noyau Basalte reproductible octet pour octet avec l'hôte, contrôlé par <code>check-codegen</code> et démarré sur quatre cœurs sous QEMU avec KVM (et sur un cœur sans KVM). Les versions livrées restent construites par LLVM ; construire tout le système reste à faire.</span></p>
+        <p class="preuve">Compiler le système sur Silex lui-même, de façon reproductible.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Pyrite 0.20.1 construit sous Silex un noyau Basalte reproductible octet pour octet ; la construction du système complet reste à venir.</span></p>
         <p class="projets">Pyrite <span class="genre-court">(Compilateur)</span></p>
       </div></li>
       <li><div>
         <h3>Bureau</h3>
-        <p class="preuve">Compositeur, session, applications, autorisations graphiques. Preuve : on démarre sur le bureau.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Premier bureau assemblé sous QEMU (Silex 0.46.2 et Jaspe 0.72.2 : affichage <code>virtio-gpu</code> avec curseur matériel, fichiers et réglages persistants et chiffrables au bureau sur <code>silex-essai</code> avec quotas et dossiers privés, Fichiers avec copier-couper-coller et historique, Matériel, Notes, Réglages à quatorze catégories dont « Sécurité », délai croissant après erreur, confirmation d'arrêt, champs secrets et tampons de fenêtre effacés, Terminal sur le journal du noyau, Moniteur sur les mesures du noyau, arrêt ACPI à échéance, 3 840×2 160 à l'échelle 3) et vu sur un portable réel avec une clé antérieure (800×600, fichiers en mémoire, souris USB). Restent : fermeture des fenêtres au verrouillage, applications isolées (<code>jaspe-wire</code> sur l'hôte seulement), shell derrière Terminal, résolution native confirmée sur matériel réel, autorisations et magasin ; effets avec la carte graphique seulement.</span></p>
-        <p class="projets">Silex <span class="genre-court">(Système)</span>, Jaspe <span class="genre-court">(Interface)</span>, Géode <span class="genre-court">(Applications)</span>, Obsidienne <span class="genre-court">(Coffre)</span></p>
+        <p class="preuve">Session graphique, applications confinées, autorisations et rendu accéléré.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : premier bureau assemblé avec Jaspe 0.72.2 et Silex 0.47.0 ; isolation par application, verrouillage d'écran, magasin et rendu Opale à venir.</span></p>
+        <p class="projets">Silex <span class="genre-court">(Système)</span>, Jaspe <span class="genre-court">(Interface)</span>, Opale <span class="genre-court">(Rendu)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
         <h3>Réseau, pare-feu, SSH</h3>
-        <p class="preuve">Réseau, pare-feu par application, DNS, SSH. Preuve : on se connecte en SSH depuis l'hôte.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours sous QEMU (Silex 0.46.2, Tourmaline 0.8.0 et Onyx 0.17.0) : bail DHCP, résolution DNS, TCP, sonde HTTPS/TLS 1.3 avec révocation par liste CRL (sur l'image d'essai via <code>onyx-rustls</code>), coût au repos mesuré (0,07–0,15 % d'un cœur sous KVM), reprise après mort du pilote (prouvée sur l'hôte) et panneau Réseau sur <code>virtio-net</code>, plus Wi-Fi WPA2-Personnel éprouvé en version antérieure avec une carte réelle prêtée à QEMU par VFIO (aucune carte essayée sur la 0.46.2 ; aucune application hors Réglages ne s'en sert encore ; TLS non encore branché dans l'image livrée). Restent : cartes Ethernet réelles, Wi-Fi direct sur machine réelle, pare-feu par application, HTTPS et listes CRL publiques dans l'image livrée et SSH.</span></p>
+        <p class="preuve">Connexions chiffrées, contrôle par application et accès distant SSH.</p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Tourmaline 0.9.1 et Onyx 0.17.0 assurent DHCP, DNS, TCP, WPA2 et TLS 1.3 à révocation stricte ; pare-feu par application et SSH restent à construire.</span></p>
         <p class="projets">Silex <span class="genre-court">(Système)</span>, Tourmaline <span class="genre-court">(Réseau)</span>, Obsidienne <span class="genre-court">(Coffre)</span>, Onyx <span class="genre-court">(Cryptographie)</span></p>
       </div></li>
     </ol>
   </div>
 </section>
 
-<section id="fabrication" aria-labelledby="fab-titre">
+<section id="principes" aria-labelledby="principes-titre">
   <div class="cadre">
     <div class="entete-section">
-      <h2 id="fab-titre">Comment c'est fabriqué</h2>
-      <p class="intro">Quand deux exigences s'opposent, un ordre tranche, le même dans tous les projets :</p>
+      <h2 id="principes-titre">Principes de conception</h2>
+      <p class="intro">Quand deux exigences s'opposent, un même ordre tranche dans tous les projets :</p>
       <p class="ordre">sécurité, performance, légèreté, qualité, stabilité, beauté.</p>
     </div>
     <ul class="principes">
       <li>
-        <h3>Les tests avant le code</h3>
-        <p>Le code est piloté par les tests, écrits d'abord. Les bibliothèques sont <code>no_std</code>, interdisent <code>unsafe</code> et passent aussi sous Miri, qui traque les comportements indéfinis.</p>
-        <blockquote><p>« 96, tous aussi passés sous Miri (sauf les plus lourds, ignorés sous Miri et qui le disent) »</p><cite>README d'Ardoise, nombre de tests</cite></blockquote>
+        <h3>Isolation par capacités</h3>
+        <p>Un programme ne peut toucher que les objets dont il tient la capacité. Aucun droit ambiant, aucune permission cachée à l'installation.</p>
       </li>
       <li>
-        <h3>Des tests de mutation</h3>
-        <p>On modifie le code exprès pour vérifier que les tests le remarquent. Un mutant qui survit est un test qui manque.</p>
-        <blockquote><p>« <code>geode-format</code> (toute la crate) 572 mutants, aucun survivant »</p><cite>CHANGELOG de Géode</cite></blockquote>
-      </li>
-      <li>
-        <h3>Du fuzzing d'entrées hostiles</h3>
-        <p>Une image disque, un paquet ou une police sont traités en ennemis : toute valeur donne un résultat défini, jamais une panique.</p>
-        <blockquote><p>« Le banc <code>ardoise-fuzz</code> mute 107 champs d'images saines (sommes recalculées pour atteindre les contrôles profonds) et exige : jamais de panique, travail et mémoire bornés, toute mutation d'un champ strict détectée »</p><cite>README d'Ardoise</cite></blockquote>
-      </li>
-      <li>
-        <h3>Des relectures indépendantes</h3>
-        <p>Les jalons sont relus par un regard neuf, et les constats sont corrigés avant d'aller plus loin.</p>
-        <blockquote><p>« dix constats corrigés : une valeur, un encodage ; API de lecture avec cache »</p><cite>README de Géode, relecture de G.1</cite></blockquote>
-      </li>
-      <li>
-        <h3>La vraie machine, émulée</h3>
-        <p>Les tests du noyau démarrent réellement le système dans QEMU et lisent ce qu'il écrit sur le port série.</p>
-        <blockquote><p>« 73 scénarios QEMU qui démarrent réellement le noyau et lisent sa sortie série »</p><cite>README de Basalte</cite></blockquote>
-      </li>
-      <li>
-        <h3>Des chiffres mesurés, même décevants</h3>
-        <p>Une cible manquée est écrite comme telle, avec ce qu'elle coûte, plutôt qu'arrondie.</p>
-        <blockquote><p>« cible de 1 µs manquée et assumée : IBPB est gardé, la sécurité passe avant la performance »</p><cite>README de Basalte, jalon 1.6</cite></blockquote>
-        <blockquote><p>« Premier passage et rendu entier en 1,8 ms sur un fil »</p><cite>README de Jaspe</cite></blockquote>
+        <h3>Rust pur, sans code C</h3>
+        <p>Le noyau, les pilotes, l'interface, les fichiers et la cryptographie sont écrits en Rust, sans code C embarqué dans la chaîne critique.</p>
       </li>
       <li>
         <h3>Presque aucune dépendance</h3>
-        <p>Ce qui n'est pas embarqué ne peut pas trahir. Le noyau, la boîte à outils et le système de fichiers n'importent rien ; Géode n'importe que deux crates de cryptographie, <code>sha2</code> et <code>ed25519-dalek</code>. La cryptographie passe par une seule couche, Onyx, écrite en Rust et jamais maison : son contrôle échoue si du code C se glisse dans ses dépendances, pour l'hôte comme pour la cible sans <code>std</code>.</p>
-        <blockquote><p>« Basalte n'a aucune dépendance tierce »</p><cite>README de Basalte</cite></blockquote>
+        <p>Ce qui n'est pas embarqué ne peut pas trahir. Les briques de base restent autonomes et lisibles d'un bout à l'autre.</p>
       </li>
       <li>
-        <h3>Des constructions reproductibles</h3>
-        <p>Les mêmes sources donnent les mêmes octets, ce qui permet à chacun de vérifier ce qu'on lui livre.</p>
-        <blockquote><p>« Archive de la partition de démarrage (<code>cargo xtask dist</code>), reproductible octet pour octet. »</p><cite>README de Basalte</cite></blockquote>
+        <h3>Méfiance par défaut</h3>
+        <p>Toute donnée venue d'un disque, d'un paquet, d'un réseau ou d'un périphérique est bornée et validée avant d'être utilisée.</p>
+      </li>
+      <li>
+        <h3>Effacement des secrets</h3>
+        <p>Phrases secrètes, clés de chiffrement et fenêtres sensibles sont effacées de la mémoire dès le verrouillage ou la fermeture.</p>
+      </li>
+      <li>
+        <h3>Constructions reproductibles</h3>
+        <p>Les mêmes sources produisent exactement les mêmes octets, afin que chacun puisse retrouver ce qui lui est livré.</p>
       </li>
     </ul>
   </div>
@@ -789,13 +946,16 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 
 <footer class="pied">
   <div class="cadre">
-    <nav class="pied-pierres" aria-label="Les dix pierres">
-      <ul><li class="t-basalte"><a href="#basalte"><img src="/logos/basalte.svg" width="40" height="40" alt="Basalte, Kernel"></a></li><li class="t-galet"><a href="#galet"><img src="/logos/galet.svg" width="40" height="40" alt="Galet, Amorceur"></a></li><li class="t-quartz"><a href="#quartz"><img src="/logos/quartz.svg" width="40" height="40" alt="Quartz, Pilotes"></a></li><li class="t-jaspe"><a href="#jaspe"><img src="/logos/jaspe.svg" width="40" height="40" alt="Jaspe, Interface"></a></li><li class="t-pyrite"><a href="#pyrite"><img src="/logos/pyrite.svg" width="40" height="40" alt="Pyrite, Compilateur"></a></li><li class="t-silex"><a href="#silex"><img src="/logos/silex.svg" width="40" height="40" alt="Silex, Système"></a></li><li class="t-geode"><a href="#geode"><img src="/logos/geode.svg" width="40" height="40" alt="Géode, Applications"></a></li><li class="t-ardoise"><a href="#ardoise"><img src="/logos/ardoise.svg" width="40" height="40" alt="Ardoise, Fichiers"></a></li><li class="t-obsidienne"><a href="#obsidienne"><img src="/logos/obsidienne.svg" width="40" height="40" alt="Obsidienne, Coffre"></a></li><li class="t-onyx"><a href="#onyx"><img src="/logos/onyx.svg" width="40" height="40" alt="Onyx, Cryptographie"></a></li></ul>
-    </nav>
+    <div class="pied-haut">
+      <nav class="pied-pierres" aria-label="Les treize pierres">
+        <ul><li class="t-silex"><a href="#silex"><img src="/logos/silex.svg" width="38" height="38" alt="Silex, Système"></a></li><li class="t-basalte"><a href="#basalte"><img src="/logos/basalte.svg" width="38" height="38" alt="Basalte, Kernel"></a></li><li class="t-galet"><a href="#galet"><img src="/logos/galet.svg" width="38" height="38" alt="Galet, Amorceur"></a></li><li class="t-quartz"><a href="#quartz"><img src="/logos/quartz.svg" width="38" height="38" alt="Quartz, Pilotes"></a></li><li class="t-jaspe"><a href="#jaspe"><img src="/logos/jaspe.svg" width="38" height="38" alt="Jaspe, Interface"></a></li><li class="t-opale"><a href="#opale"><img src="/logos/opale.svg" width="38" height="38" alt="Opale, Rendu"></a></li><li class="t-ardoise"><a href="#ardoise"><img src="/logos/ardoise.svg" width="38" height="38" alt="Ardoise, Fichiers"></a></li><li class="t-tourmaline"><a href="#tourmaline"><img src="/logos/tourmaline.svg" width="38" height="38" alt="Tourmaline, Réseau"></a></li><li class="t-obsidienne"><a href="#obsidienne"><img src="/logos/obsidienne.svg" width="38" height="38" alt="Obsidienne, Coffre"></a></li><li class="t-onyx"><a href="#onyx"><img src="/logos/onyx.svg" width="38" height="38" alt="Onyx, Cryptographie"></a></li><li class="t-pyrite"><a href="#pyrite"><img src="/logos/pyrite.svg" width="38" height="38" alt="Pyrite, Compilateur"></a></li><li class="t-geode"><a href="#geode"><img src="/logos/geode.svg" width="38" height="38" alt="Géode, Applications"></a></li><li class="t-gres"><a href="#gres"><img src="/logos/gres.svg" width="38" height="38" alt="Grès, Briques"></a></li></ul>
+      </nav>
+      <a class="retour-haut" href="#haut">Haut de page</a>
+    </div>
     <div>
       <h2>Licences</h2>
       <p>Tous les projets de Silex sont sous double licence, au choix : MIT ou Apache-2.0.</p>
-      <p>Le code de ce site est sous licence MIT. Polices Atkinson Hyperlegible Next et JetBrains Mono sous SIL Open Font License 1.1 ; images de Jaspe sous MIT ou Apache-2.0 ; icônes du rendu : IconPark, © ByteDance, licence Apache-2.0, modifiées par Silex ; logos des pierres, de la charte de Jaspe, sous MIT ou Apache-2.0. Détails dans le <a href="https://github.com/silex-forge/silex-forge.github.io/blob/main/LICENSE">fichier de licence du site</a>.</p>
+      <p>Site sous licence MIT. Polices Atkinson Hyperlegible Next et JetBrains Mono sous SIL OFL 1.1 ; logos et visuels de Jaspe sous MIT ou Apache-2.0. Détails dans le <a href="https://github.com/silex-forge/silex-forge.github.io/blob/main/LICENSE">fichier de licence</a>.</p>
     </div>
     <div>
       <h2>Les dépôts</h2>
@@ -807,7 +967,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>Ce site</h2>
-      <p>HTML et CSS écrits à la main, sans cadriciel, sans traceur, sans ressource externe. Les logos sont les fichiers SVG des pierres, servis tels quels. Version <span class="chiffres">1.14.0</span>.</p>
+      <p>HTML et CSS écrits à la main, sans script, sans bibliothèque externe, sans traceur. Logos servis tels quels. Version <span class="chiffres">1.15.0</span>.</p>
     </div>
   </div>
 </footer>

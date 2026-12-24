@@ -23,18 +23,21 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "en/index.html", "404.html"]
-# Sommes SHA-256 des logos v3 (design/logo/ de Jaspe, validés le 2026-12-11).
+# Sommes SHA-256 des logos (design/logo/ de Jaspe, mis à jour le 2026-12-24).
 LOGOS = {
     "ardoise.svg": "60c43c784c91521f9858ce10e8b814e0eebc5683ea5886bf815433974d975687",
     "basalte.svg": "a42f959fb676311f362cb18002913da7260104ff050b60d9c0a191356deda792",
     "galet.svg": "6bd8992ce7adab73c2b65ef41a566a310a5ef4b6944380cf466351afa8945d2e",
     "geode.svg": "c3535989879f1803e8595b2a60a67144340bfa8918fc60d0cbdbac0084b3d98e",
+    "gres.svg": "835f81cf138ebe329254ad9354cee68eecb0d0e43e3cc202a3f690b54afea76a",
     "jaspe.svg": "7166ee767026b12c5056c0db0d084f3131744b60ab39af12f47a1fc7cf169dfc",
-    "obsidienne.svg": "924a2157b29e0d77d3e654ac5ac805de058c7de241b681dc82bf30d600c05d01",
+    "obsidienne.svg": "0576626e6be3c97385ef050b31b58a2418f465585571d2c7bf57ff784ac75067",
     "onyx.svg": "bbda505415640444d31acfa9b877d8213feb729bb0d5161dd0b54d573b786b1b",
+    "opale.svg": "e3e4de27661ceae4db1d9d0fe1bb005262646bc96ee74b3e164405b698a295e0",
     "pyrite.svg": "6f2c82c0e3b90c35a382b2b40a3b3f4970cae4b43cfd5a9aec142d7221e3a18d",
     "quartz.svg": "b60849265e779c67b2791b751ce9c108e1f9af956b553b7a816554de52345a05",
     "silex.svg": "451bcef20b0efbd5d8a3f3c85acf932f299665cb249008155567469bbcb5010a",
+    "tourmaline.svg": "5a7b3c52c4129ae0bfdaeb4e512a38ba8062a86c71e200c9a4aa4c71e6977233",
 }
 INTERDITS = [re.compile(r"/home/"), re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), re.compile(r"file://")]
 
