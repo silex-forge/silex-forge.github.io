@@ -31,7 +31,7 @@ LOGOS = {
     "geode.svg": "c3535989879f1803e8595b2a60a67144340bfa8918fc60d0cbdbac0084b3d98e",
     "gres.svg": "835f81cf138ebe329254ad9354cee68eecb0d0e43e3cc202a3f690b54afea76a",
     "jaspe.svg": "aa4f0f205307ac8b344c52aee0f257d2374bc0eb25af381afe8fb482b271196d",
-    "obsidienne.svg": "0576626e6be3c97385ef050b31b58a2418f465585571d2c7bf57ff784ac75067",
+    "obsidienne.svg": "d6fb3a326cd464f648714f747bbd1faee9fe61b9aaa09db827cb70fcfa57c294",
     "onyx.svg": "bbda505415640444d31acfa9b877d8213feb729bb0d5161dd0b54d573b786b1b",
     "opale.svg": "e3e4de27661ceae4db1d9d0fe1bb005262646bc96ee74b3e164405b698a295e0",
     "pyrite.svg": "6f2c82c0e3b90c35a382b2b40a3b3f4970cae4b43cfd5a9aec142d7221e3a18d",

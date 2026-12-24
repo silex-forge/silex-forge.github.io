@@ -194,7 +194,7 @@
       <div class="bilan bilan-non"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>What comes next</h3>
         <ul>
-          <li><strong>Shell and isolated applications:</strong> Terminal reads the kernel log without launching programs yet, and desktop apps still share one process.</li>
+          <li><strong>Shell and isolated applications:</strong> Terminal reads the kernel log without launching programs yet (the future <a href="#nacre">Nacre</a> shell is coming), and desktop apps still share one process.</li>
           <li><strong>Full screen lock:</strong> locking closes the encrypted volume and wipes keys, but does not yet close already open windows.</li>
           <li><strong>Broader everyday hardware:</strong> native laptop panel resolution, audio, dedicated graphics and Ethernet card drivers, touchpads and USB hubs.</li>
           <li><strong>Installer and signing:</strong> no ready-to-install binary is published yet, and the UEFI bootloader is not signed for Secure Boot.</li>
@@ -299,23 +299,23 @@
           <div>
             <h3>Basalte <span class="genre">Kernel</span></h3>
             <p class="role">The microkernel</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.34.0</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.35.0</span></p>
           </div>
         </div>
         <p>A capability microkernel keeping only memory, multi-core scheduling, IPC and rights. Everything else runs outside the kernel in isolated processes.</p>
         <p class="nom">Basalt is the hard dark rock of foundations: what everything else rests on.</p>
         <details class="fiche-details">
-          <summary>Highlights of 0.34.0</summary>
+          <summary>Highlights of 0.35.0</summary>
           <ul>
-            <li>64 shared small-block caches in front of the central process heap to speed up multi-core allocations without lock contention.</li>
-            <li>Deadline IPC calls, non-blocking kernel log reading and read-only CPU, memory and process metrics.</li>
-            <li>IOMMU DMA isolation with accounted table reclamation and generation-checked interrupt ports.</li>
+            <li>Page tables reserved up front on mapping (1 GiB cap) and dying process memory quotas returned immediately to the parent.</li>
+            <li>Orphaned notifications reported at once when no sender remains: no more endless waiting.</li>
+            <li>64 small-block caches in front of the central heap for lock-free multi-core allocations, IOMMU isolation and system metrics.</li>
           </ul>
         </details>
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/basalte">Repository</a>
-            <a href="https://github.com/silex-forge/basalte/releases/tag/v0.34.0">Release v0.34.0</a>
+            <a href="https://github.com/silex-forge/basalte/releases/tag/v0.35.0">Release v0.35.0</a>
           </p>
         </div>
       </div></div></li>
@@ -381,23 +381,23 @@
           <div>
             <h3>Jaspe <span class="genre">Interface</span></h3>
             <p class="role">The graphical toolkit</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.72.2</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.73.1</span></p>
           </div>
         </div>
         <p>CPU rendering, bidirectional text, widgets, charts and desktop applications with zero third-party dependencies or C code. Jaspe also defines Silex's visual design system.</p>
         <p class="nom">Jasper belongs to the flint family: cut and polished for ornament.</p>
         <details class="fiche-details">
-          <summary>Highlights of 0.72.2</summary>
+          <summary>Highlights of 0.73.0 and 0.73.1</summary>
           <ul>
-            <li>“Settings › Security” panel: change passphrase, rotate recovery key and lock on demand.</li>
-            <li>Immediate memory wiping of secret input fields and closed window buffers.</li>
-            <li>Shared clipboard across apps and built-in shutdown confirmation.</li>
+            <li>When the volume locks (0.73.0), file views, search fields, window titles, Alt-Tab previews and volume clipboard data clear automatically.</li>
+            <li>Increasing delay between passphrase retries, “Settings › Security” panel and immediate secret field wiping.</li>
+            <li>Updated design-system stone icons (0.73.1) for Basalte, Quartz, Jaspe, Obsidienne, Tourmaline, Grès and Opale.</li>
           </ul>
         </details>
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/jaspe">Repository</a>
-            <a href="https://github.com/silex-forge/jaspe/releases/tag/v0.72.2">Release v0.72.2</a>
+            <a href="https://github.com/silex-forge/jaspe/releases/tag/v0.73.1">Release v0.73.1</a>
           </p>
         </div>
       </div></div></li>
@@ -456,23 +456,23 @@
           <div>
             <h3>Tourmaline <span class="genre">Networking</span></h3>
             <p class="role">The network stack</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.9.1</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.9.2</span></p>
           </div>
         </div>
         <p>Ethernet and Wi-Fi manager, WPA2-Personal, IP layer (DHCPv4, DNS, TCP) and TLS 1.3 client in pure Rust with zero <code>unsafe</code> in its core logic.</p>
         <p class="nom">Tourmaline is the stone connecting Silex to the network.</p>
         <details class="fiche-details">
-          <summary>Highlights of 0.9.1</summary>
+          <summary>Highlights of 0.9.2</summary>
           <ul>
-            <li>Explicit revocation policy (strict or lenient): any refused CRL blocks the entire TLS configuration.</li>
-            <li>Documented memory budget guidelines for loading revocation lists.</li>
+            <li>CRL revocation memory budget expressed as public constants (<code>revocation_heap_peak</code>) with explicit strict or lenient policy.</li>
+            <li>Bounded TLS handshake memory (<code>INCOMING_LIMIT</code> at 82 KiB, <code>SESSION_HEAP_MAX</code> at 512 KiB) against fragmented messages.</li>
             <li>Powers Silex's network service on top of Onyx cryptography.</li>
           </ul>
         </details>
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/tourmaline">Repository</a>
-            <a href="https://github.com/silex-forge/tourmaline/releases/tag/v0.9.1">Release v0.9.1</a>
+            <a href="https://github.com/silex-forge/tourmaline/releases/tag/v0.9.2">Release v0.9.2</a>
           </p>
         </div>
       </div></div></li>
@@ -608,6 +608,20 @@
             <a href="https://github.com/silex-forge/gres">Repository</a>
             <a href="https://github.com/silex-forge/gres/releases/tag/v0.7.0">Release v0.7.0</a>
           </p>
+        </div>
+      </div></div></li>
+
+      <li id="nacre" class="fiche fiche-annexe t-nacre"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete fiche-tete-sans-icone">
+          <div>
+            <h3>Nacre</h3>
+            <p class="role">The future shell</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg><span>Coming soon</span></p>
+          </div>
+        </div>
+        <p>Public repository preparing Silex's future command shell (a Rust port of <code>brush</code>, work ahead). Not yet delivered or counted among the thirteen current stones.</p>
+        <div class="fiche-pied">
+          <p class="liens"><a href="https://github.com/silex-forge/nacre">Repository</a></p>
         </div>
       </div></div></li>
 
@@ -950,7 +964,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li class="en-cours"><div>
         <h3>Kernel and bootloader</h3>
         <p class="preuve">UEFI boot, protected memory, multi-core scheduling, capabilities and IOMMU isolation.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Basalte 0.34.0 (multi-core, heap caches, IOMMU, deadline calls and metrics) and Galet 0.11.0 (native resolution and styled menu).</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Basalte 0.35.0 (multi-core, heap caches, immediate quota reclamation, orphaned notifications and IOMMU) and Galet 0.11.0 (native resolution and styled menu).</span></p>
         <p class="projets">Basalte <span class="genre-court">(Kernel)</span>, Galet <span class="genre-court">(Bootloader)</span></p>
       </div></li>
       <li><div>
@@ -962,7 +976,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Files and terminal</h3>
         <p class="preuve">Encrypted persistent storage, quotas, pseudo-terminal and interactive shell.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Ardoise 0.21.6 handles private folders, quotas and encryption at rest; Grès 0.7.0 adds <code>gres-wipe</code> and <code>gres-pty</code>; the shell remains to build.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Ardoise 0.21.6 handles private folders, quotas and encryption at rest; Grès 0.7.0 adds <code>gres-wipe</code> and <code>gres-pty</code>; the future Nacre shell is coming.</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Ardoise <span class="genre-court">(Files)</span>, Grès <span class="genre-court">(Bricks)</span></p>
       </div></li>
       <li><div>
@@ -980,13 +994,13 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Desktop</h3>
         <p class="preuve">Graphical session, confined applications, permission prompts and accelerated rendering.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: first desktop assembled with Jaspe 0.72.2 and Silex 0.48.0; per-app isolation, full screen lock, app store and Opale rendering to come.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: first desktop assembled with Silex 0.48.0 and Jaspe 0.73.1 (views cleared on lock and updated stone icons); per-app isolation, full screen lock, app store and Opale rendering to come.</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Jaspe <span class="genre-court">(Interface)</span>, Opale <span class="genre-court">(Rendering)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
         <h3>Networking, firewall, SSH</h3>
         <p class="preuve">Encrypted connections, per-application firewall and remote SSH access.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Tourmaline 0.9.1 and Onyx 0.17.0 provide DHCP, DNS, TCP, WPA2 and TLS 1.3 with strict revocation; per-app firewall and SSH remain to build.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Tourmaline 0.9.2 and Onyx 0.17.0 provide DHCP, DNS, TCP, WPA2 and TLS 1.3 with strict revocation and bounded memory; per-app firewall and SSH remain to build.</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Tourmaline <span class="genre-court">(Networking)</span>, Obsidienne <span class="genre-court">(Vault)</span>, Onyx <span class="genre-court">(Cryptography)</span></p>
       </div></li>
     </ol>
@@ -1095,7 +1109,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>This site</h2>
-      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.17.0</span>.</p>
+      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.18.0</span>.</p>
     </div>
   </div>
 </footer>
