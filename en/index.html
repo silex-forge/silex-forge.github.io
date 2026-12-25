@@ -105,7 +105,7 @@
 <section class="heros t-silex" aria-labelledby="titre">
   <div class="cadre">
     <div class="heros-titre">
-      <p class="heros-badge">🪨 Thirteen stones · Pure Rust · Silex 0.48.3</p>
+      <p class="heros-badge">🪨 Thirteen stones · Pure Rust · Silex 0.49.0</p>
       <h1 id="titre">Silex</h1>
       <p class="phrase">An operating system carved from stone in pure Rust, where every program touches only what you hand it.</p>
     </div>
@@ -134,7 +134,7 @@
       <p class="qualites">A capability microkernel for x86_64, booted by UEFI. Every driver, service and application runs as an isolated process with explicit permissions and clear quotas.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>24 December 2026 milestone · Silex 0.48.3.</strong> First boot to the desktop with WPA2 Wi-Fi connected on a real laptop, with System Monitor and Settings usable. No ready-to-install image is published yet.</p>
+        <p><strong>24 December 2026 milestone · Silex 0.49.0.</strong> First boot to the desktop with WPA2 Wi-Fi connected on a real laptop, with System Monitor and Settings usable; 0.49.0 adds the first shell inside Terminal. No ready-to-install image is published yet.</p>
       </div>
       <div class="actions">
         <a class="bouton bouton-principal" href="#pierres">✨ Explore the thirteen stones</a>
@@ -149,7 +149,7 @@
     <div class="entete-section">
       <p class="surtitre">✨ Overview</p>
       <h2 id="etat-titre">Where Silex stands</h2>
-      <p class="intro">Snapshot as of 25 December 2026 with <strong>Silex 0.48.3</strong> and its thirteen stones (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">details in the documentation</a>).</p>
+      <p class="intro">Snapshot as of 25 December 2026 with <strong>Silex 0.49.0</strong> and its thirteen stones (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">details in the documentation</a>).</p>
     </div>
 
     <div class="jalon-materiel strate">
@@ -184,18 +184,18 @@
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>What Silex already does</h3>
         <ul>
-          <li><strong>A crisp first desktop:</strong> Files (copy, cut, paste, history), Settings across fourteen categories including Security, Notes, Hardware, System Monitor (reporting “not measured” for unavailable metrics) and System Log.</li>
-          <li><strong>Persistent encrypted storage:</strong> per-service private folders cryptographically bound to their client, per-client quotas, encryption at rest enabled from the desktop with passphrase, recovery key and memory wiping on lock.</li>
+          <li><strong>A crisp first desktop:</strong> Files (copy, cut, paste, history), Settings across fourteen categories including Security, Notes, Hardware, System Monitor (with measured kernel memory and “not measured” for unavailable metrics) and Terminal running a first bash-compatible shell (<a href="#nacre">Nacre</a>).</li>
+          <li><strong>Persistent encrypted storage:</strong> per-service private folders cryptographically bound to their client, per-client quotas, encryption at rest enabled from the desktop with passphrase, recovery key, effective erasure of old secrets on rotation and shell shutdown on lock.</li>
           <li><strong>Quiet networking and strict trust:</strong> Ethernet and Wi-Fi (WPA2-Personal) with downgrade refusal, silence on unsolicited packets, logs scrubbed of network names and full MAC addresses, DHCP, DNS, TCP and TLS 1.3 with strict revocation.</li>
-          <li><strong>Fast kernel and lean bootloader:</strong> multi-core microkernel with heap allocation caches, IOMMU isolation and system metrics; UEFI loader with hardened video mode selection in a single 305 KiB binary.</li>
+          <li><strong>Fast kernel and lean bootloader:</strong> multi-core microkernel with heap allocation caches, IOMMU isolation, exact kernel memory accounting and confined program launch; UEFI loader with hardened video mode selection in a single 305 KiB binary.</li>
           <li><strong>Self-hosting Rust toolchain:</strong> standard library and compiler able to build a byte-for-byte reproducible Basalte kernel directly on Silex.</li>
         </ul>
       </div></div></div>
       <div class="bilan bilan-non"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>What comes next</h3>
         <ul>
-          <li><strong>Shell and isolated applications:</strong> Terminal reads the kernel log without launching programs yet (the future <a href="#nacre">Nacre</a> shell is coming), and desktop apps still share one process.</li>
-          <li><strong>Full screen lock:</strong> locking closes the encrypted volume and wipes keys, but does not yet close already open windows.</li>
+          <li><strong>External commands and isolated applications:</strong> the <a href="#nacre">Nacre</a> shell already runs built-in commands, scripts and pipes in Terminal, without external programs (<code>ls</code>, <code>cat</code>, <code>rm</code>) yet, and desktop apps still share one process.</li>
+          <li><strong>Full screen lock:</strong> locking closes the encrypted volume, closes open shells, clears views and wipes keys, but does not yet close other already open windows.</li>
           <li><strong>Broader everyday hardware:</strong> native laptop panel resolution, audio, dedicated graphics and Ethernet card drivers, touchpads and USB hubs.</li>
           <li><strong>Installer and signing:</strong> no ready-to-install binary is published yet, and the UEFI bootloader is not signed for Secure Boot.</li>
           <li><strong>Cryptography maturity:</strong> Onyx is still maturing and is not ready for production use yet.</li>
@@ -229,7 +229,7 @@
         <div class="strate"><div class="planche taille">
           <img src="/img/bureau-terminal.webp" width="840" height="630" alt="Terminal window set in JetBrains Mono with a teal cursor, in front of the desktop dock and the About window." loading="lazy">
         </div></div>
-        <figcaption><strong>Terminal.</strong> 80×24 JetBrains Mono grid with text selection and shared clipboard; in 0.48.3, the window is titled “System Log” and displays the read-only kernel log.</figcaption>
+        <figcaption><strong>Terminal.</strong> 80×24 JetBrains Mono grid with text selection and shared clipboard; in 0.49.0, Terminal launches a bash-compatible shell (Nacre: built-ins, scripts and pipes) through the <code>terminald</code> service, with an explained fallback to the system log.</figcaption>
       </figure>
     </div>
     <ul class="bureau-points">
@@ -264,7 +264,7 @@
           <div>
             <h3>Silex <span class="genre">System</span></h3>
             <p class="role">The system assembly</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.48.3</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.49.0</span></p>
           </div>
         </div>
         <div class="fiche-corps">
@@ -273,19 +273,19 @@
             <p class="nom">Silex is French for flint — the stone you strike for a spark, inspiring the entire mineral identity.</p>
           </div>
           <div class="fiche-colonne">
-            <p>In 0.48.3, Silex brings together Basalte 0.35.0, Galet 0.11.1, Jaspe 0.74.0, Ardoise 0.21.8, Quartz 0.39.2, Tourmaline 0.14.0 and Onyx 0.18.0: System Monitor reports “not measured” instead of zero, drivers keep Wi-Fi names and MAC addresses out of logs, and unsolicited network packets get silent drops.</p>
+            <p>In 0.49.0, Silex brings together Basalte 0.37.0, Galet 0.11.1, Jaspe 0.75.0, Ardoise 0.22.0, Quartz 0.39.2, Tourmaline 0.14.0, Onyx 0.18.0 and Grès 0.7.0: Terminal now launches the Nacre shell through its dedicated <code>terminald</code> service, kernel memory is measured in System Monitor, and key changes report any unsettled outcome.</p>
             <details class="fiche-details">
-              <summary>What Silex 0.48.3 brings together</summary>
+              <summary>What Silex 0.49.0 brings together</summary>
               <ul>
-                <li>System Monitor without fake zeros (“not measured”), Hardware distinguishing “None” from “Unavailable”, “System Log” window and continuous key-state polling in the desktop.</li>
-                <li>Wi-Fi security downgrade refused and flagged with a banner, confirmed disconnects, silence on network probes and logs scrubbed of Wi-Fi names and full MAC addresses.</li>
-                <li>Private folders cryptographically bound to their service on newly encrypted volumes, with proprietary Wi-Fi firmwares still excluded by default.</li>
+                <li>Terminal wired to <code>terminald</code> launching the Nacre shell (built-in commands, scripts and pipes, up to two windows, 56 MiB each, explained fallback to the system log).</li>
+                <li>“Lock now” closes open shells, clears their windows and wipes typed output as it leaves; key changes (Ardoise 0.22.0) display a banner on any unsettled outcome or unerased old secret.</li>
+                <li>Kernel memory measured in System Monitor (Basalte 0.37.0), tooltips and keyboard Alt-Tab (Jaspe 0.75.0), Wi-Fi downgrade refusal and private system logs.</li>
               </ul>
             </details>
             <div class="fiche-pied">
               <p class="liens">
                 <a href="https://github.com/silex-forge/silex">Repository</a>
-                <a href="https://github.com/silex-forge/silex/releases/tag/v0.48.3">Release v0.48.3</a>
+                <a href="https://github.com/silex-forge/silex/releases/tag/v0.49.0">Release v0.49.0</a>
                 <a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">Release status</a>
               </p>
             </div>
@@ -299,23 +299,23 @@
           <div>
             <h3>Basalte <span class="genre">Kernel</span></h3>
             <p class="role">The microkernel</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.35.0</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.37.0</span></p>
           </div>
         </div>
         <p>A capability microkernel keeping only memory, multi-core scheduling, IPC and rights. Everything else runs outside the kernel in isolated processes.</p>
         <p class="nom">Basalt is the hard dark rock of foundations: what everything else rests on.</p>
         <details class="fiche-details">
-          <summary>Highlights of 0.35.0</summary>
+          <summary>Highlights up to 0.37.0</summary>
           <ul>
-            <li>Page tables reserved up front on mapping (1 GiB cap) and dying process memory quotas returned immediately to the parent.</li>
-            <li>Orphaned notifications reported at once when no sender remains: no more endless waiting.</li>
-            <li>64 small-block caches in front of the central heap for lock-free multi-core allocations, IOMMU isolation and system metrics.</li>
+            <li>Exact kernel memory and frame accounting (free, processes, kernel, DMA) in <code>stats_read</code>, plus atomic process quota inspection (0.37.0).</li>
+            <li>Confined launch of a single boot-image program (<code>boot-entry:+give</code>), peer identification (<code>peer:</code>) and consistent cache-mode inheritance for device memory (0.37.0).</li>
+            <li>Fair process-tree teardown, strict interrupt and IOMMU confinement, immediate quota reclamation and orphaned notifications.</li>
           </ul>
         </details>
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/basalte">Repository</a>
-            <a href="https://github.com/silex-forge/basalte/releases/tag/v0.35.0">Release v0.35.0</a>
+            <a href="https://github.com/silex-forge/basalte/releases/tag/v0.37.0">Release v0.37.0</a>
           </p>
         </div>
       </div></div></li>
@@ -429,23 +429,23 @@
           <div>
             <h3>Ardoise <span class="genre">Files</span></h3>
             <p class="role">The filesystem</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.21.8</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.22.0</span></p>
           </div>
         </div>
         <p>Copy-on-write filesystem with end-to-end checksums. Every volume stays in a consistent generation, needing no repair after power loss.</p>
         <p class="nom">Slate is the stone you write on, splitting into clean layers like snapshots.</p>
         <details class="fiche-details">
-          <summary>Highlights of 0.21.8</summary>
+          <summary>Highlights of 0.22.0</summary>
           <ul>
-            <li>Each encrypted private folder is now cryptographically bound to its client, preventing offline swaps between services on newly encrypted volumes.</li>
-            <li>Protection against directory cycles and encryption tampering, plus offline <code>detache</code> and <code>libere</code> commands for volume repair.</li>
-            <li>Per-domain encryption at rest, keyring destruction on lock, per-client quotas and read-only ext4 support.</li>
+            <li>Effective erasure of the previous key table on passphrase change or key rotation, with three explicit outcomes (erased, resumed at next mount, or unsettled with the recovery key still returned).</li>
+            <li>Protection of volumes smaller than their partition before formatting, in-progress erasure mark during activation, rename cycle detection and incremental tree reclamation without blocking other clients.</li>
+            <li>Per-client derived-handle reserves with automatic revocation of previous private handles, client-bound private folders and durable quotas.</li>
           </ul>
         </details>
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/ardoise">Repository</a>
-            <a href="https://github.com/silex-forge/ardoise/releases/tag/v0.21.8">Release v0.21.8</a>
+            <a href="https://github.com/silex-forge/ardoise/releases/tag/v0.22.0">Release v0.22.0</a>
           </p>
         </div>
       </div></div></li>
@@ -615,11 +615,11 @@
         <div class="fiche-tete fiche-tete-sans-icone">
           <div>
             <h3>Nacre</h3>
-            <p class="role">The future shell</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg><span>Coming soon</span></p>
+            <p class="role">The Silex shell</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Coming soon (built-ins in Silex 0.49.0)</span></p>
           </div>
         </div>
-        <p>Public repository preparing Silex's future command shell (a Rust port of <code>brush</code>, work ahead). Not yet delivered or counted among the thirteen current stones.</p>
+        <p>Bash-compatible command shell (a Rust port of <code>brush</code>) already launched by Terminal in Silex 0.49.0 for built-in commands, scripts and pipes; external commands remain ahead. No icon yet and not counted among the thirteen stones.</p>
         <div class="fiche-pied">
           <p class="liens"><a href="https://github.com/silex-forge/nacre">Repository</a></p>
         </div>
@@ -809,7 +809,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <div class="schema-defile" tabindex="0" role="group" aria-label="Silex architecture, from boot to desktop">
 <svg class="schema" viewBox="0 0 440 774" role="img" aria-labelledby="schema-en-t schema-en-d" xmlns="http://www.w3.org/2000/svg">
 <title id="schema-en-t">Silex architecture, from boot to desktop</title>
-<desc id="schema-en-d">The UEFI firmware starts Galet, which loads Basalte, the kernel. Basalte starts init and hands it capabilities. In user space every element is an isolated process: drivers (Quartz: PS/2, USB, NVMe, network and display), then files (Ardoise: private folders, quotas and encryption at rest) and the terminal (read-only kernel log, shell to come), then the desktop (Jaspe, and future accelerated rendering with Opale) and applications (packaged by Géode), then networking (Tourmaline: Ethernet, Wi-Fi, IP and TLS 1.3), with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and Rust compiler, able to build a reproducible kernel.</desc>
+<desc id="schema-en-d">The UEFI firmware starts Galet, which loads Basalte, the kernel. Basalte starts init and hands it capabilities. In user space every element is an isolated process: drivers (Quartz: PS/2, USB, NVMe, network and display), then files (Ardoise: private folders, quotas and encryption at rest) and the terminal (Nacre shell, fallback to the kernel log), then the desktop (Jaspe, and future accelerated rendering with Opale) and applications (packaged by Géode), then networking (Tourmaline: Ethernet, Wi-Fi, IP and TLS 1.3), with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and Rust compiler, able to build a reproducible kernel.</desc>
 <polygon class="zone-fond" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <polygon class="zone" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <text class="zone-titre" x="16" y="189">Kernel space</text>
@@ -876,7 +876,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="228,396 408,396 412,400 412,446 408,450 228,450 224,446 224,400"/>
 <rect class="t-fill" x="224" y="400" width="5" height="46"/>
 <text class="titre" x="240" y="419">Terminal</text>
-<text class="petit" x="240" y="438">kernel log; shell to come</text>
+<text class="petit" x="240" y="438">Nacre shell; kernel log fallback</text>
 <g class="signe-moitie"><polygon class="m" points="395,406 395,420 388,413"/><polygon points="395,406 402,413 395,420 388,413"/></g>
 </g>
 <g class="t-jaspe">
@@ -964,7 +964,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li class="en-cours"><div>
         <h3>Kernel and bootloader</h3>
         <p class="preuve">UEFI boot, protected memory, multi-core scheduling, capabilities and IOMMU isolation.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Basalte 0.35.0 (multi-core, heap caches, immediate quota reclamation, orphaned notifications and IOMMU) and Galet 0.11.1 (hardened video selection and styled menu).</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Basalte 0.37.0 (multi-core, kernel memory accounting, confined launch, fair teardown and IOMMU) and Galet 0.11.1 (hardened video selection and styled menu).</span></p>
         <p class="projets">Basalte <span class="genre-court">(Kernel)</span>, Galet <span class="genre-court">(Bootloader)</span></p>
       </div></li>
       <li><div>
@@ -976,7 +976,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Files and terminal</h3>
         <p class="preuve">Encrypted persistent storage, quotas, pseudo-terminal and interactive shell.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Ardoise 0.21.8 binds private folders to their client with quotas and encryption at rest; Grès 0.7.0 adds <code>gres-wipe</code> and <code>gres-pty</code>; the future Nacre shell is coming.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Ardoise 0.22.0 erases old secrets on rotation, protects partitions and trees and binds private folders to their client; Grès 0.7.0 adds <code>gres-wipe</code> and <code>gres-pty</code>; the Nacre shell already runs in Silex 0.49.0 Terminal (external commands ahead).</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Ardoise <span class="genre-court">(Files)</span>, Grès <span class="genre-court">(Bricks)</span></p>
       </div></li>
       <li><div>
@@ -994,7 +994,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Desktop</h3>
         <p class="preuve">Graphical session, confined applications, permission prompts and accelerated rendering.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: first desktop assembled with Silex 0.48.3 and Jaspe 0.75.0 (views cleared on lock, “not measured” Monitor, tooltips and keyboard Alt-Tab); per-app isolation, full screen lock, app store and Opale rendering to come.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: first desktop assembled with Silex 0.49.0 and Jaspe 0.75.0 (Nacre shell in Terminal, measured kernel memory in System Monitor, views cleared and shells closed on lock, tooltips and keyboard Alt-Tab); per-app isolation, full screen lock, app store and Opale rendering to come.</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Jaspe <span class="genre-court">(Interface)</span>, Opale <span class="genre-court">(Rendering)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
@@ -1109,7 +1109,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>This site</h2>
-      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.19.0</span>.</p>
+      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.20.0</span>.</p>
     </div>
   </div>
 </footer>

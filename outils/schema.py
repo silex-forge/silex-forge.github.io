@@ -22,7 +22,7 @@ TEXTES = {
         "desc": "Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. "
                 "Basalte lance init et lui confie des capacités. En espace utilisateur, "
                 "chaque élément est un processus isolé : pilotes (Quartz : PS/2, USB, NVMe, réseau et affichage), "
-                "puis fichiers (Ardoise : dossiers privés, quotas et chiffrement au repos) et terminal (journal du noyau en lecture seule, shell à venir), "
+                "puis fichiers (Ardoise : dossiers privés, quotas et chiffrement au repos) et terminal (shell Nacre, repli sur le journal du noyau), "
                 "puis le bureau (Jaspe, et futur rendu accéléré par Opale) et les applications (empaquetées par Géode), "
                 "puis réseau (Tourmaline : Ethernet, Wi-Fi, IP et TLS 1.3), avec "
                 "le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). "
@@ -39,7 +39,7 @@ TEXTES = {
             "basalte": ("Basalte", "Noyau : mémoire, ordonnancement, IPC, capacités"),
             "pilotes": ("Quartz", "Pilotes : PS/2, USB, NVMe, réseau, affichage"),
             "ardoise": ("Ardoise", "Fichiers : quotas, chiffré"),
-            "terminal": ("Terminal", "journal noyau ; shell à venir"),
+            "terminal": ("Terminal", "shell Nacre ; repli journal noyau"),
             "bureau": ("Bureau", "Jaspe (processeur) et Opale (graphique)"),
             "apps": ("Applications", "empaquetées par Géode"),
             "reseau": ("Tourmaline", "Réseau : DHCP, DNS, TCP, TLS 1.3, Wi-Fi"),
@@ -53,7 +53,7 @@ TEXTES = {
         "desc": "The UEFI firmware starts Galet, which loads Basalte, the kernel. "
                 "Basalte starts init and hands it capabilities. In user space every "
                 "element is an isolated process: drivers (Quartz: PS/2, USB, NVMe, network and display), "
-                "then files (Ardoise: private folders, quotas and encryption at rest) and the terminal (read-only kernel log, shell to come), "
+                "then files (Ardoise: private folders, quotas and encryption at rest) and the terminal (Nacre shell, fallback to the kernel log), "
                 "then the desktop (Jaspe, and future accelerated rendering with Opale) and applications (packaged by Géode), then "
                 "networking (Tourmaline: Ethernet, Wi-Fi, IP and TLS 1.3), with the password vault (Obsidienne) and the shared cryptography "
                 "layer (Onyx). Pyrite provides the standard library and Rust compiler, able to build a reproducible kernel.",
@@ -69,7 +69,7 @@ TEXTES = {
             "basalte": ("Basalte", "Kernel: memory, scheduling, IPC, capabilities"),
             "pilotes": ("Quartz", "Drivers: PS/2, USB, NVMe, network, display"),
             "ardoise": ("Ardoise", "Files: quotas, encrypted"),
-            "terminal": ("Terminal", "kernel log; shell to come"),
+            "terminal": ("Terminal", "Nacre shell; kernel log fallback"),
             "bureau": ("Desktop", "Jaspe (CPU) and Opale (GPU)"),
             "apps": ("Applications", "packaged by Géode"),
             "reseau": ("Tourmaline", "Networking: DHCP, DNS, TCP, TLS 1.3, Wi-Fi"),

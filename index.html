@@ -105,7 +105,7 @@
 <section class="heros t-silex" aria-labelledby="titre">
   <div class="cadre">
     <div class="heros-titre">
-      <p class="heros-badge">🪨 Treize pierres · Rust pur · Silex 0.48.3</p>
+      <p class="heros-badge">🪨 Treize pierres · Rust pur · Silex 0.49.0</p>
       <h1 id="titre">Silex</h1>
       <p class="phrase">Un système d'exploitation taillé dans la pierre en Rust pur, où chaque programme ne touche que ce que vous lui confiez.</p>
     </div>
@@ -134,7 +134,7 @@
       <p class="qualites">Un micro-noyau à capacités pour x86_64, démarré par UEFI. Chaque pilote, service et application vit dans son propre processus isolé, avec des droits explicites et des quotas clairs.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>Jalon du 24 décembre 2026 · Silex 0.48.3.</strong> Premier démarrage jusqu'au bureau avec Wi-Fi WPA2 connecté sur un ordinateur portable réel, Moniteur et Réglages utilisables. Aucun installeur grand public n'est encore publié.</p>
+        <p><strong>Jalon du 24 décembre 2026 · Silex 0.49.0.</strong> Premier démarrage jusqu'au bureau avec Wi-Fi WPA2 connecté sur un ordinateur portable réel, Moniteur et Réglages utilisables ; la version 0.49.0 ajoute le premier shell dans le Terminal. Aucun installeur grand public n'est encore publié.</p>
       </div>
       <div class="actions">
         <a class="bouton bouton-principal" href="#pierres">✨ Explorer les treize pierres</a>
@@ -149,7 +149,7 @@
     <div class="entete-section">
       <p class="surtitre">✨ Panorama</p>
       <h2 id="etat-titre">Où en est Silex</h2>
-      <p class="intro">Tour d'horizon au 25 décembre 2026 avec <strong>Silex 0.48.3</strong> et ses treize pierres (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">détails dans la documentation</a>).</p>
+      <p class="intro">Tour d'horizon au 25 décembre 2026 avec <strong>Silex 0.49.0</strong> et ses treize pierres (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">détails dans la documentation</a>).</p>
     </div>
 
     <div class="jalon-materiel strate">
@@ -184,18 +184,18 @@
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>Ce que Silex fait déjà</h3>
         <ul>
-          <li><strong>Un premier bureau fluide :</strong> Fichiers (copier-couper-coller, historique), Réglages à quatorze catégories dont Sécurité, Notes, Matériel, Moniteur système (indiquant « non mesuré » pour les métriques absentes) et Journal du système.</li>
-          <li><strong>Stockage persistant et chiffré :</strong> dossiers privés liés cryptographiquement à leur service, quotas par client, chiffrement au repos activable au bureau avec phrase secrète, clé de secours et effacement mémoire au verrouillage.</li>
+          <li><strong>Un premier bureau fluide :</strong> Fichiers (copier-couper-coller, historique), Réglages à quatorze catégories dont Sécurité, Notes, Matériel, Moniteur système (avec mémoire du noyau mesurée et « non mesuré » pour les métriques absentes) et Terminal avec un premier shell compatible bash (<a href="#nacre">Nacre</a>).</li>
+          <li><strong>Stockage persistant et chiffré :</strong> dossiers privés liés cryptographiquement à leur service, quotas par client, chiffrement au repos activable au bureau avec phrase secrète, clé de secours, effacement effectif de l'ancien secret à la rotation et fermeture des shells au verrouillage.</li>
           <li><strong>Réseau discret et confiance stricte :</strong> Ethernet et Wi-Fi (WPA2-Personnel) avec refus de déclassement, silence aux paquets non sollicités, journal sans noms de réseaux ni adresses MAC entières, DHCP, DNS, TCP et TLS 1.3 à révocation stricte.</li>
-          <li><strong>Noyau rapide et amorceur sobre :</strong> micro-noyau multi-cœurs avec caches d'allocation, isolation IOMMU et mesures système ; chargeur UEFI à sélection vidéo renforcée en un binaire unique de 305 Kio.</li>
+          <li><strong>Noyau rapide et amorceur sobre :</strong> micro-noyau multi-cœurs avec caches d'allocation, isolation IOMMU, comptage exact de la mémoire du noyau et lancement confiné de programmes ; chargeur UEFI à sélection vidéo renforcée en un binaire unique de 305 Kio.</li>
           <li><strong>Chaîne Rust autonome :</strong> bibliothèque standard et compilateur capables de construire un noyau Basalte reproductible octet pour octet directement sous Silex.</li>
         </ul>
       </div></div></div>
       <div class="bilan bilan-non"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>Ce qui arrive ensuite</h3>
         <ul>
-          <li><strong>Shell et applications isolées :</strong> le Terminal lit le journal du noyau sans lancer encore de programme (le futur shell <a href="#nacre">Nacre</a> est à venir), et les applications du bureau partagent encore le même processus.</li>
-          <li><strong>Verrouillage d'écran complet :</strong> verrouiller ferme le volume chiffré et efface les clés, mais ne ferme pas encore les fenêtres déjà ouvertes.</li>
+          <li><strong>Commandes externes et applications isolées :</strong> le shell <a href="#nacre">Nacre</a> exécute déjà ses commandes intégrées, scripts et tubes dans le Terminal, sans programmes externes (<code>ls</code>, <code>cat</code>, <code>rm</code>) pour l'instant, et les applications du bureau partagent encore le même processus.</li>
+          <li><strong>Verrouillage d'écran complet :</strong> verrouiller ferme le volume chiffré, ferme les shells ouverts, vide les vues et efface les clés, mais ne ferme pas encore les autres fenêtres déjà ouvertes.</li>
           <li><strong>Matériel courant étendu :</strong> résolution native sur la dalle du portable, son, pilotes de cartes graphiques et Ethernet dédiées, pavé tactile et concentrateurs USB.</li>
           <li><strong>Installation et signature :</strong> aucun installeur prêt à l'emploi n'est publié et le chargeur UEFI n'est pas signé pour Secure Boot.</li>
           <li><strong>Maturation cryptographique :</strong> la couche cryptographique Onyx poursuit sa maturation avant tout usage en production.</li>
@@ -229,7 +229,7 @@
         <div class="strate"><div class="planche taille">
           <img src="/img/bureau-terminal.webp" width="840" height="630" alt="Fenêtre Terminal en police JetBrains Mono avec curseur bleu-vert, devant le panneau latéral du bureau et la fenêtre À propos." loading="lazy">
         </div></div>
-        <figcaption><strong>Terminal.</strong> Grille JetBrains Mono 80×24 avec sélection et presse-papiers partagé ; en version 0.48.3, la fenêtre s'intitule « Journal du système » et affiche en lecture seule le journal du noyau.</figcaption>
+        <figcaption><strong>Terminal.</strong> Grille JetBrains Mono 80×24 avec sélection et presse-papiers partagé ; en version 0.49.0, le Terminal lance un shell compatible bash (Nacre, commandes intégrées, scripts et tubes) via le service <code>terminald</code>, avec repli expliqué sur le journal du système.</figcaption>
       </figure>
     </div>
     <ul class="bureau-points">
@@ -264,7 +264,7 @@
           <div>
             <h3>Silex <span class="genre">Système</span></h3>
             <p class="role">L'assemblage du système</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.48.3</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.49.0</span></p>
           </div>
         </div>
         <div class="fiche-corps">
@@ -273,19 +273,19 @@
             <p class="nom">Le silex est la pierre qu'on taille et qui donne l'étincelle : toute la charte minérale en découle.</p>
           </div>
           <div class="fiche-colonne">
-            <p>En 0.48.3, Silex réunit Basalte 0.35.0, Galet 0.11.1, Jaspe 0.74.0, Ardoise 0.21.8, Quartz 0.39.2, Tourmaline 0.14.0 et Onyx 0.18.0 : le Moniteur affiche « non mesuré » plutôt que zéro, les pilotes taisent noms Wi-Fi et adresses MAC dans le journal, et les paquets réseau non sollicités restent sans réponse.</p>
+            <p>En 0.49.0, Silex réunit Basalte 0.37.0, Galet 0.11.1, Jaspe 0.75.0, Ardoise 0.22.0, Quartz 0.39.2, Tourmaline 0.14.0, Onyx 0.18.0 et Grès 0.7.0 : le Terminal lance désormais le shell Nacre dans son service dédié <code>terminald</code>, la mémoire du noyau est mesurée dans le Moniteur et les changements de clé signalent toute issue incertaine.</p>
             <details class="fiche-details">
-              <summary>Ce que Silex 0.48.3 réunit</summary>
+              <summary>Ce que Silex 0.49.0 réunit</summary>
               <ul>
-                <li>Moniteur sans faux zéros (« non mesuré »), Matériel distinguant « Aucun » de « Non disponible », fenêtre « Journal du système » et suivi continu de l'état des clés par le bureau.</li>
-                <li>Déclassement Wi-Fi refusé et signalé par bandeau, coupure confirmée, silence aux sondes réseau et journal expurgé des noms Wi-Fi et adresses MAC entières.</li>
-                <li>Dossiers privés liés cryptographiquement à leur service sur tout volume chiffré nouvellement activé, et micrologiciels Wi-Fi tiers toujours exclus par défaut.</li>
+                <li>Terminal relié au service <code>terminald</code> lançant le shell Nacre (commandes intégrées, scripts et tubes, deux fenêtres au plus, 56 Mio chacune, repli expliqué sur le journal du système).</li>
+                <li>« Verrouiller maintenant » ferme les shells ouverts, vide leurs fenêtres et efface la saisie dès sa sortie ; les changements de clé (Ardoise 0.22.0) affichent un bandeau en cas d'issue incertaine ou d'ancien secret non effacé.</li>
+                <li>Mémoire du noyau mesurée dans le Moniteur (Basalte 0.37.0), infobulles et Alt-Tab clavier (Jaspe 0.75.0), déclassement Wi-Fi refusé et journal système discret.</li>
               </ul>
             </details>
             <div class="fiche-pied">
               <p class="liens">
                 <a href="https://github.com/silex-forge/silex">Dépôt</a>
-                <a href="https://github.com/silex-forge/silex/releases/tag/v0.48.3">Release v0.48.3</a>
+                <a href="https://github.com/silex-forge/silex/releases/tag/v0.49.0">Release v0.49.0</a>
                 <a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">État de la version</a>
               </p>
             </div>
@@ -299,23 +299,23 @@
           <div>
             <h3>Basalte <span class="genre">Noyau</span></h3>
             <p class="role">Le micro-noyau</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.35.0</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.37.0</span></p>
           </div>
         </div>
         <p>Un micro-noyau à capacités qui ne garde que la mémoire, l'ordonnancement multi-cœurs, les messages et les droits. Tout le reste vit dans des processus isolés.</p>
         <p class="nom">Le basalte est la roche sombre et dure des socles : ce sur quoi tout le reste repose.</p>
         <details class="fiche-details">
-          <summary>Nouveautés de la 0.35.0</summary>
+          <summary>Nouveautés jusqu'à la 0.37.0</summary>
           <ul>
-            <li>Tables de pages réservées dès la projection (borne de 1 Gio) et quota mémoire d'un programme mourant aussitôt rendu à son parent.</li>
-            <li>Notifications orphelines signalées immédiatement lorsqu'il n'y a plus d'émetteur : plus d'attente éternelle.</li>
-            <li>64 caches de petits blocs devant le tas central pour des allocations multi-cœurs sans attente de verrou, isolation IOMMU et mesures système.</li>
+            <li>Comptage exact de la mémoire du noyau et des trames (libres, processus, noyau, DMA) dans <code>stats_read</code>, et consultation atomique du quota d'un processus (0.37.0).</li>
+            <li>Lancement confiné d'un programme précis (<code>boot-entry:+give</code>), identification de pair (<code>peer:</code>) et héritage cohérent du mode de cache des plages matérielles (0.37.0).</li>
+            <li>Démontage équitable des arbres de processus, confinement strict des interruptions et de l'IOMMU, restitution immédiate des quotas et notifications orphelines.</li>
           </ul>
         </details>
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/basalte">Dépôt</a>
-            <a href="https://github.com/silex-forge/basalte/releases/tag/v0.35.0">Release v0.35.0</a>
+            <a href="https://github.com/silex-forge/basalte/releases/tag/v0.37.0">Release v0.37.0</a>
           </p>
         </div>
       </div></div></li>
@@ -429,23 +429,23 @@
           <div>
             <h3>Ardoise <span class="genre">Fichiers</span></h3>
             <p class="role">Le système de fichiers</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.21.8</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.22.0</span></p>
           </div>
         </div>
         <p>Système de fichiers en copie sur écriture avec sommes de contrôle de bout en bout. Un volume reste toujours dans un état cohérent, sans réparation après coupure.</p>
         <p class="nom">L'ardoise est la pierre sur laquelle on écrit, et qui se délite en feuillets comme des instantanés.</p>
         <details class="fiche-details">
-          <summary>Nouveautés de la 0.21.8</summary>
+          <summary>Nouveautés de la 0.22.0</summary>
           <ul>
-            <li>Chaque dossier privé chiffré est désormais lié cryptographiquement à son client, empêchant tout échange hors ligne entre services sur un volume nouvellement chiffré.</li>
-            <li>Protection contre les dossiers cycliques et les falsifications de chiffrement, avec commandes hors ligne <code>detache</code> et <code>libere</code> pour réparer un volume.</li>
-            <li>Chiffrement au repos par domaine, destruction du trousseau au verrouillage, quotas par client et lecture seule ext4.</li>
+            <li>Effacement effectif de l'ancienne table des clés lors d'un changement de phrase ou d'une rotation, avec trois issues explicites (effacé, à reprendre au montage, ou incertain avec clé de secours rendue).</li>
+            <li>Protection des volumes plus petits que leur partition avant formatage, marque d'effacement à l'activation, détection des cycles au renommage et vidage progressif d'un arbre supprimé sans bloquer les autres clients.</li>
+            <li>Réserve de poignées dérivées propre à chaque client avec révocation automatique de la poignée précédente, dossiers privés liés à leur client et quotas durables.</li>
           </ul>
         </details>
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/ardoise">Dépôt</a>
-            <a href="https://github.com/silex-forge/ardoise/releases/tag/v0.21.8">Release v0.21.8</a>
+            <a href="https://github.com/silex-forge/ardoise/releases/tag/v0.22.0">Release v0.22.0</a>
           </p>
         </div>
       </div></div></li>
@@ -615,11 +615,11 @@
         <div class="fiche-tete fiche-tete-sans-icone">
           <div>
             <h3>Nacre</h3>
-            <p class="role">Le futur shell</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg><span>À venir</span></p>
+            <p class="role">Le shell de Silex</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>À venir (commandes intégrées dans Silex 0.49.0)</span></p>
           </div>
         </div>
-        <p>Dépôt public préparant le futur interpréteur de commandes de Silex (portage de <code>brush</code> en Rust, travail à venir). Pas encore livré ni compté parmi les treize pierres actuelles.</p>
+        <p>Interpréteur de commandes compatible bash (portage de <code>brush</code> en Rust) déjà lancé par le Terminal de Silex 0.49.0 pour ses commandes intégrées, scripts et tubes ; les commandes externes restent à venir. Sans icône pour l'instant et non compté parmi les treize pierres.</p>
         <div class="fiche-pied">
           <p class="liens"><a href="https://github.com/silex-forge/nacre">Dépôt</a></p>
         </div>
@@ -809,7 +809,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <div class="schema-defile" tabindex="0" role="group" aria-label="Architecture de Silex, du démarrage au bureau">
 <svg class="schema" viewBox="0 0 440 774" role="img" aria-labelledby="schema-fr-t schema-fr-d" xmlns="http://www.w3.org/2000/svg">
 <title id="schema-fr-t">Architecture de Silex, du démarrage au bureau</title>
-<desc id="schema-fr-d">Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. Basalte lance init et lui confie des capacités. En espace utilisateur, chaque élément est un processus isolé : pilotes (Quartz : PS/2, USB, NVMe, réseau et affichage), puis fichiers (Ardoise : dossiers privés, quotas et chiffrement au repos) et terminal (journal du noyau en lecture seule, shell à venir), puis le bureau (Jaspe, et futur rendu accéléré par Opale) et les applications (empaquetées par Géode), puis réseau (Tourmaline : Ethernet, Wi-Fi, IP et TLS 1.3), avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur Rust, capables de construire un noyau reproductible.</desc>
+<desc id="schema-fr-d">Le micrologiciel UEFI lance Galet, qui charge Basalte, le noyau. Basalte lance init et lui confie des capacités. En espace utilisateur, chaque élément est un processus isolé : pilotes (Quartz : PS/2, USB, NVMe, réseau et affichage), puis fichiers (Ardoise : dossiers privés, quotas et chiffrement au repos) et terminal (shell Nacre, repli sur le journal du noyau), puis le bureau (Jaspe, et futur rendu accéléré par Opale) et les applications (empaquetées par Géode), puis réseau (Tourmaline : Ethernet, Wi-Fi, IP et TLS 1.3), avec le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). Pyrite fournit la bibliothèque standard et le compilateur Rust, capables de construire un noyau reproductible.</desc>
 <polygon class="zone-fond" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <polygon class="zone" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <text class="zone-titre" x="16" y="189">Espace noyau</text>
@@ -876,7 +876,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <polygon class="boite" points="228,396 408,396 412,400 412,446 408,450 228,450 224,446 224,400"/>
 <rect class="t-fill" x="224" y="400" width="5" height="46"/>
 <text class="titre" x="240" y="419">Terminal</text>
-<text class="petit" x="240" y="438">journal noyau ; shell à venir</text>
+<text class="petit" x="240" y="438">shell Nacre ; repli journal noyau</text>
 <g class="signe-moitie"><polygon class="m" points="395,406 395,420 388,413"/><polygon points="395,406 402,413 395,420 388,413"/></g>
 </g>
 <g class="t-jaspe">
@@ -964,7 +964,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li class="en-cours"><div>
         <h3>Noyau et chargeur</h3>
         <p class="preuve">Démarrage UEFI, mémoire protégée, multi-cœurs, capacités et isolation IOMMU.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Basalte 0.35.0 (multi-cœurs, caches d'allocation, restitution immédiate des quotas, notifications orphelines et IOMMU) et Galet 0.11.1 (sélection vidéo renforcée et menu habillé).</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Basalte 0.37.0 (multi-cœurs, comptage de la mémoire du noyau, lancement confiné, démontage équitable et IOMMU) et Galet 0.11.1 (sélection vidéo renforcée et menu habillé).</span></p>
         <p class="projets">Basalte <span class="genre-court">(Noyau)</span>, Galet <span class="genre-court">(Amorceur)</span></p>
       </div></li>
       <li><div>
@@ -976,7 +976,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Fichiers et terminal</h3>
         <p class="preuve">Stockage persistant chiffré, quotas, pseudo-terminal et shell interactif.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Ardoise 0.21.8 lie les dossiers privés à leur client avec quotas et chiffrement au repos ; Grès 0.7.0 pose <code>gres-wipe</code> et <code>gres-pty</code> ; le futur shell Nacre est à venir.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Ardoise 0.22.0 efface les anciens secrets à la rotation, protège partitions et arbres et lie les dossiers privés à leur client ; Grès 0.7.0 pose <code>gres-wipe</code> et <code>gres-pty</code> ; le shell Nacre tourne déjà dans le Terminal de Silex 0.49.0 (commandes externes à venir).</span></p>
         <p class="projets">Silex <span class="genre-court">(Système)</span>, Ardoise <span class="genre-court">(Fichiers)</span>, Grès <span class="genre-court">(Briques)</span></p>
       </div></li>
       <li><div>
@@ -994,7 +994,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Bureau</h3>
         <p class="preuve">Session graphique, applications confinées, autorisations et rendu accéléré.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : premier bureau assemblé avec Silex 0.48.3 et Jaspe 0.75.0 (vues vidées au verrouillage, Moniteur « non mesuré », infobulles et Alt-Tab clavier) ; isolation par application, verrouillage d'écran complet, magasin et rendu Opale à venir.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : premier bureau assemblé avec Silex 0.49.0 et Jaspe 0.75.0 (shell Nacre dans le Terminal, mémoire du noyau mesurée dans le Moniteur, vues vidées et shells fermés au verrouillage, infobulles et Alt-Tab clavier) ; isolation par application, verrouillage d'écran complet, magasin et rendu Opale à venir.</span></p>
         <p class="projets">Silex <span class="genre-court">(Système)</span>, Jaspe <span class="genre-court">(Interface)</span>, Opale <span class="genre-court">(Rendu)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
@@ -1109,7 +1109,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>Ce site</h2>
-      <p>HTML, CSS et quelques lignes de script écrits à la main, sans bibliothèque externe, sans traceur. Logos servis tels quels. Version <span class="chiffres">1.19.0</span>.</p>
+      <p>HTML, CSS et quelques lignes de script écrits à la main, sans bibliothèque externe, sans traceur. Logos servis tels quels. Version <span class="chiffres">1.20.0</span>.</p>
     </div>
   </div>
 </footer>
