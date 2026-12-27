@@ -105,7 +105,7 @@
 <section class="heros t-silex" aria-labelledby="titre">
   <div class="cadre">
     <div class="heros-titre">
-      <p class="heros-badge">🪨 Treize pierres · Rust pur · Silex 0.51.0</p>
+      <p class="heros-badge">🪨 Treize pierres · Rust pur · Silex 0.52.0</p>
       <h1 id="titre">Silex</h1>
       <p class="phrase">Un système d'exploitation taillé dans la pierre en Rust pur, où chaque programme ne touche que ce que vous lui confiez.</p>
     </div>
@@ -134,7 +134,7 @@
       <p class="qualites">Un micro-noyau à capacités pour x86_64, démarré par UEFI. Chaque pilote, service et application vit dans son propre processus isolé, avec des droits explicites et des quotas clairs.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>Silex 0.51.0 · matériel réel dès décembre 2026.</strong> Bureau avec Wi-Fi WPA2 connecté et résolution native de la dalle sur un ordinateur portable réel ; la version 0.51.0 ajoute le Terminal défilant et réglable, trois niveaux de maîtrise dans Réglages et le rendu optionnel par carte graphique avec ombres des fenêtres. Aucun installeur grand public n'est encore publié.</p>
+        <p><strong>Silex 0.52.0 · matériel réel dès décembre 2026.</strong> Bureau avec Wi-Fi WPA2 connecté et résolution native de la dalle sur un ordinateur portable réel ; la version 0.52.0 adopte les échéances fines de Basalte 0.39.0 pour un bureau optionnel sur carte graphique bien plus fluide et réactif. Aucun installeur grand public n'est encore publié.</p>
       </div>
       <div class="actions">
         <a class="bouton bouton-principal" href="#pierres">✨ Explorer les treize pierres</a>
@@ -149,7 +149,7 @@
     <div class="entete-section">
       <p class="surtitre">✨ Panorama</p>
       <h2 id="etat-titre">Où en est Silex</h2>
-      <p class="intro">Tour d'horizon au 27 décembre 2026 avec <strong>Silex 0.51.0</strong> et ses treize pierres (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">détails dans la documentation</a>).</p>
+      <p class="intro">Tour d'horizon au 27 décembre 2026 avec <strong>Silex 0.52.0</strong> et ses treize pierres (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">détails dans la documentation</a>).</p>
     </div>
 
     <div class="jalon-materiel strate">
@@ -184,7 +184,7 @@
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>Ce que Silex fait déjà</h3>
         <ul>
-          <li><strong>Un premier bureau fluide et réglable :</strong> Fichiers (copie atomique qui n'écrase jamais un fichier voisin, historique), Réglages à trois niveaux de maîtrise (novice, intermédiaire, expert) et aide « ? », Notes, Matériel, Moniteur système (mémoire du noyau mesurée), Terminal défilant et réglable avec le shell <a href="#nacre">Nacre</a>, et dessin optionnel par carte graphique avec ombres des fenêtres.</li>
+          <li><strong>Un premier bureau fluide et réglable :</strong> Fichiers (copie atomique qui n'écrase jamais un fichier voisin, historique), Réglages à trois niveaux de maîtrise (novice, intermédiaire, expert) et aide « ? », Notes, Matériel, Moniteur système (mémoire du noyau mesurée), Terminal défilant et réglable avec le shell <a href="#nacre">Nacre</a>, et dessin optionnel par carte graphique avec ombres des fenêtres plus réactif.</li>
           <li><strong>Stockage persistant et chiffré :</strong> dossiers privés liés cryptographiquement à leur service, quotas par client, chiffrement au repos activable au bureau avec phrase secrète, clé de secours cachée au verrouillage (avec avertissement à l'arrêt si non notée), effacement de l'ancien secret à la rotation et verrouillage réactif par Silex + L.</li>
           <li><strong>Réseau discret et confiance stricte :</strong> Ethernet et Wi-Fi (WPA2-Personnel) avec refus de déclassement, silence aux paquets non sollicités, journal sans noms de réseaux ni adresses MAC entières, DHCP, DNS, TCP et TLS 1.3 à révocation stricte.</li>
           <li><strong>Noyau précis et amorceur sobre :</strong> micro-noyau multi-cœurs avec échéances fines à 10 µs, mémoire partagée révocable, isolation IOMMU et comptage exact de la mémoire du noyau ; chargeur UEFI en un binaire unique de 307 Kio qui préserve le mode natif de la dalle jusqu'au noyau.</li>
@@ -229,7 +229,7 @@
         <div class="strate"><div class="planche taille">
           <img src="/img/bureau-terminal.webp" width="840" height="630" alt="Fenêtre Terminal en police JetBrains Mono avec curseur bleu-vert, devant le panneau latéral du bureau et la fenêtre À propos." loading="lazy">
         </div></div>
-        <figcaption><strong>Terminal.</strong> Grille JetBrains Mono 80×24 avec défilement, molette, réglages dédiés (taille, couleurs, curseur, historique) et presse-papiers partagé ; en version 0.51.0, le Terminal lance le shell compatible bash Nacre (commandes intégrées, scripts et tubes) via <code>terminald</code>, avec repli expliqué sur le journal du système.</figcaption>
+        <figcaption><strong>Terminal.</strong> Grille JetBrains Mono 80×24 avec défilement, molette, réglages dédiés (taille, couleurs, curseur, historique) et presse-papiers partagé ; en version 0.52.0, le Terminal lance le shell compatible bash Nacre (commandes intégrées, scripts et tubes) via <code>terminald</code>, avec repli expliqué sur le journal du système.</figcaption>
       </figure>
     </div>
     <ul class="bureau-points">
@@ -264,7 +264,7 @@
           <div>
             <h3>Silex <span class="genre">Système</span></h3>
             <p class="role">L'assemblage du système</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.51.0</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.52.0</span></p>
           </div>
         </div>
         <div class="fiche-corps">
@@ -273,19 +273,19 @@
             <p class="nom">Le silex est la pierre qu'on taille et qui donne l'étincelle : toute la charte minérale en découle.</p>
           </div>
           <div class="fiche-colonne">
-            <p>En 0.51.0, Silex ajoute le dessin optionnel du bureau par carte graphique via Opale (ombres des fenêtres, éteint au départ, sans carte réelle gérée encore), aux côtés du Terminal défilant et réglable, des trois niveaux de maîtrise dans Réglages, de l'aide contextuelle « ? » et d'un verrouillage durci qui cache la clé de secours et protège les copies de fichiers.</p>
+            <p>En 0.52.0 (« À l'heure »), Silex adopte les échéances fines de Basalte 0.39.0 : le noyau rend la main à l'heure demandée plutôt qu'au battement de 10 ms, ce qui rend le dessin optionnel par carte graphique (ombres des fenêtres via Opale, toujours sans carte réelle gérée) nettement plus fluide et réactif.</p>
             <details class="fiche-details">
-              <summary>Ce que Silex 0.51.0 réunit</summary>
+              <summary>Ce que Silex 0.52.0 réunit</summary>
               <ul>
-                <li>Réglages › Apparence › « Dessin par la carte graphique » (éteint par défaut) : ombres des fenêtres via le service <code>rendud</code> et Opale, tandis que le processeur reste maître de l'écran et ne confie jamais l'écran verrouillé ni les demandes de phrase ou d'arrêt.</li>
-                <li>Terminal défilant (molette, barre, clavier) et réglable (Réglages › Terminal), trois niveaux de maîtrise (novice, intermédiaire, expert), aide « ? » (Silex + H) et réglages de la souris.</li>
-                <li>Verrouillage Silex + L non bloquant qui ferme les shells, vide les fenêtres et cache toute clé de secours neuve jusqu'à la phrase ; avertissement à l'arrêt si une clé de secours n'a pas encore été notée ; résolution native préservée jusqu'au noyau par Galet 0.11.2.</li>
+                <li>Échéances fines de Basalte 0.39.0 (avec repli automatique sur le battement si un cœur ne les offre pas) : réactivité fortement accrue avec le dessin optionnel par carte graphique, retour rapide des ombres après le lanceur et appels sans réponse au moteur rendant la main autour de 5 ms.</li>
+                <li>Réglages › Apparence › « Dessin par la carte graphique » (éteint par défaut) : ombres des fenêtres via <code>rendud</code> et Opale, le processeur restant maître de l'écran (et plus rapide en 3 840×2 160) sans jamais confier l'écran verrouillé ni les demandes sensibles.</li>
+                <li>Terminal défilant et réglable avec le shell Nacre, trois niveaux de maîtrise dans Réglages, aide « ? », verrouillage Silex + L non bloquant qui cache toute clé de secours neuve et résolution native préservée jusqu'au noyau par Galet 0.11.2.</li>
               </ul>
             </details>
             <div class="fiche-pied">
               <p class="liens">
                 <a href="https://github.com/silex-forge/silex">Dépôt</a>
-                <a href="https://github.com/silex-forge/silex/releases/tag/v0.51.0">Release v0.51.0</a>
+                <a href="https://github.com/silex-forge/silex/releases/tag/v0.52.0">Release v0.52.0</a>
                 <a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">État de la version</a>
               </p>
             </div>
@@ -354,23 +354,23 @@
           <div>
             <h3>Quartz <span class="genre">Pilotes</span></h3>
             <p class="role">Les pilotes isolés</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.41.1</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.42.0</span></p>
           </div>
         </div>
         <p>Chaque pilote tourne hors du noyau, cantonné à son seul périphérique. Entrées PS/2 et USB, disques NVMe, affichage 2D et accéléré, réseau câblé et pilotes Wi-Fi.</p>
         <p class="nom">Le quartz est le prisme qui relie le noyau au matériel.</p>
         <details class="fiche-details">
-          <summary>Nouveautés jusqu'à la 0.41.1</summary>
+          <summary>Nouveautés jusqu'à la 0.42.0</summary>
           <ul>
-            <li>Attentes précises appuyées sur les échéances fines de Basalte 0.39.0 et relecture Wi-Fi/USB allégée au repos pour réduire les réveils inutiles (0.41.1).</li>
-            <li>Accélération graphique Venus sur <code>virtio-gpu</code> jusqu'en 3 840×2 160 avec reprise immédiate des zones mémoire prêtées (<code>memory_revoke</code>) pour réutiliser la fenêtre vidéo entre sessions.</li>
+            <li>Quota de séance graphique accélérée porté de 128 à 192 Mio pour loger une surface partagée plein écran en 3 840×2 160, poignées de blobs partageables (<code>FLAG_SHAREABLE</code>) à révocation stricte par le pilote et reprise isolée si la carte refuse un bloc (0.42.0).</li>
+            <li>Attentes précises appuyées sur les échéances fines de Basalte 0.39.0 et relecture Wi-Fi/USB allégée au repos pour réduire les réveils inutiles.</li>
             <li>Journal système discret sans noms Wi-Fi ni adresses MAC entières, confinement DMA par IOMMU et arrêt propre sans périphérique.</li>
           </ul>
         </details>
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/quartz">Dépôt</a>
-            <a href="https://github.com/silex-forge/quartz/releases/tag/v0.41.1">Release v0.41.1</a>
+            <a href="https://github.com/silex-forge/quartz/releases/tag/v0.42.0">Release v0.42.0</a>
           </p>
         </div>
       </div></div></li>
@@ -381,23 +381,23 @@
           <div>
             <h3>Jaspe <span class="genre">Interface</span></h3>
             <p class="role">La boîte à outils graphique</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.85.0</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.87.0</span></p>
           </div>
         </div>
         <p>Rendu sur processeur, texte bidirectionnel, widgets, graphes et applications du bureau, sans dépendance tierce ni code C. Jaspe porte aussi la charte visuelle de Silex.</p>
         <p class="nom">Le jaspe est de la famille du silex : on le taille et on le polit pour l'ornement.</p>
         <details class="fiche-details">
-          <summary>Nouveautés jusqu'à la 0.85.0</summary>
+          <summary>Nouveautés jusqu'à la 0.87.0</summary>
           <ul>
-            <li>Rendu optionnel confié à une carte graphique (Réglages › Apparence, ombres des fenêtres) avec transfert des surfaces en arrière-plan tandis que le processeur reste maître de l'écran et bloque toute sortie d'un champ masqué ou de l'écran verrouillé (0.85.0).</li>
-            <li>Terminal défilant à la molette et réglable, trois niveaux de maîtrise dans Réglages (novice, intermédiaire, expert) et aide « ? » contextuelle.</li>
-            <li>Verrouillage immédiat par Silex + L qui cache toute clé de secours neuve, avertissement à l'arrêt si une clé n'est pas notée et copie de fichiers préparée à part pour ne jamais écraser un fichier existant.</li>
+            <li>Passe d'ergonomie et de sûreté sur chaque écran : une touche maintenue n'active plus de boutons ni de suppressions en chaîne, toute question destructive place d'abord le clavier sur « Annuler », une phrase affichée se remasque dès la perte de focus ou le verrouillage, et les aperçus d'Alt+Tab sont lissés sans jamais exposer une fenêtre protégée (0.87.0).</li>
+            <li>Peinture processeur accélérée : ce qui est caché derrière le panneau ou une fenêtre n'est plus dessiné, le Terminal décale son image au défilement et chaque image n'envoie qu'un seul appel groupé à l'écran.</li>
+            <li>Rendu optionnel confié à une carte graphique (Réglages › Apparence, ombres des fenêtres), trois niveaux de maîtrise, aide « ? » et copie atomique de fichiers.</li>
           </ul>
         </details>
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/jaspe">Dépôt</a>
-            <a href="https://github.com/silex-forge/jaspe/releases/tag/v0.85.0">Release v0.85.0</a>
+            <a href="https://github.com/silex-forge/jaspe/releases/tag/v0.87.0">Release v0.87.0</a>
           </p>
         </div>
       </div></div></li>
@@ -418,7 +418,7 @@
           <ul>
             <li>Composition de scène par couches et zones modifiées, sans travail inutile au repos.</li>
             <li>Assembleur de nuanceurs SPIR-V maison et dialogue Vulkan par protocole Venus.</li>
-            <li>Première intégration optionnelle dans Silex 0.51.0 (ombres des fenêtres, éteint par défaut) ; aucune carte graphique réelle gérée à ce stade.</li>
+            <li>Première intégration optionnelle dans Silex 0.52.0 (ombres des fenêtres, éteint par défaut) ; aucune carte graphique réelle gérée à ce stade.</li>
           </ul>
         </details>
       </div></div></li>
@@ -616,10 +616,10 @@
           <div>
             <h3>Nacre</h3>
             <p class="role">Le shell de Silex</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>À venir (commandes intégrées dans Silex 0.51.0)</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>À venir (commandes intégrées dans Silex 0.52.0)</span></p>
           </div>
         </div>
-        <p>Interpréteur de commandes compatible bash (portage de <code>brush</code> en Rust) déjà lancé par le Terminal de Silex 0.51.0 pour ses commandes intégrées, scripts et tubes ; les commandes externes restent à venir. Sans icône pour l'instant et non compté parmi les treize pierres.</p>
+        <p>Interpréteur de commandes compatible bash (portage de <code>brush</code> en Rust) déjà lancé par le Terminal de Silex 0.52.0 pour ses commandes intégrées, scripts et tubes ; les commandes externes restent à venir. Sans icône pour l'instant et non compté parmi les treize pierres.</p>
         <div class="fiche-pied">
           <p class="liens"><a href="https://github.com/silex-forge/nacre">Dépôt</a></p>
         </div>
@@ -970,13 +970,13 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Pilotes</h3>
         <p class="preuve">Entrées, stockage, affichage et réseau confinés chacun dans son processus.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Quartz 0.41.1 fournit PS/2, USB xHCI, NVMe, affichage 2D et accéléré Venus avec reprise mémoire, réseau, Wi-Fi sobre au repos et journal discret ; cartes graphiques et Ethernet réelles à venir.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Quartz 0.42.0 fournit PS/2, USB xHCI, NVMe, affichage 2D et accéléré Venus jusqu'en 3 840×2 160 avec quota élargi et surfaces partageables révocables, réseau, Wi-Fi sobre au repos et journal discret ; cartes graphiques et Ethernet réelles à venir.</span></p>
         <p class="projets">Quartz <span class="genre-court">(Pilotes)</span>, Silex <span class="genre-court">(Système)</span></p>
       </div></li>
       <li><div>
         <h3>Fichiers et terminal</h3>
         <p class="preuve">Stockage persistant chiffré, quotas, pseudo-terminal et shell interactif.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Ardoise 0.22.0 efface les anciens secrets à la rotation, protège partitions et arbres et lie les dossiers privés à leur client ; Grès 0.7.0 pose <code>gres-wipe</code> et <code>gres-pty</code> ; le shell Nacre tourne déjà dans le Terminal défilant de Silex 0.51.0 (commandes externes à venir).</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Ardoise 0.22.0 efface les anciens secrets à la rotation, protège partitions et arbres et lie les dossiers privés à leur client ; Grès 0.7.0 pose <code>gres-wipe</code> et <code>gres-pty</code> ; le shell Nacre tourne déjà dans le Terminal défilant de Silex 0.52.0 (commandes externes à venir).</span></p>
         <p class="projets">Silex <span class="genre-court">(Système)</span>, Ardoise <span class="genre-court">(Fichiers)</span>, Grès <span class="genre-court">(Briques)</span></p>
       </div></li>
       <li><div>
@@ -994,7 +994,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Bureau</h3>
         <p class="preuve">Session graphique, applications confinées, autorisations et rendu accéléré.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : premier bureau assemblé avec Silex 0.51.0 et Jaspe 0.85.0 (Terminal défilant et réglable, trois niveaux de maîtrise, aide « ? », verrouillage durci et dessin optionnel par carte graphique avec ombres via Opale) ; isolation par application, cartes graphiques réelles, verrouillage d'écran complet et magasin à venir.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : premier bureau assemblé avec Silex 0.52.0 et Jaspe 0.87.0 (peinture processeur allégée, ergonomie et gardes clavier durcies, dessin optionnel par carte graphique plus fluide via Opale) ; isolation par application, cartes graphiques réelles, verrouillage d'écran complet et magasin à venir.</span></p>
         <p class="projets">Silex <span class="genre-court">(Système)</span>, Jaspe <span class="genre-court">(Interface)</span>, Opale <span class="genre-court">(Rendu)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
@@ -1109,7 +1109,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>Ce site</h2>
-      <p>HTML, CSS et quelques lignes de script écrits à la main, sans bibliothèque externe, sans traceur. Logos servis tels quels. Version <span class="chiffres">1.21.0</span>.</p>
+      <p>HTML, CSS et quelques lignes de script écrits à la main, sans bibliothèque externe, sans traceur. Logos servis tels quels. Version <span class="chiffres">1.22.0</span>.</p>
     </div>
   </div>
 </footer>
