@@ -23,7 +23,7 @@ TEXTES = {
                 "Basalte lance init et lui confie des capacités. En espace utilisateur, "
                 "chaque élément est un processus isolé : pilotes (Quartz : PS/2, USB, NVMe, réseau et affichage), "
                 "puis fichiers (Ardoise : dossiers privés, quotas et chiffrement au repos) et terminal (shell Nacre, repli sur le journal du noyau), "
-                "puis le bureau (Jaspe, et futur rendu accéléré par Opale) et les applications (empaquetées par Géode), "
+                "puis le bureau (Jaspe, et rendu accéléré optionnel par Opale) et les applications (empaquetées par Géode), "
                 "puis réseau (Tourmaline : Ethernet, Wi-Fi, IP et TLS 1.3), avec "
                 "le coffre de mots de passe (Obsidienne) et la couche cryptographique commune (Onyx). "
                 "Pyrite fournit la bibliothèque standard et le compilateur Rust, capables de construire un noyau reproductible.",
@@ -54,7 +54,7 @@ TEXTES = {
                 "Basalte starts init and hands it capabilities. In user space every "
                 "element is an isolated process: drivers (Quartz: PS/2, USB, NVMe, network and display), "
                 "then files (Ardoise: private folders, quotas and encryption at rest) and the terminal (Nacre shell, fallback to the kernel log), "
-                "then the desktop (Jaspe, and future accelerated rendering with Opale) and applications (packaged by Géode), then "
+                "then the desktop (Jaspe, and optional accelerated rendering with Opale) and applications (packaged by Géode), then "
                 "networking (Tourmaline: Ethernet, Wi-Fi, IP and TLS 1.3), with the password vault (Obsidienne) and the shared cryptography "
                 "layer (Onyx). Pyrite provides the standard library and Rust compiler, able to build a reproducible kernel.",
         "noyau": "Kernel space",

@@ -19,12 +19,12 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:title" content="Silex — an operating system in Rust, cut from stone">
-<meta property="og:description" content="Capability microkernel, confined applications, explicit permissions. Thirteen stones, one system under construction.">
+<meta property="og:description" content="Capability microkernel, confined applications, explicit permissions. Fourteen stones, one system under construction.">
 <meta property="og:url" content="https://silex-forge.github.io/en/">
 <meta property="og:image" content="https://silex-forge.github.io/img/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Silex logo next to the word Silex; below, the twelve sister stones of the system in a row.">
+<meta property="og:image:alt" content="The Silex logo next to the word Silex; below, the sister stones of the system in a row.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body id="haut">
@@ -105,13 +105,13 @@
 <section class="heros t-silex" aria-labelledby="titre">
   <div class="cadre">
     <div class="heros-titre">
-      <p class="heros-badge">🪨 Thirteen stones · Pure Rust · Silex 0.52.0</p>
+      <p class="heros-badge">🪨 Fourteen stones · Pure Rust · Silex 0.53.0</p>
       <h1 id="titre">Silex</h1>
       <p class="phrase">An operating system carved from stone in pure Rust, where every program touches only what you hand it.</p>
     </div>
 
     <nav class="gisement taille" aria-labelledby="gisement-titre">
-      <h2 id="gisement-titre" class="cache">The thirteen stones</h2>
+      <h2 id="gisement-titre" class="cache">The fourteen stones</h2>
       <ol>
         <li class="t-silex coeur" style="--i:0"><a href="#silex"><span class="socle"><img src="/logos/silex.svg" width="112" height="112" alt=""></span><span class="nom-pierre">Silex</span> <span class="genre">System</span></a></li>
         <li class="t-basalte" style="--i:1"><a href="#basalte"><span class="socle"><img src="/logos/basalte.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Basalte</span> <span class="genre">Kernel</span></a></li>
@@ -126,6 +126,7 @@
         <li class="t-pyrite" style="--i:10"><a href="#pyrite"><span class="socle"><img src="/logos/pyrite.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Pyrite</span> <span class="genre">Compiler</span></a></li>
         <li class="t-geode" style="--i:11"><a href="#geode"><span class="socle"><img src="/logos/geode.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Géode</span> <span class="genre">Applications</span></a></li>
         <li class="t-gres" style="--i:12"><a href="#gres"><span class="socle"><img src="/logos/gres.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Grès</span> <span class="genre">Bricks</span></a></li>
+        <li class="t-citrine" style="--i:13"><a href="#citrine"><span class="socle"><img src="/logos/citrine.svg" width="76" height="76" alt=""></span><span class="nom-pierre">Citrine</span> <span class="genre">JavaScript</span></a></li>
       </ol>
       <p class="legende-gisement">Pick any stone to jump straight to its card and latest highlights.</p>
     </nav>
@@ -134,10 +135,10 @@
       <p class="qualites">A capability microkernel for x86_64, booted by UEFI. Every driver, service and application runs as an isolated process with explicit permissions and clear quotas.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>Silex 0.52.0 · real hardware from December 2026.</strong> Desktop with WPA2 Wi-Fi connected and native panel resolution on a real laptop; 0.52.0 adopts Basalte 0.39.0's fine deadlines for a much smoother, more responsive optional GPU desktop. No ready-to-install image is published yet.</p>
+        <p><strong>Silex 0.53.0 — “Nothing stays on screen”.</strong> Revealed passphrases re-mask immediately, held keys never press buttons or repeat deletions, and every destructive prompt opens on “Cancel”. Booting to the desktop, WPA2 Wi-Fi and native panel resolution are established on a real laptop; no real graphics card is supported yet and no ready-to-install image is published.</p>
       </div>
       <div class="actions">
-        <a class="bouton bouton-principal" href="#pierres">✨ Explore the thirteen stones</a>
+        <a class="bouton bouton-principal" href="#pierres">✨ Explore the fourteen stones</a>
         <a class="bouton bouton-second" href="https://github.com/silex-forge"><span>Source on GitHub</span></a>
       </div>
     </div>
@@ -149,7 +150,7 @@
     <div class="entete-section">
       <p class="surtitre">✨ Overview</p>
       <h2 id="etat-titre">Where Silex stands</h2>
-      <p class="intro">Snapshot as of 27 December 2026 with <strong>Silex 0.52.0</strong> and its thirteen stones (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">details in the documentation</a>).</p>
+      <p class="intro">Snapshot as of 27 December 2026 with <strong>Silex 0.53.0</strong> and its fourteen stones (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">details in the documentation</a>).</p>
     </div>
 
     <div class="jalon-materiel strate">
@@ -159,20 +160,20 @@
             <span class="jalon-etiquette">💻 Real hardware · 24–25 December 2026</span>
           </div>
           <h3>First desktop connected over Wi-Fi at native resolution on a real laptop</h3>
-          <p class="jalon-resume">Silex booted on a real laptop (Intel Core Ultra 9 285H processor, 16 logical cores, 32 GB of RAM) all the way to the graphical desktop, connected to Wi-Fi, and then reached the panel's native resolution with Galet 0.11.2.</p>
+          <p class="jalon-resume">Silex booted on a real laptop (Intel Core Ultra 9 285H processor, 16 logical cores, 32 GB of RAM) all the way to the graphical desktop, connected to Wi-Fi, and reached the panel's native resolution with Galet.</p>
           <div class="jalon-grille">
             <div class="jalon-col jalon-ok">
               <h4><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>What works on it</h4>
               <ul>
                 <li><strong>WPA2 Wi-Fi connected:</strong> wireless association established and network address obtained.</li>
-                <li><strong>Usable desktop at native resolution:</strong> System Monitor and Settings respond, and Galet 0.11.2 preserves the panel's native mode all the way to the kernel.</li>
+                <li><strong>Usable desktop at native resolution:</strong> System Monitor and Settings respond, and Galet preserves the panel's native mode all the way to the kernel.</li>
               </ul>
             </div>
             <div class="jalon-col jalon-limites">
               <h4><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>What does not work there yet</h4>
               <ul>
-                <li><strong>Audio and broader hardware:</strong> no sound, no real GPU acceleration yet and no touchpad support.</li>
-                <li><strong>Terminal on the laptop:</strong> the Terminal shell has not been tried on the laptop yet (and still has no external commands).</li>
+                <li><strong>Audio and broader hardware:</strong> no sound, no real graphics card supported for accelerated rendering yet, and no touchpad support.</li>
+                <li><strong>Terminal on the laptop:</strong> no active shell in Terminal on the laptop yet (and still no external commands).</li>
               </ul>
             </div>
           </div>
@@ -184,7 +185,7 @@
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>What Silex already does</h3>
         <ul>
-          <li><strong>A crisp, configurable first desktop:</strong> Files (atomic copy that never overwrites a neighbour, history), Settings with three skill levels (novice, intermediate, expert) and “?” help, Notes, Hardware, System Monitor (with measured kernel memory), scrollable configurable Terminal running <a href="#nacre">Nacre</a>, and more responsive optional GPU rendering with window shadows.</li>
+          <li><strong>A safe, crisp first desktop:</strong> Files (atomic copy, overwrite confirmation on “Save as”), Settings with three skill levels and “?” help, Notes, Hardware, System Monitor (with measured kernel memory), smoother scrolling Terminal running <a href="#nacre">Nacre</a>, automatic re-masking of passphrases, held-key safety guards, “Cancel” focused first on every destructive prompt, and optional GPU rendering with window shadows.</li>
           <li><strong>Persistent encrypted storage:</strong> per-service private folders cryptographically bound to their client, per-client quotas, encryption at rest enabled from the desktop with passphrase, recovery key hidden on lock (with a power-off warning if not noted down), old-secret erasure on rotation and responsive Silex + L locking.</li>
           <li><strong>Quiet networking and strict trust:</strong> Ethernet and Wi-Fi (WPA2-Personal) with downgrade refusal, silence on unsolicited packets, logs scrubbed of network names and full MAC addresses, DHCP, DNS, TCP and TLS 1.3 with strict revocation.</li>
           <li><strong>Precise kernel and lean bootloader:</strong> multi-core microkernel with 10 µs fine deadlines, revocable shared memory, IOMMU isolation and exact kernel memory accounting; single 307 KiB UEFI loader preserving the panel's native mode all the way to the kernel.</li>
@@ -229,7 +230,7 @@
         <div class="strate"><div class="planche taille">
           <img src="/img/bureau-terminal.webp" width="840" height="630" alt="Terminal window set in JetBrains Mono with a teal cursor, in front of the desktop dock and the About window." loading="lazy">
         </div></div>
-        <figcaption><strong>Terminal.</strong> 80×24 JetBrains Mono grid with scrollback, wheel scrolling, dedicated settings (size, colours, cursor, history) and shared clipboard; in 0.52.0, Terminal launches the bash-compatible Nacre shell (built-ins, scripts and pipes) through <code>terminald</code>, with an explained fallback to the system log.</figcaption>
+        <figcaption><strong>Terminal.</strong> 80×24 JetBrains Mono grid with scrollback, wheel scrolling, dedicated settings (size, colours, cursor, history) and shared clipboard; in 0.53.0, Terminal launches the bash-compatible Nacre shell (built-ins, scripts and pipes) through <code>terminald</code>, with an explained fallback to the system log.</figcaption>
       </figure>
     </div>
     <ul class="bureau-points">
@@ -253,8 +254,8 @@
   <div class="cadre">
     <div class="entete-section">
       <p class="surtitre">💎 The mineral ecosystem</p>
-      <h2 id="pierres-titre">Thirteen stones, one system</h2>
-      <p class="intro">Silex is organized into thirteen sibling projects, each with its own repository, focused role, colour and independent releases.</p>
+      <h2 id="pierres-titre">Fourteen stones, one system</h2>
+      <p class="intro">Silex is organized into fourteen sibling projects, each with its own repository, focused role, colour and independent releases.</p>
     </div>
     <ul class="fiches">
 
@@ -264,7 +265,7 @@
           <div>
             <h3>Silex <span class="genre">System</span></h3>
             <p class="role">The system assembly</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.52.0</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.53.0</span></p>
           </div>
         </div>
         <div class="fiche-corps">
@@ -273,19 +274,19 @@
             <p class="nom">Silex is French for flint — the stone you strike for a spark, inspiring the entire mineral identity.</p>
           </div>
           <div class="fiche-colonne">
-            <p>In 0.52.0 (“On time”), Silex adopts Basalte 0.39.0's fine deadlines: the kernel wakes at the exact requested time instead of a 10 ms tick, making optional GPU rendering (window shadows via Opale, still without real GPU support) noticeably smoother and more responsive.</p>
+            <p>In 0.53.0 (“Nothing stays on screen”), Silex hardens desktop safety and ergonomics (Jaspe 0.87.0, Quartz 0.42.0 and optional Opale): any revealed passphrase re-masks on focus loss, lock or close, held keys never press buttons or repeat deletions, and every destructive prompt focuses “Cancel” first.</p>
             <details class="fiche-details">
-              <summary>What Silex 0.52.0 brings together</summary>
+              <summary>What Silex 0.53.0 brings together</summary>
               <ul>
-                <li>Basalte 0.39.0 fine deadlines (with automatic tick fallback where unsupported): far smoother optional GPU window motion and scrolling, faster shadow recovery after the launcher, and unresponsive engine calls returning around 5 ms.</li>
-                <li>Settings › Appearance › “Draw with graphics card” (off by default): window shadows via <code>rendud</code> and Opale, while the CPU stays in charge of the screen (and faster at 3840×2160) and never hands out the lock screen or sensitive prompts.</li>
-                <li>Scrollable configurable Terminal running Nacre, three skill levels in Settings, “?” help, non-blocking Silex + L locking hiding any new recovery key, and native panel resolution preserved to the kernel by Galet 0.11.2.</li>
+                <li>Immediate passphrase re-masking (“Show” limited to one field at a time, recovery key typed masked), unified PS/2 and USB key repeat, overwrite confirmation on “Save as”, step-by-step Alt + Tab hiding secret windows behind their icon, and cleaner Settings, Network, Files, Hardware and launcher layouts.</li>
+                <li>Smoother Terminal scrolling on CPU as well as with optional GPU rendering (Settings › Appearance, off by default, no real graphics card supported yet; display protocol version 2 with Jaspe 0.87.0).</li>
+                <li>Basalte 0.39.0 fine deadlines, Nacre shell in Terminal, three skill levels in Settings, “?” help, Silex + L locking and native panel resolution preserved to the kernel by Galet 0.11.2.</li>
               </ul>
             </details>
             <div class="fiche-pied">
               <p class="liens">
                 <a href="https://github.com/silex-forge/silex">Repository</a>
-                <a href="https://github.com/silex-forge/silex/releases/tag/v0.52.0">Release v0.52.0</a>
+                <a href="https://github.com/silex-forge/silex/releases/tag/v0.53.0">Release v0.53.0</a>
                 <a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">Release status</a>
               </p>
             </div>
@@ -408,17 +409,17 @@
           <div>
             <h3>Opale <span class="genre">Rendering</span></h3>
             <p class="role">Accelerated rendering engine</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg><span>In preparation</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Integrated, optional</span></p>
           </div>
         </div>
-        <p>Scene composition and GPU-accelerated rendering. Opale will bring transparency, shadows and smooth transitions while Jaspe stays opaque on CPU.</p>
+        <p>Scene composition and GPU-accelerated rendering. Optionally integrated in Silex for window shadows, Opale paves the way for transparency and smooth transitions while Jaspe stays opaque on CPU.</p>
         <p class="nom">Opal is a stone defined by the light it reflects.</p>
         <details class="fiche-details">
           <summary>What Opale already brings</summary>
           <ul>
             <li>Layered scene composition with dirty-region tracking and zero idle rendering work.</li>
-            <li>Custom SPIR-V shader assembler and Vulkan encoding via the Venus protocol.</li>
-            <li>First optional integration in Silex 0.52.0 (window shadows, off by default); no real graphics card supported yet.</li>
+            <li>Custom SPIR-V shader assembler and Vulkan command encoding for the graphics card.</li>
+            <li>Optional integration in Silex 0.53.0 (window shadows, off by default); no real graphics card supported yet.</li>
           </ul>
         </details>
       </div></div></li>
@@ -611,15 +612,42 @@
         </div>
       </div></div></li>
 
+      <li id="citrine" class="fiche t-citrine strate"><div class="contour taille"><div class="dedans taille">
+        <div class="fiche-tete">
+          <span class="pierre-tuile"><img class="pierre-dessin" src="/logos/citrine.svg" width="68" height="68" alt=""></span>
+          <div>
+            <h3>Citrine <span class="genre">JavaScript</span></h3>
+            <p class="role">The JavaScript engine</p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg><span>In preparation</span></p>
+          </div>
+        </div>
+        <p>A Rust JavaScript engine derived from the open-source Lumen project (MIT licence), built to run web code on Silex within bounded memory and without hidden privileges.</p>
+        <p class="nom">Citrine is a clear golden quartz: bringing light to scripts without letting anything spill over.</p>
+        <details class="fiche-details">
+          <summary>Progress in pre-release citrine-v0.1.3</summary>
+          <ul>
+            <li>First Silex profile using the interpreter and bytecode VM, with no just-in-time compilation (JIT), no networking and no file access.</li>
+            <li>Host-controlled cooperative memory budget, bounded iterative JSON parsing, capped BigInt sizes and <code>Atomics.wait</code> disabled by default.</li>
+            <li><strong>In preparation:</strong> not yet integrated into the Silex system.</li>
+          </ul>
+        </details>
+        <div class="fiche-pied">
+          <p class="liens">
+            <a href="https://github.com/silex-forge/citrine">Repository</a>
+            <a href="https://github.com/silex-forge/citrine/releases/tag/citrine-v0.1.3">Pre-release citrine-v0.1.3</a>
+          </p>
+        </div>
+      </div></div></li>
+
       <li id="nacre" class="fiche fiche-annexe t-nacre"><div class="contour taille"><div class="dedans taille">
         <div class="fiche-tete fiche-tete-sans-icone">
           <div>
             <h3>Nacre</h3>
             <p class="role">The Silex shell</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Coming soon (built-ins in Silex 0.52.0)</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Built-in commands</span></p>
           </div>
         </div>
-        <p>Bash-compatible command shell (a Rust port of <code>brush</code>) already launched by Terminal in Silex 0.52.0 for built-in commands, scripts and pipes; external commands remain ahead. No icon yet and not counted among the thirteen stones.</p>
+        <p>Bash-compatible command shell (a Rust port of <code>brush</code>) integrated into Silex 0.53.0's Terminal for built-in commands, scripts and pipes; external commands come next. No icon yet and not counted among the fourteen stones.</p>
         <div class="fiche-pied">
           <p class="liens"><a href="https://github.com/silex-forge/nacre">Repository</a></p>
         </div>
@@ -809,7 +837,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <div class="schema-defile" tabindex="0" role="group" aria-label="Silex architecture, from boot to desktop">
 <svg class="schema" viewBox="0 0 440 774" role="img" aria-labelledby="schema-en-t schema-en-d" xmlns="http://www.w3.org/2000/svg">
 <title id="schema-en-t">Silex architecture, from boot to desktop</title>
-<desc id="schema-en-d">The UEFI firmware starts Galet, which loads Basalte, the kernel. Basalte starts init and hands it capabilities. In user space every element is an isolated process: drivers (Quartz: PS/2, USB, NVMe, network and display), then files (Ardoise: private folders, quotas and encryption at rest) and the terminal (Nacre shell, fallback to the kernel log), then the desktop (Jaspe, and future accelerated rendering with Opale) and applications (packaged by Géode), then networking (Tourmaline: Ethernet, Wi-Fi, IP and TLS 1.3), with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and Rust compiler, able to build a reproducible kernel.</desc>
+<desc id="schema-en-d">The UEFI firmware starts Galet, which loads Basalte, the kernel. Basalte starts init and hands it capabilities. In user space every element is an isolated process: drivers (Quartz: PS/2, USB, NVMe, network and display), then files (Ardoise: private folders, quotas and encryption at rest) and the terminal (Nacre shell, fallback to the kernel log), then the desktop (Jaspe, and optional accelerated rendering with Opale) and applications (packaged by Géode), then networking (Tourmaline: Ethernet, Wi-Fi, IP and TLS 1.3), with the password vault (Obsidienne) and the shared cryptography layer (Onyx). Pyrite provides the standard library and Rust compiler, able to build a reproducible kernel.</desc>
 <polygon class="zone-fond" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <polygon class="zone" points="10,170 430,170 436,176 436,256 430,262 10,262 4,256 4,176"/>
 <text class="zone-titre" x="16" y="189">Kernel space</text>
@@ -937,15 +965,16 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
         </ul>
       </figure>
       <div>
-        <h3 style="margin-bottom:1rem">How the thirteen stones fit together</h3>
+        <h3 style="margin-bottom:1rem">How the fourteen stones fit together</h3>
         <ul class="dependances">
           <li><strong>Galet → Basalte</strong><span class="qui">The bootloader follows the boot protocol defined by the kernel.</span></li>
           <li><strong>Quartz → Basalte</strong><span class="qui">User-space drivers receive only the rights for their own hardware.</span></li>
           <li><strong>Ardoise and Silex</strong><span class="qui">Ardoise handles storage, quotas and encryption; Silex assigns folders to each service.</span></li>
-          <li><strong>Jaspe and Opale → Silex</strong><span class="qui">Jaspe draws the desktop on CPU; Opale prepares GPU-accelerated composition.</span></li>
+          <li><strong>Jaspe and Opale → Silex</strong><span class="qui">Jaspe draws the desktop on CPU; Opale provides optional GPU-accelerated composition.</span></li>
           <li><strong>Tourmaline, Ardoise, Obsidienne, Pyrite → Onyx</strong><span class="qui">One pure-Rust cryptography layer for networking, encrypted storage, the vault and signatures.</span></li>
           <li><strong>Pyrite → Basalte, Silex</strong><span class="qui">Native Rust standard library and compiler to build the system on itself.</span></li>
           <li><strong>Géode → Silex, Jaspe, Pyrite</strong><span class="qui">Reproducible packaging and runtime-only permissions.</span></li>
+          <li><strong>Citrine → Pyrite, Silex</strong><span class="qui">JavaScript engine in preparation, with no JIT and no direct network or file access.</span></li>
           <li><strong>Grès</strong><span class="qui">Dependency-free foundation shared by the stones (memory wiping, pseudo-terminal, CRC-32, GPT, safe parsing).</span></li>
         </ul>
       </div>
@@ -970,13 +999,13 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Drivers</h3>
         <p class="preuve">Input, storage, display and networking, each confined to its own process.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Quartz 0.42.0 provides PS/2, USB xHCI, NVMe, 2D and Venus accelerated graphics up to 3840×2160 with a larger session quota and revocable shareable surfaces, networking, quiet idle Wi-Fi and private logging; real GPU and Ethernet cards to come.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Quartz 0.42.0 provides PS/2, USB xHCI, NVMe, 2D and GPU-accelerated graphics up to 3840×2160 with a larger session quota and revocable shareable surfaces, networking, quiet idle Wi-Fi and private logging; real GPU and Ethernet cards to come.</span></p>
         <p class="projets">Quartz <span class="genre-court">(Drivers)</span>, Silex <span class="genre-court">(System)</span></p>
       </div></li>
       <li><div>
         <h3>Files and terminal</h3>
         <p class="preuve">Encrypted persistent storage, quotas, pseudo-terminal and interactive shell.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Ardoise 0.22.0 erases old secrets on rotation, protects partitions and trees and binds private folders to their client; Grès 0.7.0 adds <code>gres-wipe</code> and <code>gres-pty</code>; the Nacre shell already runs in Silex 0.52.0's scrollable Terminal (external commands ahead).</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Ardoise 0.22.0 erases old secrets on rotation, protects partitions and trees and binds private folders to their client; Grès 0.7.0 adds <code>gres-wipe</code> and <code>gres-pty</code>; the Nacre shell already runs in Silex 0.53.0's scrollable Terminal (external commands ahead).</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Ardoise <span class="genre-court">(Files)</span>, Grès <span class="genre-court">(Bricks)</span></p>
       </div></li>
       <li><div>
@@ -994,7 +1023,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Desktop</h3>
         <p class="preuve">Graphical session, confined applications, permission prompts and accelerated rendering.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: first desktop assembled with Silex 0.52.0 and Jaspe 0.87.0 (leaner CPU painting, hardened keyboard guards and ergonomics, smoother optional GPU rendering via Opale); per-app isolation, real GPUs, full screen lock and app store to come.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: first desktop assembled with Silex 0.53.0 and Jaspe 0.87.0 (automatic passphrase re-masking, hardened keyboard guards and ergonomics, smoother Terminal scrolling, optional GPU rendering via Opale); per-app isolation, real GPUs, full screen lock and app store to come.</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Jaspe <span class="genre-court">(Interface)</span>, Opale <span class="genre-court">(Rendering)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
@@ -1058,7 +1087,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     <polygon class="horizon-couche-3" points="0,140 0,116 190,92 420,114 660,86 920,112 1180,90 1440,108 1440,140"/>
     <polygon class="horizon-couche-4" points="0,140 0,128 320,118 720,126 1120,116 1440,126 1440,140"/>
   </svg>
-  <button type="button" class="geode-btn" aria-label="Open the mineral geode" aria-pressed="false" data-toast-open="💎 Geode opened — thirteen stones carved in pure Rust" data-toast-close="🪨 Geode closed">
+  <button type="button" class="geode-btn" aria-label="Open the mineral geode" aria-pressed="false" data-toast-open="💎 Geode opened — fourteen stones carved in pure Rust" data-toast-close="🪨 Geode closed">
     <svg viewBox="0 0 110 92" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <g class="geode-etincelles">
         <polygon points="55,4 58,12 66,15 58,18 55,26 52,18 44,15 52,12" fill="#65D0DC"/>
@@ -1089,8 +1118,8 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
 <footer class="pied">
   <div class="cadre">
     <div class="pied-haut">
-      <nav class="pied-pierres" aria-label="The thirteen stones">
-        <ul><li class="t-silex"><a href="#silex"><img src="/logos/silex.svg" width="38" height="38" alt="Silex, System"></a></li><li class="t-basalte"><a href="#basalte"><img src="/logos/basalte.svg" width="38" height="38" alt="Basalte, Kernel"></a></li><li class="t-galet"><a href="#galet"><img src="/logos/galet.svg" width="38" height="38" alt="Galet, Bootloader"></a></li><li class="t-quartz"><a href="#quartz"><img src="/logos/quartz.svg" width="38" height="38" alt="Quartz, Drivers"></a></li><li class="t-jaspe"><a href="#jaspe"><img src="/logos/jaspe.svg" width="38" height="38" alt="Jaspe, Interface"></a></li><li class="t-opale"><a href="#opale"><img src="/logos/opale.svg" width="38" height="38" alt="Opale, Rendering"></a></li><li class="t-ardoise"><a href="#ardoise"><img src="/logos/ardoise.svg" width="38" height="38" alt="Ardoise, Files"></a></li><li class="t-tourmaline"><a href="#tourmaline"><img src="/logos/tourmaline.svg" width="38" height="38" alt="Tourmaline, Networking"></a></li><li class="t-obsidienne"><a href="#obsidienne"><img src="/logos/obsidienne.svg" width="38" height="38" alt="Obsidienne, Vault"></a></li><li class="t-onyx"><a href="#onyx"><img src="/logos/onyx.svg" width="38" height="38" alt="Onyx, Cryptography"></a></li><li class="t-pyrite"><a href="#pyrite"><img src="/logos/pyrite.svg" width="38" height="38" alt="Pyrite, Compiler"></a></li><li class="t-geode"><a href="#geode"><img src="/logos/geode.svg" width="38" height="38" alt="Géode, Applications"></a></li><li class="t-gres"><a href="#gres"><img src="/logos/gres.svg" width="38" height="38" alt="Grès, Bricks"></a></li></ul>
+      <nav class="pied-pierres" aria-label="The fourteen stones">
+        <ul><li class="t-silex"><a href="#silex"><img src="/logos/silex.svg" width="38" height="38" alt="Silex, System"></a></li><li class="t-basalte"><a href="#basalte"><img src="/logos/basalte.svg" width="38" height="38" alt="Basalte, Kernel"></a></li><li class="t-galet"><a href="#galet"><img src="/logos/galet.svg" width="38" height="38" alt="Galet, Bootloader"></a></li><li class="t-quartz"><a href="#quartz"><img src="/logos/quartz.svg" width="38" height="38" alt="Quartz, Drivers"></a></li><li class="t-jaspe"><a href="#jaspe"><img src="/logos/jaspe.svg" width="38" height="38" alt="Jaspe, Interface"></a></li><li class="t-opale"><a href="#opale"><img src="/logos/opale.svg" width="38" height="38" alt="Opale, Rendering"></a></li><li class="t-ardoise"><a href="#ardoise"><img src="/logos/ardoise.svg" width="38" height="38" alt="Ardoise, Files"></a></li><li class="t-tourmaline"><a href="#tourmaline"><img src="/logos/tourmaline.svg" width="38" height="38" alt="Tourmaline, Networking"></a></li><li class="t-obsidienne"><a href="#obsidienne"><img src="/logos/obsidienne.svg" width="38" height="38" alt="Obsidienne, Vault"></a></li><li class="t-onyx"><a href="#onyx"><img src="/logos/onyx.svg" width="38" height="38" alt="Onyx, Cryptography"></a></li><li class="t-pyrite"><a href="#pyrite"><img src="/logos/pyrite.svg" width="38" height="38" alt="Pyrite, Compiler"></a></li><li class="t-geode"><a href="#geode"><img src="/logos/geode.svg" width="38" height="38" alt="Géode, Applications"></a></li><li class="t-gres"><a href="#gres"><img src="/logos/gres.svg" width="38" height="38" alt="Grès, Bricks"></a></li><li class="t-citrine"><a href="#citrine"><img src="/logos/citrine.svg" width="38" height="38" alt="Citrine, JavaScript"></a></li></ul>
       </nav>
       <a class="retour-haut" href="#haut">↑ Back to top</a>
     </div>
@@ -1109,7 +1138,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>This site</h2>
-      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.22.0</span>.</p>
+      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.23.0</span>.</p>
     </div>
   </div>
 </footer>

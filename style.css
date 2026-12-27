@@ -92,6 +92,7 @@
 .t-tourmaline { --t: #1A6B62; --t-voile: #D3EFEA; }
 .t-gres { --t: #8A5420; --t-voile: #F5E5D0; }
 .t-opale { --t: #9C4700; --t-voile: #FCE6CC; }
+.t-citrine { --t: #7F5200; --t-voile: #FCEFC7; }
 .t-rustty { --t: #007346; --t-voile: #D3F1DE; }
 .t-nacre { --t: #006E77; --t-voile: #CAF0F5; }
 
@@ -109,6 +110,7 @@
   .t-tourmaline { --t: #6AD4C5; --t-voile: #163632; }
   .t-gres { --t: #E0A86C; --t-voile: #3A2A18; }
   .t-opale { --t: #FFA64D; --t-voile: #40280F; }
+  .t-citrine { --t: #F5C542; --t-voile: #3D2F0D; }
   .t-rustty { --t: #6CD79D; --t-voile: #153524; }
   .t-nacre { --t: #65D0DC; --t-voile: #02353A; }
 }
@@ -765,7 +767,7 @@ body:has(#principes:target) .menu a[href="#principes"] {
   gap: 0.75rem;
 }
 
-/* Gisement des treize pierres : Silex au sommet, 12 pierres en grille fluide (3x4 -> 4x3 -> 6x2) */
+/* Gisement des quatorze pierres : Silex au sommet, 13 pierres en rangées centrées (3 -> 5 -> 7) */
 .gisement {
   grid-area: pierres;
   width: 100%;
@@ -774,17 +776,23 @@ body:has(#principes:target) .menu a[href="#principes"] {
   border: 1px solid color-mix(in oklab, var(--bordure) 80%, transparent);
 }
 .gisement ol {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
-  gap: clamp(0.65rem, 1.3vw, 1.15rem) clamp(0.35rem, 0.9vw, 0.85rem);
+  --gis-gap-x: clamp(0.35rem, 0.9vw, 0.85rem);
+  --gis-cols: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0.65rem, 1.3vw, 1.15rem) var(--gis-gap-x);
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.gisement li {
+  flex: 0 0 calc((100% - (var(--gis-cols) - 1) * var(--gis-gap-x)) / var(--gis-cols));
+}
 @media (min-width: 86rem) {
   .gisement ol {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    --gis-cols: 7;
   }
 }
 .gisement a {
@@ -818,8 +826,9 @@ body:has(#principes:target) .menu a[href="#principes"] {
 }
 .gisement a:hover::before { opacity: 1; }
 .gisement .coeur {
-  grid-column: 1 / -1;
-  justify-self: center;
+  flex: 1 0 100%;
+  display: flex;
+  justify-content: center;
   margin-bottom: 0.35rem;
 }
 .gisement .coeur a {
@@ -906,8 +915,9 @@ body:has(#principes:target) .menu a[href="#principes"] {
     padding: 0.85rem 0.5rem;
   }
   .gisement ol {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.55rem 0.25rem;
+    --gis-gap-x: 0.25rem;
+    --gis-cols: 3;
+    gap: 0.55rem var(--gis-gap-x);
   }
   .gisement a { --taille: 58px; padding: 0.35rem 0.15rem; font-size: 0.83rem; }
   .gisement .coeur a { --taille: 84px; }

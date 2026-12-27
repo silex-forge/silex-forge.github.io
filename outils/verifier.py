@@ -23,10 +23,11 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "en/index.html", "404.html"]
-# Sommes SHA-256 des logos (design/logo/ de Jaspe, mis à jour le 2026-12-24).
+# Sommes SHA-256 des logos (design/logo/ de Jaspe et réserve Citrine, mis à jour le 2026-12-27).
 LOGOS = {
     "ardoise.svg": "60c43c784c91521f9858ce10e8b814e0eebc5683ea5886bf815433974d975687",
     "basalte.svg": "52b32f98bb5c0d04519f6fdb4e0273d09d095f5c091433868ed8e9e5e7bc351a",
+    "citrine.svg": "b9f341b05f848fc7547c8de20545af7eca593cccfa753a8bfcc2d8a6e7d351de",
     "galet.svg": "6bd8992ce7adab73c2b65ef41a566a310a5ef4b6944380cf466351afa8945d2e",
     "geode.svg": "c3535989879f1803e8595b2a60a67144340bfa8918fc60d0cbdbac0084b3d98e",
     "gres.svg": "835f81cf138ebe329254ad9354cee68eecb0d0e43e3cc202a3f690b54afea76a",

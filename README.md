@@ -1,6 +1,6 @@
 # silex-forge.github.io
 
-Le site vitrine de [Silex](https://github.com/silex-forge/silex), système d'exploitation écrit en Rust, et de ses projets à noms de pierres : Basalte, Galet, Quartz, Jaspe, Opale, Ardoise, Tourmaline, Obsidienne, Onyx, Pyrite, Géode et Grès. Il est publié par GitHub Pages à l'adresse **https://silex-forge.github.io/** (français) et **https://silex-forge.github.io/en/** (anglais).
+Le site vitrine de [Silex](https://github.com/silex-forge/silex), système d'exploitation écrit en Rust, et de ses projets à noms de pierres : Basalte, Galet, Quartz, Jaspe, Opale, Ardoise, Tourmaline, Obsidienne, Onyx, Pyrite, Géode, Grès et Citrine. Il est publié par GitHub Pages à l'adresse **https://silex-forge.github.io/** (français) et **https://silex-forge.github.io/en/** (anglais).
 
 Le site est fait de HTML, de CSS et d'un court script progressif (`decor.js`) écrits à la main. Il n'utilise ni cadriciel, ni étape de construction, ni ressource externe, ni traceur.
 
@@ -13,9 +13,9 @@ Ses couleurs suivent la palette harmonisée de la charte de Jaspe : thème sombr
 | `index.html` | La page française, qui fait foi. |
 | `en/index.html` | La page anglaise : même structure, mêmes images. |
 | `404.html` | La page d'erreur, servie par GitHub Pages. |
-| `style.css` | Toute la mise en forme fluide (360 px à 2 560 px) : jetons des deux thèmes, teintes des treize pierres, décor minéral (strates, poussière minérale, amas de cristaux SVG, veines par section, horizon rocheux et géode interactive), pans à 45°, barre collante (52 px sur mobile), gisement des pierres, fiches avec détails repliables, apparition douce au défilement (`prefers-reduced-motion` respecté), feuille d'impression. |
+| `style.css` | Toute la mise en forme fluide (360 px à 2 560 px) : jetons des deux thèmes, teintes des quatorze pierres, décor minéral (strates, poussière minérale, amas de cristaux SVG, veines par section, horizon rocheux et géode interactive), pans à 45°, barre collante (52 px sur mobile), gisement des pierres, fiches avec détails repliables, apparition douce au défilement (`prefers-reduced-motion` respecté), feuille d'impression. |
 | `decor.js` | Script progressif léger : parallaxe des strates et cristaux au défilement, reflets au pointeur sur les pierres et ouverture interactive de la géode (désactivé sous `prefers-reduced-motion: reduce`). |
-| `logos/` | Les logos des treize pierres, copiés à l'octet près de la charte. Jamais redessinés, recolorés ni déclinés ; `logos/silex.svg` sert aussi d'icône de l'onglet. |
+| `logos/` | Les logos des quatorze pierres, copiés à l'octet près de la charte et de la réserve. Jamais redessinés, recolorés ni déclinés ; `logos/silex.svg` sert aussi d'icône de l'onglet. |
 | `fonts/` | Atkinson Hyperlegible Next et JetBrains Mono, en sous-ensembles WOFF2, avec leur licence OFL. |
 | `img/` | Captures du premier bureau et du menu de Galet (WebP sans perte), rendus réels et maquettes de Jaspe (WebP), image de partage (`partage.png`, faite des treize logos). |
 | `outils/schema.py` | Dessine le schéma d'architecture et le réécrit dans les deux pages. |
