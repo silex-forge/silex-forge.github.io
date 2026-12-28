@@ -105,7 +105,7 @@
 <section class="heros t-silex" aria-labelledby="titre">
   <div class="cadre">
     <div class="heros-titre">
-      <p class="heros-badge">🪨 Quatorze pierres · Rust pur · Silex 0.56.0</p>
+      <p class="heros-badge">🪨 Quatorze pierres · Rust pur · Silex 0.57.0</p>
       <h1 id="titre">Silex</h1>
       <p class="phrase">Un système d'exploitation taillé dans la pierre en Rust pur, où chaque programme ne touche que ce que vous lui confiez.</p>
     </div>
@@ -135,7 +135,7 @@
       <p class="qualites">Un micro-noyau à capacités pour x86_64, démarré par UEFI. Chaque pilote, service et application vit dans son propre processus isolé, avec des droits explicites et des quotas clairs.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>Silex 0.56.0 — « Rien à voir, pour l'instant ».</strong> Cette version adopte Quartz 0.45.0 sans modifier le bureau livré ni les droits des programmes : la bascule d'affichage en double tampon pour carte graphique intégrée progresse en coulisse, toute écriture dans la carte restant fermée, tandis que le bureau conserve l'écriture directe des grandes fenêtres (hors fenêtres protégées) lorsque le dessin optionnel par carte graphique est activé. Démarrage jusqu'au bureau, Wi-Fi WPA2 et résolution native sont établis sur ordinateur portable réel ; aucune carte graphique réelle n'est encore prise en charge et aucun installeur grand public n'est publié.</p>
+        <p><strong>Silex 0.57.0 — « Une marque de plus à refuser ».</strong> Cette version adopte Quartz 0.46.0 sans modifier le bureau livré ni les droits des programmes : en coulisse, le gestionnaire reprend désormais les deux images d'écran au pilote avant de les effacer en fin de prêt (toute écriture dans la carte restant fermée) et l'image livrée rejette aussi toute variante de simulation marquée, tandis que le bureau conserve l'écriture directe des grandes fenêtres (hors fenêtres protégées) lorsque le dessin optionnel par carte graphique est activé. Démarrage jusqu'au bureau, Wi-Fi WPA2 et résolution native sont établis sur ordinateur portable réel ; aucune carte graphique réelle n'est encore prise en charge et aucun installeur grand public n'est publié.</p>
       </div>
       <div class="actions">
         <a class="bouton bouton-principal" href="#pierres">✨ Explorer les quatorze pierres</a>
@@ -150,7 +150,7 @@
     <div class="entete-section">
       <p class="surtitre">✨ Panorama</p>
       <h2 id="etat-titre">Où en est Silex</h2>
-      <p class="intro">Tour d'horizon au 28 décembre 2026 avec <strong>Silex 0.56.0</strong> et ses quatorze pierres (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">détails dans la documentation</a>).</p>
+      <p class="intro">Tour d'horizon au 28 décembre 2026 avec <strong>Silex 0.57.0</strong> et ses quatorze pierres (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">détails dans la documentation</a>).</p>
     </div>
 
     <div class="jalon-materiel strate">
@@ -230,7 +230,7 @@
         <div class="strate"><div class="planche taille">
           <img src="/img/bureau-terminal.webp" width="840" height="630" alt="Fenêtre Terminal en police JetBrains Mono avec curseur bleu-vert, devant le panneau latéral du bureau et la fenêtre À propos." loading="lazy">
         </div></div>
-        <figcaption><strong>Terminal.</strong> Grille JetBrains Mono 80×24 avec défilement, molette, réglages dédiés (taille, couleurs, curseur, historique) et presse-papiers partagé ; en version 0.56.0, le Terminal lance le shell compatible bash Nacre (commandes intégrées, scripts et tubes) via <code>terminald</code>, avec repli expliqué sur le journal du système.</figcaption>
+        <figcaption><strong>Terminal.</strong> Grille JetBrains Mono 80×24 avec défilement, molette, réglages dédiés (taille, couleurs, curseur, historique) et presse-papiers partagé ; en version 0.57.0, le Terminal lance le shell compatible bash Nacre (commandes intégrées, scripts et tubes) via <code>terminald</code>, avec repli expliqué sur le journal du système.</figcaption>
       </figure>
     </div>
     <ul class="bureau-points">
@@ -265,7 +265,7 @@
           <div>
             <h3>Silex <span class="genre">Système</span></h3>
             <p class="role">L'assemblage du système</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.56.0</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.57.0</span></p>
           </div>
         </div>
         <div class="fiche-corps">
@@ -274,11 +274,11 @@
             <p class="nom">Le silex est la pierre qu'on taille et qui donne l'étincelle : toute la charte minérale en découle.</p>
           </div>
           <div class="fiche-colonne">
-            <p>En 0.56.0 (« Rien à voir, pour l'instant »), Silex adopte Quartz 0.45.0 sans modifier le bureau livré ni les droits des programmes : la bascule d'affichage en double tampon pour carte graphique intégrée avance en coulisse, toute écriture dans la carte restant strictement fermée dans l'image publiée.</p>
+            <p>En 0.57.0 (« Une marque de plus à refuser »), Silex adopte Quartz 0.46.0 sans modifier le bureau livré ni les droits des programmes : l'image publiée rejette désormais aussi toute variante de simulation du pilote d'affichage, toute écriture dans une carte graphique intégrée restant strictement fermée.</p>
             <details class="fiche-details">
-              <summary>Ce que Silex 0.56.0 réunit</summary>
+              <summary>Ce que Silex 0.57.0 réunit</summary>
               <ul>
-                <li>Adoption de Quartz 0.45.0 avec bascule d'affichage en double tampon et restitution automatique de l'écran préparées en coulisse (toute écriture dans la carte reste fermée dans l'image publiée, seuil minimal relevé à 20 rafraîchissements par seconde).</li>
+                <li>Adoption de Quartz 0.46.0 avec reprise révocable et effacement complet des deux images d'écran par le gestionnaire en fin de prêt préparés en coulisse, et refus par l'image livrée de toute variante de simulation marquée (toute écriture dans la carte reste fermée).</li>
                 <li>Bureau inchangé pour l'utilisateur : écriture directe des quatre plus grandes fenêtres dans la mémoire du moteur de rendu lorsque « Dessin par la carte graphique » est activé (défilement plus fluide, fenêtres protégées jamais partagées et repli immédiat sur processeur).</li>
                 <li>Assemblage complet avec Jaspe 0.89.0, Basalte 0.44.1, Galet 0.11.2 (résolution native préservée jusqu'au noyau) et le Terminal doté du shell Nacre (aucune carte graphique réelle gérée à ce stade).</li>
               </ul>
@@ -286,7 +286,7 @@
             <div class="fiche-pied">
               <p class="liens">
                 <a href="https://github.com/silex-forge/silex">Dépôt</a>
-                <a href="https://github.com/silex-forge/silex/releases/tag/v0.56.0">Release v0.56.0</a>
+                <a href="https://github.com/silex-forge/silex/releases/tag/v0.57.0">Release v0.57.0</a>
                 <a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">État de la version</a>
               </p>
             </div>
@@ -355,23 +355,23 @@
           <div>
             <h3>Quartz <span class="genre">Pilotes</span></h3>
             <p class="role">Les pilotes isolés</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.45.0</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.46.0</span></p>
           </div>
         </div>
         <p>Chaque pilote tourne hors du noyau, cantonné à son seul périphérique. Entrées PS/2 et USB, disques NVMe, affichage 2D et accéléré, réseau câblé et pilotes Wi-Fi.</p>
         <p class="nom">Le quartz est le prisme qui relie le noyau au matériel.</p>
         <details class="fiche-details">
-          <summary>Nouveautés jusqu'à la 0.45.0</summary>
+          <summary>Nouveautés jusqu'à la 0.46.0</summary>
           <ul>
-            <li>Bascule d'affichage en double tampon pour cartes graphiques intégrées (<code>quartz_igd::takeover::Swap</code>) : copie des seules zones modifiées dans l'image cachée, table d'adresses gardée exclusivement par le gestionnaire (le pilote ne reçoit que les pixels effacés de ses deux images et ne nomme plus d'adresse) et suivi du compteur de rafraîchissements.</li>
-            <li>Machine à états unique du prêt d'écran (<code>takeover::Loan</code>) avec reprise automatique par le gestionnaire après deux secondes sans nouvelles d'un pilote figé ou arrêté, signalement « écran perdu », refus sans horloge ou sous 20 rafraîchissements par seconde ; toute écriture reste strictement fermée dans le service livré (quinze pages de registres en lecture seule, confinement DMA vérifié par Basalte 0.44.1).</li>
+            <li>Reprise et effacement des images en fin de prêt (0.46.0) : quelle qu'en soit la cause, le gestionnaire révoque d'abord les deux images prêtées au pilote (<code>memory_revoke</code>), puis les efface intégralement (chaque mot relu à zéro) avant de rendre la table d'adresses ; la machine à états du prêt (<code>takeover::Loan</code>) enchaîne <code>Revoking</code> puis <code>Erasing</code>, retient toute lecture d'horloge manquée et signale précisément ce qui reste en cas d'écran perdu, tandis que les variantes de simulation portent une marque explicite.</li>
+            <li>Bascule d'affichage en double tampon (<code>quartz_igd::takeover::Swap</code>) ne copiant que les zones modifiées, table d'adresses gardée exclusivement par le gestionnaire et reprise automatique après deux secondes sans nouvelles d'un pilote figé ou arrêté ; toute écriture reste strictement fermée dans le service livré (quinze pages de registres en lecture seule, confinement DMA vérifié par Basalte 0.44.1).</li>
             <li>Quota graphique accéléré de 192 Mio avec surfaces partageables révocables (<code>FLAG_SHAREABLE</code>), gestion PCI durcie, attentes fines, Wi-Fi sobre au repos, journal discret et confinement DMA par IOMMU.</li>
           </ul>
         </details>
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/quartz">Dépôt</a>
-            <a href="https://github.com/silex-forge/quartz/releases/tag/v0.45.0">Release v0.45.0</a>
+            <a href="https://github.com/silex-forge/quartz/releases/tag/v0.46.0">Release v0.46.0</a>
           </p>
         </div>
       </div></div></li>
@@ -390,7 +390,7 @@
         <details class="fiche-details">
           <summary>Nouveautés jusqu'à la 0.89.0</summary>
           <ul>
-            <li>Peinture directe de bout en bout (0.89.0, adoptée dans Silex 0.56.0) : chaque fenêtre partagée va de son tampon à la mémoire du moteur sans passer par le tampon arrière ni recomposer l'écran, avec barres et coins peints à part, mêmes pixels qu'au processeur, effacement garanti des tampons temporaires et repli immédiat sur processeur si la mémoire manque.</li>
+            <li>Peinture directe de bout en bout (0.89.0, adoptée dans Silex 0.57.0) : chaque fenêtre partagée va de son tampon à la mémoire du moteur sans passer par le tampon arrière ni recomposer l'écran, avec barres et coins peints à part, mêmes pixels qu'au processeur, effacement garanti des tampons temporaires et repli immédiat sur processeur si la mémoire manque.</li>
             <li>Mémoire partagée sûre via <code>jaspe-lent</code> : budget strict de 50 ms par image, exclusion absolue des fenêtres protégées et poursuite sans accroc si le moteur s'arrête.</li>
             <li>Passe d'ergonomie et de sûreté sur chaque écran (remasquage automatique des phrases secrètes, touches maintenues bloquées, « Annuler » en premier, aperçus Alt+Tab lissés), trois niveaux de maîtrise, aide « ? » et copie atomique de fichiers.</li>
           </ul>
@@ -419,7 +419,7 @@
           <ul>
             <li>Composition de scène par couches et zones modifiées, sans travail inutile au repos.</li>
             <li>Assembleur de nuanceurs SPIR-V maison et dialogue Vulkan avec la carte graphique.</li>
-            <li>Intégration optionnelle dans Silex 0.56.0 (ombres des fenêtres et écriture directe des grandes fenêtres, éteint par défaut) ; aucune carte graphique réelle gérée à ce stade.</li>
+            <li>Intégration optionnelle dans Silex 0.57.0 (ombres des fenêtres et écriture directe des grandes fenêtres, éteint par défaut) ; aucune carte graphique réelle gérée à ce stade.</li>
           </ul>
         </details>
       </div></div></li>
@@ -647,7 +647,7 @@
             <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Commandes intégrées</span></p>
           </div>
         </div>
-        <p>Interpréteur de commandes compatible bash (portage de <code>brush</code> en Rust) intégré au Terminal de Silex 0.56.0 pour ses commandes intégrées, scripts et tubes ; les commandes externes viendront ensuite. Sans icône pour l'instant et non compté parmi les quatorze pierres.</p>
+        <p>Interpréteur de commandes compatible bash (portage de <code>brush</code> en Rust) intégré au Terminal de Silex 0.57.0 pour ses commandes intégrées, scripts et tubes ; les commandes externes viendront ensuite. Sans icône pour l'instant et non compté parmi les quatorze pierres.</p>
         <div class="fiche-pied">
           <p class="liens"><a href="https://github.com/silex-forge/nacre">Dépôt</a></p>
         </div>
@@ -999,13 +999,13 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Pilotes</h3>
         <p class="preuve">Entrées, stockage, affichage et réseau confinés chacun dans son processus.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Quartz 0.45.0 fournit PS/2, USB xHCI, NVMe, affichage 2D et accéléré jusqu'en 3 840×2 160 avec surfaces partageables révocables, accès restreint en lecture seule aux cartes graphiques intégrées avec bascule en double tampon et restitution automatique préparées sous garde, gestion PCI durcie, réseau, Wi-Fi sobre au repos et journal discret ; pilotes complets de cartes graphiques et Ethernet réelles à venir.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Quartz 0.46.0 fournit PS/2, USB xHCI, NVMe, affichage 2D et accéléré jusqu'en 3 840×2 160 avec surfaces partageables révocables, accès restreint en lecture seule aux cartes graphiques intégrées avec bascule en double tampon, reprise révocable et effacement des images préparés sous garde, gestion PCI durcie, réseau, Wi-Fi sobre au repos et journal discret ; pilotes complets de cartes graphiques et Ethernet réelles à venir.</span></p>
         <p class="projets">Quartz <span class="genre-court">(Pilotes)</span>, Silex <span class="genre-court">(Système)</span></p>
       </div></li>
       <li><div>
         <h3>Fichiers et terminal</h3>
         <p class="preuve">Stockage persistant chiffré, quotas, pseudo-terminal et shell interactif.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Ardoise 0.22.0 efface les anciens secrets à la rotation, protège partitions et arbres et lie les dossiers privés à leur client ; Grès 0.7.0 pose <code>gres-wipe</code> et <code>gres-pty</code> ; le shell Nacre tourne déjà dans le Terminal défilant de Silex 0.56.0 (commandes externes à venir).</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : Ardoise 0.22.0 efface les anciens secrets à la rotation, protège partitions et arbres et lie les dossiers privés à leur client ; Grès 0.7.0 pose <code>gres-wipe</code> et <code>gres-pty</code> ; le shell Nacre tourne déjà dans le Terminal défilant de Silex 0.57.0 (commandes externes à venir).</span></p>
         <p class="projets">Silex <span class="genre-court">(Système)</span>, Ardoise <span class="genre-court">(Fichiers)</span>, Grès <span class="genre-court">(Briques)</span></p>
       </div></li>
       <li><div>
@@ -1023,7 +1023,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Bureau</h3>
         <p class="preuve">Session graphique, applications confinées, autorisations et rendu accéléré.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : premier bureau assemblé avec Silex 0.56.0 et Jaspe 0.89.0 (écriture directe des grandes fenêtres dans la mémoire du moteur pour le rendu accéléré optionnel via Opale, remasquage automatique des phrases secrètes, gardes clavier et ergonomie durcies, Terminal fluide) ; isolation par application, cartes graphiques réelles, verrouillage d'écran complet et magasin à venir.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>En cours : premier bureau assemblé avec Silex 0.57.0 et Jaspe 0.89.0 (écriture directe des grandes fenêtres dans la mémoire du moteur pour le rendu accéléré optionnel via Opale, remasquage automatique des phrases secrètes, gardes clavier et ergonomie durcies, Terminal fluide) ; isolation par application, cartes graphiques réelles, verrouillage d'écran complet et magasin à venir.</span></p>
         <p class="projets">Silex <span class="genre-court">(Système)</span>, Jaspe <span class="genre-court">(Interface)</span>, Opale <span class="genre-court">(Rendu)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
@@ -1138,7 +1138,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>Ce site</h2>
-      <p>HTML, CSS et quelques lignes de script écrits à la main, sans bibliothèque externe, sans traceur. Logos servis tels quels. Version <span class="chiffres">1.26.0</span>.</p>
+      <p>HTML, CSS et quelques lignes de script écrits à la main, sans bibliothèque externe, sans traceur. Logos servis tels quels. Version <span class="chiffres">1.27.0</span>.</p>
     </div>
   </div>
 </footer>
