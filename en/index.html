@@ -105,7 +105,7 @@
 <section class="heros t-silex" aria-labelledby="titre">
   <div class="cadre">
     <div class="heros-titre">
-      <p class="heros-badge">🪨 Fourteen stones · Pure Rust · Silex 0.60.0</p>
+      <p class="heros-badge">🪨 Fourteen stones · Pure Rust · Silex 0.61.0</p>
       <h1 id="titre">Silex</h1>
       <p class="phrase">An operating system carved from stone in pure Rust, where every program touches only what you hand it.</p>
     </div>
@@ -135,7 +135,7 @@
       <p class="qualites">A capability microkernel for x86_64, booted by UEFI. Every driver, service and application runs as an isolated process with explicit permissions and clear quotas.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>Silex 0.60.0 — “Sixteen times, no more”.</strong> This release adopts Quartz 0.49.1 without changing the shipped desktop or any program's permissions: a driver can no longer monopolize the device manager by reclaiming its card in a loop (at most sixteen claims per PCI function and capability in 10 seconds), and the shipped image rejects seven newly marked non-release variants. Behind the scenes, display-buffer reclamation is bounded in time and attempts, while all writes to integrated graphics cards stay closed. Booting to the desktop, WPA2 Wi-Fi and native panel resolution are established on a real laptop; no real graphics card is supported yet and no ready-to-install image is published.</p>
+        <p><strong>Silex 0.61.0 — “Bounds and links”.</strong> This release adopts Quartz 0.50.0 without changing the shipped desktop or any program's permissions: three costly device-manager operations are now capped per PCI function and capability in a 10-second window (taking resources at 256, disabling bus mastering at 16 and pinning memory at 64, on top of the 16 claims), and the shipped image rejects two newly marked non-release variants. Behind the scenes, abandoned display-buffer loans are no longer forgotten and keep being reclaimed until wiped clean, while all writes to integrated graphics cards stay closed. Booting to the desktop, WPA2 Wi-Fi and native panel resolution are established on a real laptop; no real graphics card is supported yet and no ready-to-install image is published.</p>
       </div>
       <div class="actions">
         <a class="bouton bouton-principal" href="#pierres">✨ Explore the fourteen stones</a>
@@ -150,7 +150,7 @@
     <div class="entete-section">
       <p class="surtitre">✨ Overview</p>
       <h2 id="etat-titre">Where Silex stands</h2>
-      <p class="intro">Snapshot as of 29 December 2026 with <strong>Silex 0.60.0</strong> and its fourteen stones (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">details in the documentation</a>).</p>
+      <p class="intro">Snapshot as of 29 December 2026 with <strong>Silex 0.61.0</strong> and its fourteen stones (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">details in the documentation</a>).</p>
     </div>
 
     <div class="jalon-materiel strate">
@@ -230,7 +230,7 @@
         <div class="strate"><div class="planche taille">
           <img src="/img/bureau-terminal.webp" width="840" height="630" alt="Terminal window set in JetBrains Mono with a teal cursor, in front of the desktop dock and the About window." loading="lazy">
         </div></div>
-        <figcaption><strong>Terminal.</strong> 80×24 JetBrains Mono grid with scrollback, wheel scrolling, dedicated settings (size, colours, cursor, history) and shared clipboard; in 0.60.0, Terminal launches the bash-compatible Nacre shell (built-ins, scripts and pipes) through <code>terminald</code>, with an explained fallback to the system log.</figcaption>
+        <figcaption><strong>Terminal.</strong> 80×24 JetBrains Mono grid with scrollback, wheel scrolling, dedicated settings (size, colours, cursor, history) and shared clipboard; in 0.61.0, Terminal launches the bash-compatible Nacre shell (built-ins, scripts and pipes) through <code>terminald</code>, with an explained fallback to the system log.</figcaption>
       </figure>
     </div>
     <ul class="bureau-points">
@@ -265,7 +265,7 @@
           <div>
             <h3>Silex <span class="genre">System</span></h3>
             <p class="role">The system assembly</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.60.0</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.61.0</span></p>
           </div>
         </div>
         <div class="fiche-corps">
@@ -274,11 +274,11 @@
             <p class="nom">Silex is French for flint — the stone you strike for a spark, inspiring the entire mineral identity.</p>
           </div>
           <div class="fiche-colonne">
-            <p>In 0.60.0 (“Sixteen times, no more”), Silex adopts Quartz 0.49.1 without changing the shipped desktop or any program's permissions: the device manager now caps repeated claims from a driver at sixteen per PCI function and capability in ten seconds, and the published image rejects seven newly marked non-release variants, while all writes to integrated graphics cards remain strictly closed.</p>
+            <p>In 0.61.0 (“Bounds and links”), Silex adopts Quartz 0.50.0 without changing the shipped desktop or any program's permissions: the device manager now also caps taking resources (256), disabling bus mastering (16) and pinning memory (64) per PCI function and capability in ten seconds, and the published image rejects two newly marked non-release variants, while all writes to integrated graphics cards remain strictly closed.</p>
             <details class="fiche-details">
-              <summary>What Silex 0.60.0 brings together</summary>
+              <summary>What Silex 0.61.0 brings together</summary>
               <ul>
-                <li>Adopts Quartz 0.49.1 (cap of sixteen claims per PCI function and capability per 10 seconds in the device manager, and time-bounded display-buffer reclamation behind the scenes), rejects seven new non-release variant markers, checks enabled build features on every build and rebuilds interrupted USB keys before installing.</li>
+                <li>Adopts Quartz 0.50.0 (per PCI function and capability caps per 10 seconds in the device manager: 16 claims, 256 resource takes, 16 bus-master disable calls and 64 memory pins; ongoing reclamation of owed display buffers behind the scenes) and rejects two new non-release variant markers.</li>
                 <li>Unchanged desktop experience: direct painting of the four largest windows into rendering-engine memory when “GPU rendering” is enabled (smoother scrolling, protected windows never shared and instant CPU fallback).</li>
                 <li>Full assembly with Jaspe 0.89.0, Basalte 0.44.1, Galet 0.11.2 (native panel resolution preserved to the kernel) and Terminal running the Nacre shell (no real graphics card supported yet).</li>
               </ul>
@@ -286,7 +286,7 @@
             <div class="fiche-pied">
               <p class="liens">
                 <a href="https://github.com/silex-forge/silex">Repository</a>
-                <a href="https://github.com/silex-forge/silex/releases/tag/v0.60.0">Release v0.60.0</a>
+                <a href="https://github.com/silex-forge/silex/releases/tag/v0.61.0">Release v0.61.0</a>
                 <a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">Release status</a>
               </p>
             </div>
@@ -355,15 +355,15 @@
           <div>
             <h3>Quartz <span class="genre">Drivers</span></h3>
             <p class="role">Isolated user-space drivers</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.49.1</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.50.0</span></p>
           </div>
         </div>
         <p>Every driver runs outside the kernel, restricted to its own device. Covers PS/2 and USB input, NVMe storage, 2D and accelerated graphics, wired networking and Wi-Fi drivers.</p>
         <p class="nom">Quartz is the crystal prism bridging the kernel and the hardware.</p>
         <details class="fiche-details">
-          <summary>Highlights up to 0.49.1</summary>
+          <summary>Highlights up to 0.50.0</summary>
           <ul>
-            <li>Bounded device claims in the device manager (0.49.1, “Two ways to trace it”, replacing 0.49.0): at most sixteen claims per PCI function and capability in a 10-second window (up to four concurrent capabilities), preventing an insistent driver from monopolizing the manager while refusing excess claims and letting it keep its card; behind the scenes, reclaiming lent display buffers waits at most two seconds per attempt (up to ten attempts) before abandoning without wiping under the driver or re-lending those buffers, and partially refused loans cleanly release their mappings.</li>
+            <li>Capped costly operations in the device manager (0.50.0, “As long as it's owed”): alongside the 16 claims, taking resources is capped at 256, disabling bus mastering at 16 and pinning memory at 64 per PCI function, capability and 10-second window, preventing an insistent driver from starving other drivers; behind the scenes, abandoned display-buffer loans are no longer forgotten and keep being reclaimed (at least 200 ms between attempts) until wiped clean, without ever re-lending owed buffers.</li>
             <li>Dedicated display-lending thread on its own endpoint (<code>What::Screen</code>), revocable reclamation and 256 KiB sliced wiping (<code>memory_revoke</code>, <code>takeover::SLICE</code>) with zero readback and double-buffered takeover (<code>quartz_igd::takeover::Swap</code>); all writes remain strictly closed in the shipped service (fifteen read-only register pages, DMA confinement verified by Basalte 0.44.1).</li>
             <li>192 MiB accelerated graphics session quota with shareable revocable surfaces (<code>FLAG_SHAREABLE</code>), hardened PCI handling, fine waits, quiet idle Wi-Fi, private logs and IOMMU DMA confinement.</li>
           </ul>
@@ -371,7 +371,7 @@
         <div class="fiche-pied">
           <p class="liens">
             <a href="https://github.com/silex-forge/quartz">Repository</a>
-            <a href="https://github.com/silex-forge/quartz/releases/tag/v0.49.1">Release v0.49.1</a>
+            <a href="https://github.com/silex-forge/quartz/releases/tag/v0.50.0">Release v0.50.0</a>
           </p>
         </div>
       </div></div></li>
@@ -390,7 +390,7 @@
         <details class="fiche-details">
           <summary>Highlights up to 0.89.0</summary>
           <ul>
-            <li>End-to-end direct window painting (0.89.0, adopted in Silex 0.60.0): each shared window goes straight from its buffer into the rendering engine's memory without passing through the back buffer or recomposing the screen, with title bars and corners painted separately, exact CPU pixel parity, guaranteed wiping of temporary buffers and instant CPU fallback on memory pressure.</li>
+            <li>End-to-end direct window painting (0.89.0, adopted in Silex 0.61.0): each shared window goes straight from its buffer into the rendering engine's memory without passing through the back buffer or recomposing the screen, with title bars and corners painted separately, exact CPU pixel parity, guaranteed wiping of temporary buffers and instant CPU fallback on memory pressure.</li>
             <li>Safe shared-memory path via <code>jaspe-lent</code>: strict 50 ms per-frame budget, protected windows never shared and seamless fallback if the engine stops.</li>
             <li>Ergonomics and safety pass across every screen (automatic passphrase re-masking, held-key guards, “Cancel” focused first, smoothed Alt+Tab previews), three skill levels, “?” help and staged atomic file copies.</li>
           </ul>
@@ -419,7 +419,7 @@
           <ul>
             <li>Layered scene composition with dirty-region tracking and zero idle rendering work.</li>
             <li>Custom SPIR-V shader assembler and Vulkan command encoding for the graphics card.</li>
-            <li>Optional integration in Silex 0.60.0 (window shadows and direct painting of large windows, off by default); no real graphics card supported yet.</li>
+            <li>Optional integration in Silex 0.61.0 (window shadows and direct painting of large windows, off by default); no real graphics card supported yet.</li>
           </ul>
         </details>
       </div></div></li>
@@ -647,7 +647,7 @@
             <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Built-in commands</span></p>
           </div>
         </div>
-        <p>Bash-compatible command shell (a Rust port of <code>brush</code>) integrated into Silex 0.60.0's Terminal for built-in commands, scripts and pipes; external commands come next. No icon yet and not counted among the fourteen stones.</p>
+        <p>Bash-compatible command shell (a Rust port of <code>brush</code>) integrated into Silex 0.61.0's Terminal for built-in commands, scripts and pipes; external commands come next. No icon yet and not counted among the fourteen stones.</p>
         <div class="fiche-pied">
           <p class="liens"><a href="https://github.com/silex-forge/nacre">Repository</a></p>
         </div>
@@ -999,13 +999,13 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Drivers</h3>
         <p class="preuve">Input, storage, display and networking, each confined to its own process.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Quartz 0.49.1 provides PS/2, USB xHCI, NVMe, 2D and GPU-accelerated graphics up to 3840×2160 with revocable shareable surfaces, PCI claims capped at sixteen per 10 s in the device manager, restricted read-only access to integrated graphics cards with gated double-buffered display takeover, dedicated display-lending thread, bounded revocable reclamation and 256 KiB sliced buffer wiping, hardened PCI handling, networking, quiet idle Wi-Fi and private logging; full real GPU and Ethernet drivers to come.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Quartz 0.50.0 provides PS/2, USB xHCI, NVMe, 2D and GPU-accelerated graphics up to 3840×2160 with revocable shareable surfaces, costly device-manager operations capped per 10 s window (16 claims, 256 resource takes, 16 bus-master disable calls, 64 memory pins), restricted read-only access to integrated graphics cards with gated double-buffered display takeover, dedicated display-lending thread, ongoing revocable reclamation while buffers are owed and 256 KiB sliced buffer wiping, hardened PCI handling, networking, quiet idle Wi-Fi and private logging; full real GPU and Ethernet drivers to come.</span></p>
         <p class="projets">Quartz <span class="genre-court">(Drivers)</span>, Silex <span class="genre-court">(System)</span></p>
       </div></li>
       <li><div>
         <h3>Files and terminal</h3>
         <p class="preuve">Encrypted persistent storage, quotas, pseudo-terminal and interactive shell.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Ardoise 0.22.0 erases old secrets on rotation, protects partitions and trees and binds private folders to their client; Grès 0.7.0 adds <code>gres-wipe</code> and <code>gres-pty</code>; the Nacre shell already runs in Silex 0.60.0's scrollable Terminal (external commands ahead).</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Ardoise 0.22.0 erases old secrets on rotation, protects partitions and trees and binds private folders to their client; Grès 0.7.0 adds <code>gres-wipe</code> and <code>gres-pty</code>; the Nacre shell already runs in Silex 0.61.0's scrollable Terminal (external commands ahead).</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Ardoise <span class="genre-court">(Files)</span>, Grès <span class="genre-court">(Bricks)</span></p>
       </div></li>
       <li><div>
@@ -1023,7 +1023,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Desktop</h3>
         <p class="preuve">Graphical session, confined applications, permission prompts and accelerated rendering.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: first desktop assembled with Silex 0.60.0 and Jaspe 0.89.0 (direct painting of large windows into rendering-engine memory for optional GPU rendering via Opale, automatic passphrase re-masking, hardened keyboard guards and ergonomics, smooth Terminal scrolling); per-app isolation, real GPUs, full screen lock and app store to come.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: first desktop assembled with Silex 0.61.0 and Jaspe 0.89.0 (direct painting of large windows into rendering-engine memory for optional GPU rendering via Opale, automatic passphrase re-masking, hardened keyboard guards and ergonomics, smooth Terminal scrolling); per-app isolation, real GPUs, full screen lock and app store to come.</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Jaspe <span class="genre-court">(Interface)</span>, Opale <span class="genre-court">(Rendering)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
@@ -1138,7 +1138,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>This site</h2>
-      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.30.0</span>.</p>
+      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.31.0</span>.</p>
     </div>
   </div>
 </footer>
