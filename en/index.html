@@ -105,7 +105,7 @@
 <section class="heros t-silex" aria-labelledby="titre">
   <div class="cadre">
     <div class="heros-titre">
-      <p class="heros-badge">🪨 Fourteen stones · Pure Rust · Silex 0.62.0</p>
+      <p class="heros-badge">🪨 Fourteen stones · Pure Rust · Silex 0.63.0</p>
       <h1 id="titre">Silex</h1>
       <p class="phrase">An operating system carved from stone in pure Rust, where every program touches only what you hand it.</p>
     </div>
@@ -135,7 +135,7 @@
       <p class="qualites">A capability microkernel for x86_64, booted by UEFI. Every driver, service and application runs as an isolated process with explicit permissions and clear quotas.</p>
       <div class="etat-honnete">
         <svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg>
-        <p><strong>Silex 0.62.0 — “Rehearse without touching”.</strong> This release adopts Quartz 0.51.1 without changing the shipped desktop or any program's permissions: behind the scenes, integrated graphics display takeover can now be rehearsed end-to-end (including ten seconds of pattern), reading the card's scanout rhythm while routing all writes to ordinary memory so the screen stays untouched. The shipped image rejects six newly marked non-release variants and all writes to integrated graphics cards stay closed. Booting to the desktop, WPA2 Wi-Fi and native panel resolution are established on a real laptop; no real graphics card is supported yet and no ready-to-install image is published.</p>
+        <p><strong>Silex 0.63.0 — “List, read, tidy”.</strong> Terminal now includes built-in file commands inside the Nacre shell (<code>ls</code>, <code>cat</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir</code>, <code>rmdir</code>, <code>touch</code>, <code>head</code>, <code>tail</code>, <code>wc</code>, <code>stat</code> and <code>clear</code>), operating directly on the files shown by the Files app with no extra permissions — including keyboard input via <code>cat &gt; note</code> (Ctrl + D to finish, Ctrl + C to abort). Recursive operations (<code>-r</code>), overwriting destinations with <code>cp</code>/<code>mv</code> and launching external programs come next. Booting to the desktop, WPA2 Wi-Fi and native panel resolution are established on a real laptop; no real graphics card is supported yet and no ready-to-install image is published.</p>
       </div>
       <div class="actions">
         <a class="bouton bouton-principal" href="#pierres">✨ Explore the fourteen stones</a>
@@ -150,7 +150,7 @@
     <div class="entete-section">
       <p class="surtitre">✨ Overview</p>
       <h2 id="etat-titre">Where Silex stands</h2>
-      <p class="intro">Snapshot as of 29 December 2026 with <strong>Silex 0.62.0</strong> and its fourteen stones (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">details in the documentation</a>).</p>
+      <p class="intro">Snapshot as of 29 December 2026 with <strong>Silex 0.63.0</strong> and its fourteen stones (<a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">details in the documentation</a>).</p>
     </div>
 
     <div class="jalon-materiel strate">
@@ -185,7 +185,7 @@
       <div class="bilan bilan-oui strate"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-plein" points="9,1 17,9 9,17 1,9"/></svg>What Silex already does</h3>
         <ul>
-          <li><strong>A safe, crisp first desktop:</strong> Files (atomic copy, overwrite confirmation on “Save as”), Settings with three skill levels and “?” help, Notes, Hardware, System Monitor (with measured kernel memory), smooth-scrolling Terminal running <a href="#nacre">Nacre</a>, automatic re-masking of passphrases, held-key safety guards, “Cancel” focused first on every destructive prompt, and optional GPU rendering with direct painting of large windows (never protected ones) and window shadows.</li>
+          <li><strong>A safe, crisp first desktop:</strong> Files (atomic copy, overwrite confirmation on “Save as”), Settings with three skill levels and “?” help, Notes, Hardware, System Monitor (with measured kernel memory), smooth-scrolling Terminal running <a href="#nacre">Nacre</a> with built-in file commands (<code>ls</code>, <code>cat</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir</code>, <code>head</code>, <code>tail</code>, <code>wc</code>, <code>stat</code>…), automatic re-masking of passphrases, held-key safety guards, “Cancel” focused first on every destructive prompt, and optional GPU rendering with direct painting of large windows (never protected ones) and window shadows.</li>
           <li><strong>Persistent encrypted storage:</strong> per-service private folders cryptographically bound to their client, per-client quotas, encryption at rest enabled from the desktop with passphrase, recovery key hidden on lock (with a power-off warning if not noted down), old-secret erasure on rotation and responsive Silex + L locking.</li>
           <li><strong>Quiet networking and strict trust:</strong> Ethernet and Wi-Fi (WPA2-Personal) with downgrade refusal, silence on unsolicited packets, logs scrubbed of network names and full MAC addresses, DHCP, DNS, TCP and TLS 1.3 with strict revocation.</li>
           <li><strong>Precise kernel and lean bootloader:</strong> multi-core microkernel with 10 µs fine deadlines, revocable shared memory, per-device verifiable IOMMU isolation (preserving the firmware display image read-only) and exact kernel memory accounting; single 307 KiB UEFI loader preserving the panel's native mode all the way to the kernel.</li>
@@ -195,7 +195,7 @@
       <div class="bilan bilan-non"><div class="contour taille"><div class="dedans taille">
         <h3><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><polygon class="signe-vide" points="9,1 17,9 9,17 1,9"/></svg>What comes next</h3>
         <ul>
-          <li><strong>External commands and isolated applications:</strong> the <a href="#nacre">Nacre</a> shell already runs built-in commands, scripts and pipes in Terminal, without external programs (<code>ls</code>, <code>cat</code>, <code>rm</code>) yet, and desktop apps still share one process.</li>
+          <li><strong>External programs and isolated applications:</strong> the <a href="#nacre">Nacre</a> shell already runs built-in commands (including everyday file commands), scripts and pipes in Terminal, without launching external programs or supporting <code>-r</code> and destination overwriting in <code>cp</code>/<code>mv</code> yet, and desktop apps still share one process.</li>
           <li><strong>Full screen lock:</strong> locking closes the encrypted volume, closes open shells, clears views and wipes keys, but does not yet close other already open windows.</li>
           <li><strong>Broader everyday hardware:</strong> audio, drivers for real graphics cards (Opale's accelerated rendering does not support real GPUs yet) and dedicated Ethernet cards, touchpads and USB hubs.</li>
           <li><strong>Installer and signing:</strong> no ready-to-install binary is published yet, and the UEFI bootloader is not signed for Secure Boot.</li>
@@ -230,7 +230,7 @@
         <div class="strate"><div class="planche taille">
           <img src="/img/bureau-terminal.webp" width="840" height="630" alt="Terminal window set in JetBrains Mono with a teal cursor, in front of the desktop dock and the About window." loading="lazy">
         </div></div>
-        <figcaption><strong>Terminal.</strong> 80×24 JetBrains Mono grid with scrollback, wheel scrolling, dedicated settings (size, colours, cursor, history) and shared clipboard; in 0.62.0, Terminal launches the bash-compatible Nacre shell (built-ins, scripts and pipes) through <code>terminald</code>, with an explained fallback to the system log.</figcaption>
+        <figcaption><strong>Terminal.</strong> 80×24 JetBrains Mono grid with scrollback, wheel scrolling, dedicated settings (size, colours, cursor, history) and shared clipboard; in 0.63.0, Terminal launches the bash-compatible Nacre shell (built-ins including <code>ls</code>, <code>cat</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir</code>, <code>head</code>, <code>tail</code>, <code>wc</code>, <code>stat</code> and <code>clear</code>, plus scripts and pipes) through <code>terminald</code>, with an explained fallback to the system log.</figcaption>
       </figure>
     </div>
     <ul class="bureau-points">
@@ -265,7 +265,7 @@
           <div>
             <h3>Silex <span class="genre">System</span></h3>
             <p class="role">The system assembly</p>
-            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.62.0</span></p>
+            <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Version 0.63.0</span></p>
           </div>
         </div>
         <div class="fiche-corps">
@@ -274,19 +274,19 @@
             <p class="nom">Silex is French for flint — the stone you strike for a spark, inspiring the entire mineral identity.</p>
           </div>
           <div class="fiche-colonne">
-            <p>In 0.62.0 (“Rehearse without touching”), Silex adopts Quartz 0.51.1 without changing the shipped desktop or any program's permissions: behind the scenes, integrated graphics display takeover now runs as a read-only rehearsal leaving the screen untouched, and the published image rejects six newly marked non-release variants, while all writes to integrated graphics cards remain strictly closed.</p>
+            <p>In 0.63.0 (“List, read, tidy”), Terminal gains built-in file commands inside the Nacre shell (<code>ls</code>, <code>cat</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir</code>, <code>rmdir</code>, <code>touch</code>, <code>head</code>, <code>tail</code>, <code>wc</code>, <code>stat</code> and <code>clear</code>), with no extra permissions and no external program spawning, working on the same files as the Files app.</p>
             <details class="fiche-details">
-              <summary>What Silex 0.62.0 brings together</summary>
+              <summary>What Silex 0.63.0 brings together</summary>
               <ul>
-                <li>Adopts Quartz 0.51.1 (read-only rehearsal of integrated graphics display takeover with ten seconds of pattern in ordinary memory and strict generation checks before mapping registers) and rejects six new non-release variant markers.</li>
-                <li>Unchanged desktop experience: direct painting of the four largest windows into rendering-engine memory when “GPU rendering” is enabled (smoother scrolling, protected windows never shared and instant CPU fallback).</li>
-                <li>Full assembly with Jaspe 0.89.0, Basalte 0.44.1, Galet 0.11.2 (native panel resolution preserved to the kernel) and Terminal running the Nacre shell (no real graphics card supported yet).</li>
+                <li>Built-in file commands in the Nacre shell inside Terminal (<code>ls</code>, <code>cat</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir</code>, <code>rmdir</code>, <code>touch</code>, <code>head</code>, <code>tail</code>, <code>wc</code>, <code>stat</code>, <code>clear</code> and <code>help</code>), keyboard input via <code>cat &gt; note</code> (Ctrl + D / Ctrl + C), immediate deletion with <code>rm</code>, without <code>-r</code>, destination overwriting or <code>..</code> traversal on write commands yet.</li>
+                <li>Desktop with direct painting of the four largest windows into rendering-engine memory when “GPU rendering” is enabled (smoother scrolling, protected windows never shared and instant CPU fallback).</li>
+                <li>Full assembly with Quartz 0.51.1, Jaspe 0.89.0, Basalte 0.44.1, Galet 0.11.2 (native panel resolution preserved to the kernel), Ardoise 0.22.0, Tourmaline 0.14.0 and Onyx 0.18.0 (no real graphics card supported yet).</li>
               </ul>
             </details>
             <div class="fiche-pied">
               <p class="liens">
                 <a href="https://github.com/silex-forge/silex">Repository</a>
-                <a href="https://github.com/silex-forge/silex/releases/tag/v0.62.0">Release v0.62.0</a>
+                <a href="https://github.com/silex-forge/silex/releases/tag/v0.63.0">Release v0.63.0</a>
                 <a href="https://github.com/silex-forge/silex/blob/main/docs/etat.md">Release status</a>
               </p>
             </div>
@@ -390,7 +390,7 @@
         <details class="fiche-details">
           <summary>Highlights up to 0.89.0</summary>
           <ul>
-            <li>End-to-end direct window painting (0.89.0, adopted in Silex 0.62.0): each shared window goes straight from its buffer into the rendering engine's memory without passing through the back buffer or recomposing the screen, with title bars and corners painted separately, exact CPU pixel parity, guaranteed wiping of temporary buffers and instant CPU fallback on memory pressure.</li>
+            <li>End-to-end direct window painting (0.89.0, adopted in Silex 0.63.0): each shared window goes straight from its buffer into the rendering engine's memory without passing through the back buffer or recomposing the screen, with title bars and corners painted separately, exact CPU pixel parity, guaranteed wiping of temporary buffers and instant CPU fallback on memory pressure.</li>
             <li>Safe shared-memory path via <code>jaspe-lent</code>: strict 50 ms per-frame budget, protected windows never shared and seamless fallback if the engine stops.</li>
             <li>Ergonomics and safety pass across every screen (automatic passphrase re-masking, held-key guards, “Cancel” focused first, smoothed Alt+Tab previews), three skill levels, “?” help and staged atomic file copies.</li>
           </ul>
@@ -419,7 +419,7 @@
           <ul>
             <li>Layered scene composition with dirty-region tracking and zero idle rendering work.</li>
             <li>Custom SPIR-V shader assembler and Vulkan command encoding for the graphics card.</li>
-            <li>Optional integration in Silex 0.62.0 (window shadows and direct painting of large windows, off by default); no real graphics card supported yet.</li>
+            <li>Optional integration in Silex 0.63.0 (window shadows and direct painting of large windows, off by default); no real graphics card supported yet.</li>
           </ul>
         </details>
       </div></div></li>
@@ -647,7 +647,7 @@
             <p class="badge"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>Built-in commands</span></p>
           </div>
         </div>
-        <p>Bash-compatible command shell (a Rust port of <code>brush</code>) integrated into Silex 0.62.0's Terminal for built-in commands, scripts and pipes; external commands come next. No icon yet and not counted among the fourteen stones.</p>
+        <p>Bash-compatible command shell (a Rust port of <code>brush</code>) integrated into Silex 0.63.0's Terminal with built-in commands — including file commands <code>ls</code>, <code>cat</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir</code>, <code>rmdir</code>, <code>touch</code>, <code>head</code>, <code>tail</code>, <code>wc</code>, <code>stat</code> and <code>clear</code> —, scripts and pipes; launching external programs comes next. No icon yet and not counted among the fourteen stones.</p>
         <div class="fiche-pied">
           <p class="liens"><a href="https://github.com/silex-forge/nacre">Repository</a></p>
         </div>
@@ -1005,7 +1005,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Files and terminal</h3>
         <p class="preuve">Encrypted persistent storage, quotas, pseudo-terminal and interactive shell.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Ardoise 0.22.0 erases old secrets on rotation, protects partitions and trees and binds private folders to their client; Grès 0.7.0 adds <code>gres-wipe</code> and <code>gres-pty</code>; the Nacre shell already runs in Silex 0.62.0's scrollable Terminal (external commands ahead).</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: Ardoise 0.22.0 erases old secrets on rotation, protects partitions and trees and binds private folders to their client; Grès 0.7.0 adds <code>gres-wipe</code> and <code>gres-pty</code>; the Nacre shell already runs in Silex 0.63.0's scrollable Terminal with built-in file commands (<code>ls</code>, <code>cat</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir</code>, <code>head</code>, <code>tail</code>, <code>wc</code>, <code>stat</code>, <code>clear</code>; external programs and <code>-r</code> ahead).</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Ardoise <span class="genre-court">(Files)</span>, Grès <span class="genre-court">(Bricks)</span></p>
       </div></li>
       <li><div>
@@ -1023,7 +1023,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
       <li><div>
         <h3>Desktop</h3>
         <p class="preuve">Graphical session, confined applications, permission prompts and accelerated rendering.</p>
-        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: first desktop assembled with Silex 0.62.0 and Jaspe 0.89.0 (direct painting of large windows into rendering-engine memory for optional GPU rendering via Opale, automatic passphrase re-masking, hardened keyboard guards and ergonomics, smooth Terminal scrolling); per-app isolation, real GPUs, full screen lock and app store to come.</span></p>
+        <p class="etat-etape"><svg class="signe" viewBox="0 0 18 18" aria-hidden="true"><g class="signe-moitie"><polygon class="m" points="9,1 9,17 1,9"/><polygon points="9,1 17,9 9,17 1,9"/></g></svg><span>In progress: first desktop assembled with Silex 0.63.0 and Jaspe 0.89.0 (direct painting of large windows into rendering-engine memory for optional GPU rendering via Opale, automatic passphrase re-masking, hardened keyboard guards and ergonomics, smooth Terminal scrolling); per-app isolation, real GPUs, full screen lock and app store to come.</span></p>
         <p class="projets">Silex <span class="genre-court">(System)</span>, Jaspe <span class="genre-court">(Interface)</span>, Opale <span class="genre-court">(Rendering)</span>, Géode <span class="genre-court">(Applications)</span></p>
       </div></li>
       <li><div>
@@ -1138,7 +1138,7 @@ volume : 137 blocs, génération 1, 35 blocs utilisés, réserve 17
     </div>
     <div>
       <h2>This site</h2>
-      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.32.0</span>.</p>
+      <p>Hand-written HTML, CSS and a tiny progressive script, no external libraries, no trackers. Stone logos served verbatim. Version <span class="chiffres">1.33.0</span>.</p>
     </div>
   </div>
 </footer>
